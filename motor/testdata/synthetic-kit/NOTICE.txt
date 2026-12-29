@@ -1,0 +1,1 @@
+Pack sintetico de teste; nao usar como kit de producao.

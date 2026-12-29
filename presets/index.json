@@ -1,0 +1,599 @@
+{
+ "status": "PROPOSTA 6/kit nao aprovada por Gabriel",
+ "totalKits": 66,
+ "totalPercussao": 8,
+ "presets": [
+  {
+   "kit": "studio",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "studio/01-natural.json"
+  },
+  {
+   "kit": "studio",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "studio/02-punch.json"
+  },
+  {
+   "kit": "studio",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "studio/03-sala-grande.json"
+  },
+  {
+   "kit": "studio",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "studio/04-seco.json"
+  },
+  {
+   "kit": "studio",
+   "n": 5,
+   "name": "Studio 79",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "studio/05-studio-79.json"
+  },
+  {
+   "kit": "studio",
+   "n": 6,
+   "name": "Worship",
+   "archetype": "genero",
+   "room": "igreja",
+   "file": "studio/06-worship.json"
+  },
+  {
+   "kit": "arena",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "arena/01-natural.json"
+  },
+  {
+   "kit": "arena",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "arena/02-punch.json"
+  },
+  {
+   "kit": "arena",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "arena/03-sala-grande.json"
+  },
+  {
+   "kit": "arena",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "arena/04-seco.json"
+  },
+  {
+   "kit": "arena",
+   "n": 5,
+   "name": "Arena Gated",
+   "archetype": "vintage",
+   "room": "gated",
+   "file": "arena/05-arena-gated.json"
+  },
+  {
+   "kit": "arena",
+   "n": 6,
+   "name": "Estadio 87",
+   "archetype": "genero",
+   "room": "estadio",
+   "file": "arena/06-estadio-87.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "rusty/01-natural.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "rusty/02-punch.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "rusty/03-sala-grande.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "rusty/04-seco.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 5,
+   "name": "Ferrugem 80",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "rusty/05-ferrugem-80.json"
+  },
+  {
+   "kit": "rusty",
+   "n": 6,
+   "name": "Estrada de Macos",
+   "archetype": "genero",
+   "room": "clube",
+   "file": "rusty/06-estrada-de-macos.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "unruly/01-natural.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "unruly/02-punch.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "unruly/03-sala-grande.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "unruly/04-seco.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 5,
+   "name": "Demo K7",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "unruly/05-demo-k7.json"
+  },
+  {
+   "kit": "unruly",
+   "n": 6,
+   "name": "Punk de Quarto",
+   "archetype": "genero",
+   "room": "garagem",
+   "file": "unruly/06-punk-de-quarto.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "jazz/01-natural.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 2,
+   "name": "Bebop Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "jazz/02-bebop-punch.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "jazz/03-sala-grande.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "jazz/04-seco.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 5,
+   "name": "Blue Note 57",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "jazz/05-blue-note-57.json"
+  },
+  {
+   "kit": "jazz",
+   "n": 6,
+   "name": "Swing de Clube",
+   "archetype": "genero",
+   "room": "clube",
+   "file": "jazz/06-swing-de-clube.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "brushes/01-natural.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 2,
+   "name": "Brush Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "brushes/02-brush-punch.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "brushes/03-sala-grande.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "brushes/04-seco.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 5,
+   "name": "Bossa Antiga",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "brushes/05-bossa-antiga.json"
+  },
+  {
+   "kit": "brushes",
+   "n": 6,
+   "name": "Bossa",
+   "archetype": "genero",
+   "room": "estudio-pequeno",
+   "file": "brushes/06-bossa.json"
+  },
+  {
+   "kit": "metal",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "metal/01-natural.json"
+  },
+  {
+   "kit": "metal",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "metal/02-punch.json"
+  },
+  {
+   "kit": "metal",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "metal/03-sala-grande.json"
+  },
+  {
+   "kit": "metal",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "metal/04-seco.json"
+  },
+  {
+   "kit": "metal",
+   "n": 5,
+   "name": "Gated 84",
+   "archetype": "vintage",
+   "room": "gated",
+   "file": "metal/05-gated-84.json"
+  },
+  {
+   "kit": "metal",
+   "n": 6,
+   "name": "Thrash Direto",
+   "archetype": "genero",
+   "room": "garagem",
+   "file": "metal/06-thrash-direto.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "extreme/01-natural.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "extreme/02-punch.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "extreme/03-sala-grande.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "extreme/04-seco.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 5,
+   "name": "Gated Death",
+   "archetype": "vintage",
+   "room": "gated",
+   "file": "extreme/05-gated-death.json"
+  },
+  {
+   "kit": "extreme",
+   "n": 6,
+   "name": "Blast",
+   "archetype": "genero",
+   "room": "seco",
+   "file": "extreme/06-blast.json"
+  },
+  {
+   "kit": "naked",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "naked/01-natural.json"
+  },
+  {
+   "kit": "naked",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "naked/02-punch.json"
+  },
+  {
+   "kit": "naked",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "naked/03-sala-grande.json"
+  },
+  {
+   "kit": "naked",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "naked/04-seco.json"
+  },
+  {
+   "kit": "naked",
+   "n": 5,
+   "name": "Tape Pop",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "naked/05-tape-pop.json"
+  },
+  {
+   "kit": "naked",
+   "n": 6,
+   "name": "Pop Moderno",
+   "archetype": "genero",
+   "room": "plate",
+   "file": "naked/06-pop-moderno.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "vintage/01-natural.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "vintage/02-punch.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 3,
+   "name": "Sala Grande Morta",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "vintage/03-sala-grande-morta.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 4,
+   "name": "Seco",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "vintage/04-seco.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 5,
+   "name": "Lo-Fi 73",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "vintage/05-lo-fi-73.json"
+  },
+  {
+   "kit": "vintage",
+   "n": 6,
+   "name": "Seul 1973",
+   "archetype": "genero",
+   "room": "seco",
+   "file": "vintage/06-seul-1973.json"
+  },
+  {
+   "kit": "garage",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "natural",
+   "room": "estudio-principal",
+   "file": "garage/01-natural.json"
+  },
+  {
+   "kit": "garage",
+   "n": 2,
+   "name": "Punch",
+   "archetype": "punch",
+   "room": "estudio-pequeno",
+   "file": "garage/02-punch.json"
+  },
+  {
+   "kit": "garage",
+   "n": 3,
+   "name": "Sala Grande",
+   "archetype": "sala-grande",
+   "room": "sala-grande",
+   "file": "garage/03-sala-grande.json"
+  },
+  {
+   "kit": "garage",
+   "n": 4,
+   "name": "Booth Emprestado",
+   "archetype": "seco",
+   "room": "seco",
+   "file": "garage/04-booth-emprestado.json"
+  },
+  {
+   "kit": "garage",
+   "n": 5,
+   "name": "Fita Cassete",
+   "archetype": "vintage",
+   "room": "plate",
+   "file": "garage/05-fita-cassete.json"
+  },
+  {
+   "kit": "garage",
+   "n": 6,
+   "name": "Ensaio Cru",
+   "archetype": "genero",
+   "room": "garagem",
+   "file": "garage/06-ensaio-cru.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 1,
+   "name": "Natural",
+   "archetype": "percussao",
+   "room": "estudio-principal",
+   "file": "percussao/01-natural.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 2,
+   "name": "Samba de Enredo",
+   "archetype": "percussao",
+   "room": "clube",
+   "file": "percussao/02-samba-de-enredo.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 3,
+   "name": "Pagode",
+   "archetype": "percussao",
+   "room": "estudio-pequeno",
+   "file": "percussao/03-pagode.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 4,
+   "name": "Bossa Percussiva",
+   "archetype": "percussao",
+   "room": "estudio-pequeno",
+   "file": "percussao/04-bossa-percussiva.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 5,
+   "name": "Bobobo Ensemble",
+   "archetype": "percussao",
+   "room": "sala-grande",
+   "file": "percussao/05-bobobo-ensemble.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 6,
+   "name": "Cajon Acustico",
+   "archetype": "percussao",
+   "room": "clube",
+   "file": "percussao/06-cajon-acustico.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 7,
+   "name": "Igreja Ambiente",
+   "archetype": "percussao",
+   "room": "igreja",
+   "file": "percussao/07-igreja-ambiente.json"
+  },
+  {
+   "kit": "percussao",
+   "n": 8,
+   "name": "Objetos Sommerhack",
+   "archetype": "percussao",
+   "room": "seco",
+   "file": "percussao/08-objetos-sommerhack.json"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+project(opendrums-motor CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Threads REQUIRED)
+add_library(opendrums_motor INTERFACE)
+target_include_directories(opendrums_motor INTERFACE include)
+target_link_libraries(opendrums_motor INTERFACE Threads::Threads)
+add_executable(test_motor tests/test_motor.cpp)
+target_link_libraries(test_motor PRIVATE opendrums_motor)
+add_executable(test_fases1_2 tests/test_fases1_2.cpp)
+target_link_libraries(test_fases1_2 PRIVATE opendrums_motor)
+add_executable(test_streaming tests/test_streaming.cpp)
+target_link_libraries(test_streaming PRIVATE opendrums_motor)
+add_executable(render_prova tools/render_prova.cpp)
+target_link_libraries(render_prova PRIVATE opendrums_motor)
+add_executable(measure_streaming tools/measure_streaming.cpp)
+target_link_libraries(measure_streaming PRIVATE opendrums_motor)
+enable_testing()
+add_test(NAME test_motor COMMAND test_motor)
+add_test(NAME test_fases1_2 COMMAND test_fases1_2
+         ${CMAKE_CURRENT_SOURCE_DIR}/testdata/synthetic-kit
+         ${CMAKE_CURRENT_SOURCE_DIR}/testdata)
+add_test(NAME test_streaming COMMAND test_streaming
+         ${CMAKE_CURRENT_SOURCE_DIR}/testdata/synthetic-kit
+         ${CMAKE_CURRENT_SOURCE_DIR}/testdata)

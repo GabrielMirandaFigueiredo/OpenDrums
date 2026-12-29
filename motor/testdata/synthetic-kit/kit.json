@@ -1,0 +1,749 @@
+{
+ "schemaVersion": 1,
+ "id": "synthetic-test-kit",
+ "name": "Kit sintetico de teste (nao e kit real)",
+ "license": "CC0-1.0",
+ "attribution": "Sons sintetizados por tools/make_synthetic_pack.py",
+ "slots": [
+  {
+   "id": "kick",
+   "family": "kick",
+   "strip": "kick",
+   "chokeGroup": 0,
+   "piece": "syn-kick-22"
+  },
+  {
+   "id": "snare",
+   "family": "snare",
+   "strip": "snare",
+   "chokeGroup": 0,
+   "piece": "syn-snare-14"
+  },
+  {
+   "id": "tom1",
+   "family": "tom",
+   "strip": "tom1",
+   "chokeGroup": 0,
+   "piece": "syn-tom-12"
+  },
+  {
+   "id": "floor",
+   "family": "tom",
+   "strip": "floor",
+   "chokeGroup": 0,
+   "piece": "syn-floor-16"
+  },
+  {
+   "id": "hihat",
+   "family": "hihat",
+   "strip": "hihat",
+   "chokeGroup": 1,
+   "piece": "syn-hat-14"
+  },
+  {
+   "id": "crash1",
+   "family": "cymbal",
+   "strip": "crash1",
+   "chokeGroup": 2,
+   "piece": "syn-crash-16"
+  },
+  {
+   "id": "ride",
+   "family": "cymbal",
+   "strip": "ride",
+   "chokeGroup": 0,
+   "piece": "syn-ride-20"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "syn-kick-22",
+   "family": "kick",
+   "label": "Kick sintetico 22",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-kick-22-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-kick-22-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-kick-22-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-kick-22-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-kick-22-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-kick-22-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 22,
+   "depthIn": 18
+  },
+  {
+   "id": "syn-snare-14",
+   "family": "snare",
+   "label": "Caixa sintetica 14x5.5",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 70,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "velMin": 71,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-hit-v71-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-hit-v71-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-hit-v71-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-hit-v71-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-hit-v71-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-hit-v71-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "rimshot",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-rimshot-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-rimshot-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-rimshot-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sidestick",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-snare-14-sidestick-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-snare-14-sidestick-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-snare-14-sidestick-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 14,
+   "depthIn": 5.5
+  },
+  {
+   "id": "syn-tom-12",
+   "family": "tom",
+   "label": "Tom sintetico 12",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-tom-12-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-tom-12-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-tom-12-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-tom-12-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-tom-12-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-tom-12-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 12,
+   "depthIn": 9
+  },
+  {
+   "id": "syn-floor-16",
+   "family": "tom",
+   "label": "Surdo sintetico 16",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-floor-16-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-floor-16-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-floor-16-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-floor-16-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-floor-16-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-floor-16-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 16,
+   "depthIn": 16
+  },
+  {
+   "id": "syn-hat-14",
+   "family": "hihat",
+   "label": "Chimbal sintetico 14",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "closed",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-closed-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-closed-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-closed-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-closed-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-closed-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-closed-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "openness": 0.0
+    },
+    {
+     "id": "half",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-half-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-half-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-half-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-half-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-half-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-half-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "openness": 0.5
+    },
+    {
+     "id": "open",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-open-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-open-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-open-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-open-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-open-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-open-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "openness": 1.0
+    },
+    {
+     "id": "pedal",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-hat-14-pedal-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-hat-14-pedal-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-hat-14-pedal-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 14
+  },
+  {
+   "id": "syn-crash-16",
+   "family": "cymbal",
+   "label": "Crash sintetico 16",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-crash-16-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-crash-16-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-crash-16-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-crash-16-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-crash-16-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-crash-16-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 16
+  },
+  {
+   "id": "syn-ride-20",
+   "family": "cymbal",
+   "label": "Ride sintetico 20",
+   "finishId": "synthetic",
+   "gainDb": 0.0,
+   "tuneSemitones": 0.0,
+   "articulations": [
+    {
+     "id": "hit",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-ride-20-hit-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-ride-20-hit-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-ride-20-hit-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        },
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-ride-20-hit-v1-t1-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-ride-20-hit-v1-t1-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-ride-20-hit-v1-t1-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bell",
+     "layers": [
+      {
+       "velMin": 1,
+       "velMax": 127,
+       "takes": [
+        {
+         "stems": [
+          {
+           "kind": "close",
+           "file": "audio/syn-ride-20-bell-v1-t0-close.flac",
+           "gainDb": 0.0
+          },
+          {
+           "kind": "overhead",
+           "file": "audio/syn-ride-20-bell-v1-t0-oh.flac",
+           "gainDb": -3.0
+          },
+          {
+           "kind": "room",
+           "file": "audio/syn-ride-20-bell-v1-t0-room.flac",
+           "gainDb": -6.0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "diameterIn": 20
+  }
+ ]
+}

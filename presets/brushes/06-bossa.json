@@ -1,0 +1,911 @@
+{
+ "schemaVersion": 1,
+ "status": "APROVADO-por-Gabriel-2026-12-29",
+ "id": "brushes-bossa",
+ "name": "Bossa",
+ "kit": "brushes",
+ "kitName": "Brushes Kit",
+ "source": "Swirly Drums",
+ "archetype": "genero",
+ "intent": "vassourinha varrendo, surdo de bossa no floor abafado, prato sussurrando",
+ "articulationSet": "brushes-stir",
+ "visualNote": null,
+ "pieces": {
+  "kick": {
+   "pieceId": "brushes:cajon-pedal",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -1,
+   "tuneSemitones": -0.4,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "snare": {
+   "pieceId": "brushes:snare",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -0.5,
+   "tuneSemitones": 0.0,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "tom1": {
+   "pieceId": "brushes:tom1",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "tom2": {
+   "pieceId": "brushes:tom2",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "tom3": {
+   "pieceId": "brushes:tom3",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "floor": {
+   "pieceId": "brushes:floor",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.5,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "hihat": {
+   "pieceId": "brushes:hihat",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -4,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -1,
+    "roomDb": -12
+   }
+  },
+  "crash1": {
+   "pieceId": "brushes:crash1",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -1,
+    "roomDb": -12
+   }
+  },
+  "crash2": {
+   "pieceId": "brushes:crash2",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -1,
+    "roomDb": -12
+   }
+  },
+  "ride": {
+   "pieceId": "brushes:ride",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -3,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -1,
+    "roomDb": -12
+   }
+  },
+  "splash": {
+   "pieceId": "brushes:splash",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "china": {
+   "pieceId": "brushes:china",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "cowbell": {
+   "pieceId": "brushes:cowbell",
+   "sourceKit": "brushes",
+   "present": true,
+   "articulationSet": "brushes-stir",
+   "volumeDb": -2,
+   "tuneSemitones": -0.2,
+   "micGainDb": {
+    "closeDb": 0,
+    "overheadDb": -3,
+    "roomDb": -12
+   }
+  },
+  "tambourine": {
+   "pieceId": "brushes:tambourine",
+   "sourceKit": "brushes",
+   "present": false,
+   "articulationSet": null,
+   "volumeDb": null,
+   "tuneSemitones": 0,
+   "micGainDb": {
+    "closeDb": null,
+    "overheadDb": null,
+    "roomDb": null
+   }
+  }
+ },
+ "mixer": {
+  "strips": [
+   {
+    "slot": "kick",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 60,
+      "gainDb": 0.8,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 300,
+      "gainDb": -1.1,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 3500,
+      "gainDb": 0.6,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 8000,
+      "gainDb": -0.4,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -17,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -1.5,
+    "pan": 0,
+    "sendReverb": 0.3,
+    "sendParallel": 0.03,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "snare",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 180,
+      "gainDb": 0.5,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 450,
+      "gainDb": -0.8,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4500,
+      "gainDb": -0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 9000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -1,
+    "pan": 0,
+    "sendReverb": 0.3,
+    "sendParallel": 0.03,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "tom1",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -2,
+    "pan": -0.25,
+    "sendReverb": 0.3,
+    "sendParallel": 0.03,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "tom2",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -2,
+    "pan": 0.05,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "tom3",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -2,
+    "pan": 0.3,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "floor",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -2,
+    "pan": 0.45,
+    "sendReverb": 0.3,
+    "sendParallel": 0.03,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "hihat",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 300,
+      "gainDb": -2.2,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 900,
+      "gainDb": -1.1,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 6000,
+      "gainDb": 0.0,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 12000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -4.5,
+    "pan": -0.35,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "crash1",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": -2.2,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -0.6,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.0,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -5,
+    "pan": -0.55,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "crash2",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": -2.2,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -0.6,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.0,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -5,
+    "pan": 0.55,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "ride",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": -1.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -0.6,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.0,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.7,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -4,
+    "pan": 0.4,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "splash",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": -2.2,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": 0.0,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.0,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -7,
+    "pan": -0.15,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "china",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": -2.2,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": 0.0,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.6,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.8,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -9,
+     "ratio": 1.5,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 0.6
+    },
+    "faderDb": -6,
+    "pan": 0.65,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "cowbell",
+    "present": true,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -2,
+    "pan": 0.2,
+    "sendReverb": 0.3,
+    "sendParallel": 0.01,
+    "mute": false,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   },
+   {
+    "slot": "tambourine",
+    "present": false,
+    "eq": {
+     "on": true,
+     "lf": {
+      "freqHz": 100,
+      "gainDb": 0.7,
+      "q": 0.8,
+      "bell": false
+     },
+     "lmf": {
+      "freqHz": 500,
+      "gainDb": -1.4,
+      "q": 1.1
+     },
+     "hmf": {
+      "freqHz": 4000,
+      "gainDb": 0.3,
+      "q": 1.0
+     },
+     "hf": {
+      "freqHz": 10000,
+      "gainDb": -0.3,
+      "q": 0.7,
+      "bell": false
+     }
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -15,
+     "ratio": 2,
+     "attackMs": 45,
+     "fastAttack": false,
+     "releaseMs": 350,
+     "makeupDb": 1.2
+    },
+    "faderDb": -60,
+    "pan": -0.45,
+    "sendReverb": 0,
+    "sendParallel": 0,
+    "mute": true,
+    "solo": false,
+    "phaseInvert": false,
+    "route": "master"
+   }
+  ],
+  "buses": {
+   "overhead": {
+    "faderDb": -3,
+    "eq": {
+     "on": true,
+     "hfGainDb": 0
+    },
+    "note": "bus c/ strip completa = proposta pendente Gabriel (MOTOR-NOVO fila 1)"
+   },
+   "room": {
+    "faderDb": -12,
+    "note": "separado do reverb; null/ausente onde a fonte nao tem room"
+   },
+   "parallel": {
+    "thresholdDb": -30,
+    "ratio": 8,
+    "attackMs": 1,
+    "fastAttack": true,
+    "releaseMs": 120,
+    "makeupDb": 6,
+    "returnDb": -30
+   },
+   "reverb": {
+    "returnDb": -14.0,
+    "type": "estudio-pequeno"
+   },
+   "master": {
+    "faderDb": -5,
+    "limiter": "sem limiter escondido; trim no preset"
+   }
+  }
+ },
+ "room": {
+  "id": "estudio-pequeno",
+  "name": "Estudio Pequeno",
+  "rt60TargetS": 0.8,
+  "preDelayMs": 12,
+  "mixKnob": 0.18,
+  "size": 1.0,
+  "dampingHigh": 0.5,
+  "dampingLow": 0.4,
+  "width": 1.0,
+  "note": "knob na tela do kit = mesmo parametro do return"
+ },
+ "humanization": {
+  "velocityPct": 13,
+  "timingMs": 11,
+  "seed": "fixa-ao-carregar-preset",
+  "note": "timing vale p/ groove/audicao; MIDI ao vivo opcional c/ latencia declarada (decisao pendente)"
+ },
+ "extrasDisponiveis": [
+  "wetAmb",
+  "cajonKick",
+  "brokenCrash"
+ ],
+ "coerenciaKit": "so vassourinhas; room=wet (nao somar dry+wet por padrao)",
+ "gate": {
+  "renderRequired": true,
+  "truePeakMaxDbTP": -1.0,
+  "oversampling": "4x",
+  "status": "MEDIDO-28/12/2026 packs reais gateTP -9.23 dBTP estresseTP -7.70 dBTP demoTP -14.24 dBTP (RELATORIO-RENDER-TODOS.md)",
+  "regra": "preset que clipa volta p/ trim no preset; nao entra sem medicao"
+ },
+ "caveats": [
+  "valores de desenho, calibrar de ouvido com packs reais",
+  "esquema 6/kit e proposta nao aprovada"
+ ]
+}

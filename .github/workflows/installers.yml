@@ -38,7 +38,12 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.1"
+  OD_VERSION: "0.1.2"
+  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.2
+  # reaproveita packs-v0.1.1 (9 kits ja convertidos); so os 5 Karoryfer
+  # que falharam na validacao convertem e entram na mesma prerelease.
+  # Subir PACKS_VERSION so quando os packs precisarem reconverter.
+  PACKS_VERSION: "0.1.1"
   BLEED: ${{ inputs.bleed || 'both' }}
   MODE: ${{ inputs.mode || 'per-kit' }}
 jobs:
@@ -66,12 +71,10 @@ jobs:
       - name: Versao e tag dos packs
         shell: bash
         run: |
-          V="$OD_VERSION"
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            V="${GITHUB_REF_NAME#v}"
-            echo "OD_VERSION=$V" >> "$GITHUB_ENV"
+            echo "OD_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
           fi
-          echo "PACKS_TAG=packs-v$V" >> "$GITHUB_ENV"
+          echo "PACKS_TAG=packs-v$PACKS_VERSION" >> "$GITHUB_ENV"
       - name: Kit ja convertido nesta versao?
         id: cache
         shell: bash
@@ -157,10 +160,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V="$OD_VERSION"
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; fi
           mkdir -p packs-dl packs-src
-          gh release download "packs-v$V" --dir packs-dl \
+          gh release download "packs-v$PACKS_VERSION" --dir packs-dl \
             --pattern 'opendrums-pack-*.tar.zst*'
           # remonta partes > 1,9 GB (metal-kit)
           for p in packs-dl/*.tar.zst.part00; do

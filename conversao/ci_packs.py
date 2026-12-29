@@ -30,8 +30,17 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTES = ROOT / "fontes"
-PACKS = ROOT / "packs"
+# Os conversores (dora/luzia/vera/ciro/otto) usam ROOT fixo
+# ~/workspace/opendrums: leem fontes/ e escrevem packs/ LA, nao na
+# raiz do checkout. Se esse caminho ja existe como diretorio real
+# (dev local, checkout em repo-staging/), fontes/packs sao os dele --
+# validar/empacotar ROOT/packs olharia um pack antigo/inexistente.
+# Se nao existe (runner do Actions), main() cria symlink
+# ~/workspace/opendrums -> ROOT e os dois caminhos coincidem.
+CANONICAL = Path.home() / "workspace/opendrums"
+WORK = CANONICAL if CANONICAL.is_dir() else ROOT
+FONTES = WORK / "fontes"
+PACKS = WORK / "packs"
 DIST = ROOT / "dist-packs"
 SPLIT_BYTES = 1900 * 1024 * 1024
 
@@ -285,7 +294,7 @@ def pack(kit):
     members = [kit] + (["garage-originals"] if kit == "garage-kit" else [])
     for m in members:
         if not (PACKS / m).is_dir():
-            sys.exit(f"ERRO: packs/{m} nao existe; rode convert antes")
+            sys.exit(f"ERRO: {PACKS / m} nao existe; rode convert antes")
     run(["tar", "--zstd", "-cf", str(out), "-C", str(PACKS), *members])
     size = out.stat().st_size
     print(f"{out.name}: {size} bytes ({size / 1e6:.1f} MB)")
@@ -297,7 +306,21 @@ def pack(kit):
             print(f"  {p.name}: {p.stat().st_size} bytes")
 
 
+def ensure_canonical_link():
+    """Sem ~/workspace/opendrums (runner), aponta-o para o checkout,
+    para os conversores lerem/escreverem no mesmo lugar que este
+    script baixa (fontes/) e valida/empacota (packs/)."""
+    if CANONICAL.is_dir():
+        return
+    CANONICAL.parent.mkdir(parents=True, exist_ok=True)
+    if CANONICAL.is_symlink() or CANONICAL.exists():
+        CANONICAL.unlink()
+    CANONICAL.symlink_to(ROOT, target_is_directory=True)
+    print(f"symlink {CANONICAL} -> {ROOT}")
+
+
 def main(argv):
+    ensure_canonical_link()
     if len(argv) < 2 or argv[1] == "list":
         print("\n".join(sorted(KITS)))
         return 0

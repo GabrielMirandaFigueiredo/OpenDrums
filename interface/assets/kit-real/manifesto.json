@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "canvas1x": [
+  1280,
+  720
+ ],
+ "nota": "fracoes do canvas 1280x720; z=maior na frente; hit-test: alfa>0.35, maior z ganha (SPRITES-HITTEST.md §7)",
+ "slots": {
+  "kick": {
+   "arquivo": "sprites/kick.png",
+   "z": 30,
+   "tipo": "kick",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.42891,
+    0.72361
+   ],
+   "tamanhoFracaoCanvas": [
+    0.13437,
+    0.225
+   ],
+   "centroFracaoCanvas": [
+    0.49609,
+    0.83611
+   ],
+   "raioFracaoCanvas": [
+    0.06719,
+    0.1125
+   ]
+  },
+  "snare": {
+   "arquivo": "sprites/snare.png",
+   "z": 60,
+   "tipo": "drum",
+   "origem": "sprites-pipeline/prova/snare.png (holdout real)",
+   "offsetFracaoCanvas": [
+    0.31641,
+    0.69444
+   ],
+   "tamanhoFracaoCanvas": [
+    0.11094,
+    0.15278
+   ],
+   "centroFracaoCanvas": [
+    0.37188,
+    0.75
+   ],
+   "raioFracaoCanvas": [
+    0.05547,
+    0.03944
+   ]
+  },
+  "tom1": {
+   "arquivo": "sprites/tom1.png",
+   "z": 40,
+   "tipo": "drum",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.41484,
+    0.5875
+   ],
+   "tamanhoFracaoCanvas": [
+    0.07187,
+    0.14444
+   ],
+   "centroFracaoCanvas": [
+    0.45078,
+    0.61806
+   ],
+   "raioFracaoCanvas": [
+    0.03594,
+    0.02556
+   ]
+  },
+  "tom2": {
+   "arquivo": "sprites/tom2.png",
+   "z": 40,
+   "tipo": "drum",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.48828,
+    0.57639
+   ],
+   "tamanhoFracaoCanvas": [
+    0.07656,
+    0.15556
+   ],
+   "centroFracaoCanvas": [
+    0.52656,
+    0.60833
+   ],
+   "raioFracaoCanvas": [
+    0.03828,
+    0.02722
+   ]
+  },
+  "tom3": {
+   "arquivo": "sprites/tom3.png",
+   "z": 45,
+   "tipo": "drum",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.57188,
+    0.6875
+   ],
+   "tamanhoFracaoCanvas": [
+    0.09375,
+    0.20833
+   ],
+   "centroFracaoCanvas": [
+    0.61875,
+    0.725
+   ],
+   "raioFracaoCanvas": [
+    0.04688,
+    0.03333
+   ]
+  },
+  "floor": {
+   "arquivo": "sprites/floor.png",
+   "z": 50,
+   "tipo": "drum",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.66875,
+    0.69722
+   ],
+   "tamanhoFracaoCanvas": [
+    0.12031,
+    0.25556
+   ],
+   "centroFracaoCanvas": [
+    0.72891,
+    0.74306
+   ],
+   "raioFracaoCanvas": [
+    0.06016,
+    0.04278
+   ]
+  },
+  "hihat": {
+   "arquivo": "sprites/hihat.png",
+   "z": 55,
+   "tipo": "cymbal",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.20859,
+    0.65417
+   ],
+   "tamanhoFracaoCanvas": [
+    0.10469,
+    0.05833
+   ],
+   "centroFracaoCanvas": [
+    0.26094,
+    0.68333
+   ],
+   "raioFracaoCanvas": [
+    0.05234,
+    0.02917
+   ]
+  },
+  "crash1": {
+   "arquivo": "sprites/crash1.png",
+   "z": 20,
+   "tipo": "cymbal",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.28672,
+    0.43889
+   ],
+   "tamanhoFracaoCanvas": [
+    0.09922,
+    0.075
+   ],
+   "centroFracaoCanvas": [
+    0.33594,
+    0.47639
+   ],
+   "raioFracaoCanvas": [
+    0.04961,
+    0.0375
+   ]
+  },
+  "crash2": {
+   "arquivo": "sprites/crash2.png",
+   "z": 20,
+   "tipo": "cymbal",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.53438,
+    0.40694
+   ],
+   "tamanhoFracaoCanvas": [
+    0.08359,
+    0.06389
+   ],
+   "centroFracaoCanvas": [
+    0.57578,
+    0.43889
+   ],
+   "raioFracaoCanvas": [
+    0.0418,
+    0.03194
+   ]
+  },
+  "ride": {
+   "arquivo": "sprites/ride.png",
+   "z": 35,
+   "tipo": "cymbal",
+   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
+   "offsetFracaoCanvas": [
+    0.62891,
+    0.49444
+   ],
+   "tamanhoFracaoCanvas": [
+    0.12187,
+    0.09306
+   ],
+   "centroFracaoCanvas": [
+    0.68984,
+    0.54167
+   ],
+   "raioFracaoCanvas": [
+    0.06094,
+    0.04653
+   ]
+  }
+ },
+ "variantesCaixa": {
+  "arena": "sprites/snare-arena.png",
+  "vintage": "sprites/snare-vintage.png",
+  "garage": "sprites/snare-garage.png",
+  "naked": "sprites/snare-naked.png",
+  "metal": "sprites/snare-metal.png",
+  "jazz": "sprites/snare-jazz.png"
+ }
+}

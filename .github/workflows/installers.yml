@@ -1,0 +1,229 @@
+name: Instaladores do OpenDrums (Windows, Linux e Mac)
+# Padrao Mr. M. Bleed C (decisao de Gabriel): padrao SEM bleed, com
+# bleed opt-in kit a kit; Studio incluso leve sem bleed no principal.
+#   bleed: both | none | full   mode: per-kit | bundle | plugin-only
+# Padrao both+per-kit: principal (plugin+Studio sem bleed) + pacote
+# -sem-bleed por kit + pacote -com-bleed opt-in (kits com bleed na
+# fonte; Studio so com bleed, pois o sem ja vai incluso).
+# Os packs (GBs) NAO vivem no repo. O CI baixa o arquivo de packs de
+# vars.PACKS_ARCHIVE_URL (tar.zst com um diretorio por kit; pode ser
+# .partNN concatenado). Sem essa variavel, sai so o plugin, com aviso.
+# Release: somente em tag v* -- e so com autorizacao de Gabriel.
+# Push/PR compilam o plugin (sem packs, sem release) como checagem.
+# Nomes dos instaladores principais (Check for Updates procura estes):
+#   OpenDrums-Windows-Installer.exe / OpenDrums-macOS.pkg / OpenDrums-Linux.deb
+# Kits opcionais: opendrums-kit-<kit>-sem-bleed.* (padrao) e
+# opendrums-kit-<kit>-com-bleed.* (opt-in), por sistema.
+# GARAGE/SHITTY KIT (decisao Gabriel 29/12): download OPCIONAL separado,
+# fora do instalador principal e do bundle, com arquivos originais
+# intocados (packs-src/garage-originals -> originals/ShittyKit) e
+# descricao das modificacoes (MODIFICACOES-OPENDRUMS.txt) no pacote.
+on:
+  workflow_dispatch:
+    inputs:
+      bleed: {type: choice, options: [both, none, full], default: both}
+      mode:  {type: choice, options: [bundle, per-kit, plugin-only], default: per-kit}
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+env:
+  # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
+  # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
+  OD_VERSION: "0.1.0"
+  BLEED: ${{ inputs.bleed || 'both' }}
+  MODE: ${{ inputs.mode || 'per-kit' }}
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, name: windows}
+          - {os: ubuntu-22.04,   name: linux}
+          - {os: macos-latest,   name: macos}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versao a partir da tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: echo "OD_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+      # Packs sao opcionais: se packs-src/ ja existir no workspace (cache/
+      # runner proprio) usa; senao baixa de vars.PACKS_ARCHIVE_URL em
+      # tag/dispatch; sem packs o workflow NAO falha -- sai instalador so
+      # do plugin, com aviso (principal sem Studio incluso).
+      - name: Baixar packs (se configurado, so tag/dispatch)
+        if: >-
+          vars.PACKS_ARCHIVE_URL != '' &&
+          (startsWith(github.ref, 'refs/tags/v') ||
+           github.event_name == 'workflow_dispatch')
+        shell: bash
+        run: |
+          if [ -d packs-src ]; then echo "packs-src ja presente"; ls packs-src; exit 0; fi
+          mkdir -p packs-src
+          curl -fL "${{ vars.PACKS_ARCHIVE_URL }}" -o packs.tar.zst
+          tar --zstd -xf packs.tar.zst -C packs-src
+          ls packs-src
+      - name: Garage opcional separado (fora do principal/bundle)
+        shell: bash
+        run: |
+          echo "garage-kit: so pacote opcional por kit, com originais + modificacoes"
+          ls packs-src/garage-originals 2>/dev/null || echo "::warning::sem garage-originals no archive de packs"
+      - name: Aviso sem packs
+        shell: bash
+        run: |
+          if [ ! -d packs-src ]; then
+            echo "::warning::sem packs - instalador SO do plugin (sem Studio incluso)"
+          fi
+      - name: Dependencias JUCE (Linux)
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libasound2-dev \
+            libfreetype6-dev libx11-dev libxext-dev libxinerama-dev \
+            libxrandr-dev libxcursor-dev libgl1-mesa-dev pkg-config zstd
+      - name: Compilar processor
+        shell: bash
+        run: |
+          if [ "${{ matrix.name }}" = windows ]; then
+            cmake -S processor -B build -A x64 -DOPENDRUMS_BUILD_TESTS=OFF
+          elif [ "${{ matrix.name }}" = macos ]; then
+            cmake -S processor -B build -DCMAKE_BUILD_TYPE=Release \
+              -DOPENDRUMS_BUILD_TESTS=OFF -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+          else
+            cmake -S processor -B build -DCMAKE_BUILD_TYPE=Release -DOPENDRUMS_BUILD_TESTS=OFF
+          fi
+          cmake --build build --config Release --parallel \
+            --target OpenDrums_VST3 OpenDrums_Standalone \
+            ${{ matrix.name == 'macos' && 'OpenDrums_AU' || '' }}
+      - name: Preparar dist
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -r build/OpenDrums_artefacts/Release/VST3/*.vst3 dist/
+          cp -r build/OpenDrums_artefacts/Release/Standalone/* dist/ || true
+          cp -r build/OpenDrums_artefacts/Release/AU/*.component dist/ 2>/dev/null || true
+          find dist -maxdepth 2 | sort
+      - name: Pacotes Linux (.deb + tar)
+        if: matrix.name == 'linux'
+        run: |
+          chmod +x instaladores/linux/*.sh
+          instaladores/linux/build-packages.sh dist "$OD_VERSION" out \
+            --bleed "$BLEED" --mode "$MODE" \
+            $([ -d packs-src ] && echo '--packs packs-src')
+      - name: Pacotes macOS (.pkg + .dmg)
+        if: matrix.name == 'macos'
+        run: |
+          chmod +x instaladores/macos/build-pkg.sh
+          instaladores/macos/build-pkg.sh dist "$OD_VERSION" out \
+            --bleed "$BLEED" --mode "$MODE" \
+            $([ -d packs-src ] && echo '--packs packs-src')
+      - name: Instalador Windows (Inno Setup)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          # Bleed C: principal = plugin + Studio sem bleed; por-kit =
+          # 1 .exe -sem-bleed (padrao) e 1 -com-bleed (opt-in) por kit.
+          New-Item -ItemType Directory -Force staged/packs, out | Out-Null
+          choco install innosetup -y --no-progress
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          function Build-Installer($outputName) {
+            & $iscc "/DSourceDir=$((Resolve-Path dist).Path)" `
+              "/DStagedDir=$((Resolve-Path staged).Path)" `
+              "/DAppVersion=$env:OD_VERSION" `
+              "/DOutputName=$outputName" instaladores\windows\OpenDrums.iss
+            if ($LASTEXITCODE -ne 0) { throw "ISCC falhou: $outputName" }
+          }
+          function Stage-Kit($kitDir, $variant) {
+            Remove-Item staged/packs/* -Recurse -Force -ErrorAction SilentlyContinue
+            $origArgs = @()
+            if ($kitDir.Name -eq 'garage-kit' -and (Test-Path 'packs-src/garage-originals')) {
+              $origArgs = @('--originals', 'packs-src/garage-originals') }
+            python instaladores/tools/stage_pack.py $kitDir.FullName `
+              "staged/packs/$($kitDir.Name)" --bleed $variant @origArgs
+            if ($LASTEXITCODE -ne 0) { throw "stage_pack falhou: $($kitDir.Name) $variant" }
+            python instaladores/tools/gen_windows_include.py staged/packs `
+              instaladores/windows/packs.iss.inc
+          }
+          function Has-Bleed($kitDir) {
+            $kit = Get-Content "$($kitDir.FullName)/kit.json" -Raw | ConvertFrom-Json
+            foreach ($piece in $kit.pieces) { foreach ($art in $piece.articulations) {
+              foreach ($layer in $art.layers) { foreach ($take in $layer.takes) {
+                foreach ($stem in $take.stems) {
+                  if ($stem.role -eq 'bleed') { return $true } } } } } }
+            return $false
+          }
+          $kits = @()
+          if (Test-Path packs-src) {
+            $kits = @(Get-ChildItem packs-src -Directory |
+              Where-Object { $_.Name -notlike '*-sem-bleed' })
+          }
+          if ($env:MODE -eq "bundle") {
+            # Variante unica; both = sem bleed (bundle leve).
+            $variant = if ($env:BLEED -eq "full") { "full" } else { "none" }
+            foreach ($kit in $kits) {
+              if ($kit.Name -eq 'garage-kit') { continue } # opcional separado
+              python instaladores/tools/stage_pack.py $kit.FullName `
+                "staged/packs/$($kit.Name)" --bleed $variant }
+            python instaladores/tools/gen_windows_include.py staged/packs `
+              instaladores/windows/packs.iss.inc
+            Build-Installer "OpenDrums-Windows-Installer"
+          } else {
+            # Principal: so o Studio, sem bleed (incluso leve).
+            $studio = $kits | Where-Object { $_.Name -eq 'studio-kit' }
+            if ($studio) { Stage-Kit $studio "none" } else {
+              Write-Warning "sem studio-kit: principal so com o plugin"
+              python instaladores/tools/gen_windows_include.py staged/packs `
+                instaladores/windows/packs.iss.inc }
+            Build-Installer "OpenDrums-Windows-Installer"
+            if ($env:MODE -eq "per-kit") {
+              foreach ($kit in $kits) {
+                $variants = @()
+                if ($env:BLEED -ne "full" -and $kit.Name -ne 'studio-kit') { $variants += "none" }
+                if ($env:BLEED -ne "none") { $variants += "full" }
+                foreach ($variant in $variants) {
+                  $suffix = if ($variant -eq "full") { "com-bleed" } else { "sem-bleed" }
+                  if ($variant -eq "full" -and -not (Has-Bleed $kit)) {
+                    Write-Host "kit $($kit.Name): fonte sem bleed, sem pacote com-bleed"
+                    continue }
+                  Stage-Kit $kit $variant
+                  Build-Installer "opendrums-kit-$($kit.Name)-$suffix-Windows-Installer"
+                }
+              }
+            }
+          }
+          Copy-Item instaladores/windows/*.exe out/
+          Compress-Archive -Path "dist/*" -DestinationPath "out/OpenDrums-Windows.zip" -Force
+      - name: Checksums
+        shell: bash
+        run: cd out && (sha256sum * > SHA256SUMS.txt || shasum -a 256 * > SHA256SUMS.txt) && ls -lh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenDrums-${{ matrix.name }}-${{ env.BLEED }}-${{ env.MODE }}
+          path: out/*
+          # bundle com bleed passa de varios GB: artifact do Actions tem
+          # limite por conta; preferir per-kit. Ver RELATORIO.md.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: artifacts}
+      - name: Partir arquivos > 1,9 GB (limite de asset do GitHub = 2 GiB)
+        run: |
+          find artifacts -type f -size +1900M | while read -r f; do
+            split -b 1900M -d "$f" "$f.part" && rm "$f"; done
+          find artifacts -type f | sort
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: OpenDrums ${{ github.ref_name }}
+          generate_release_notes: true
+          body: |
+            Instaladores do OpenDrums (Yaguareté Audio). Principal: plugin + Studio sem bleed (`OpenDrums-Windows-Installer.exe`, `OpenDrums-macOS.pkg`, `OpenDrums-Linux.deb`). Kits opcionais por kit: `-sem-bleed` é o padrão; `-com-bleed` é opt-in (vazamento entre microfones, maior). Os packs de samples não vivem no repositório: são estes assets de release. Créditos e licenças dos samples: arquivo `NOTICE.md` do repositório, instalado junto ao plugin.
+            Arquivos `.partNN` devem ser concatenados antes de abrir.
+            macOS sem assinatura/notarização: botão direito → Abrir. Windows sem assinatura: o SmartScreen pode avisar.
+          files: artifacts/**/*

@@ -105,7 +105,36 @@ def validate(pack_dir):
                     counts["takes"] += 1
                     frames = set()
                     roles = [s["role"] for s in take["stems"]]
-                    if kit.get("mic_layout") == "close-only":
+                    expected = art.get("expected_stems",
+                                       piece.get("expected_stems"))
+                    if expected:
+                        # fonte sem room/overhead (ex.: Karoryfer Rusty/
+                        # Unruly): inventar mic e proibido; em vez de
+                        # exigir overhead+room, exige o conjunto EXATO
+                        # (role+name) declarado pelo conversor em todo
+                        # take -- mais forte que presenca de 2 roles.
+                        # Variante sem-bleed: expected menos bleed.
+                        exp_set = {(e["role"], e["name"]) for e in expected}
+                        if not kit.get("includes_bleed_stems"):
+                            exp_set = {(r, n) for r, n in exp_set
+                                       if r != "bleed"}
+                        got = {(s["role"], s["name"]) for s in take["stems"]}
+                        if got != exp_set:
+                            errors.append(
+                                f"{piece['id']}/{art['id']} take stems "
+                                f"{sorted(got)} != expected {sorted(exp_set)}")
+                        for role in ("overhead", "room"):
+                            if roles.count(role) > 1:
+                                errors.append(f"{piece['id']}/{art['id']} take com {role} duplicado")
+                    elif kit.get("mic_layout") == "close+room-optional":
+                        # Brushes (Swirly): fonte sem overhead; close
+                        # obrigatorio, room opcional, nenhum duplicado
+                        if "close" not in roles:
+                            errors.append(f"{piece['id']}/{art['id']} take sem close")
+                        for role in ("overhead", "room"):
+                            if roles.count(role) > 1:
+                                errors.append(f"{piece['id']}/{art['id']} take com {role} duplicado")
+                    elif kit.get("mic_layout") == "close-only":
                         # percussão: par estéreo/mono único da fonte = close;
                         # sem overhead/room inventados (sala vem do reverb)
                         if roles != ["close"]:

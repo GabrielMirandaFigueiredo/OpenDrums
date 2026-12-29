@@ -1,0 +1,66 @@
+name: Render HD das salas (paralelo)
+# Forca-tarefa 29/12/2026 (decisao de Gabriel): as 7 salas HD renderizam
+# em 7 jobs paralelos, MESMA qualidade da fila local (Blender 4.0.2,
+# Cycles, 32 samples adaptive 0.08 + OIDN, 2560x1440 -> downscale local
+# p/ 2048x1152). A VM local fica com percussao + sprites.
+# Resultado: PNGs como assets da prerelease "renders-hd" (descartavel,
+# fora do historico git). Dispara no push deste workflow ou manual.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/render-salas-hd.yml"]
+permissions:
+  contents: write
+jobs:
+  preparar-release:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Criar prerelease renders-hd (se nao existir)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view renders-hd --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+          gh release create renders-hd --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "Renders HD (assets temporarios)" \
+            --notes "PNGs HD das salas gerados pelo workflow render-salas-hd. Assets temporarios de producao; nao e release do plugin."
+  render-sala:
+    needs: preparar-release
+    strategy:
+      fail-fast: false
+      matrix:
+        sala: [seco, garagem, estudio-pequeno, estudio-principal, clube, igreja, estadio]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache do Blender 4.0.2
+        id: cache-blender
+        uses: actions/cache@v4
+        with:
+          path: blender-4.0.2-linux-x64
+          key: blender-4.0.2-linux-x64
+      - name: Baixar Blender 4.0.2 (mesma versao da fila local)
+        if: steps.cache-blender.outputs.cache-hit != 'true'
+        run: |
+          curl -fL -o blender.tar.xz https://download.blender.org/release/Blender4.0/blender-4.0.2-linux-x64.tar.xz
+          tar -xf blender.tar.xz
+      - name: Dependencias headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 > /dev/null
+      - name: Render sala ${{ matrix.sala }} (2560x1440, 32 samples)
+        run: |
+          cd blender
+          base64 -d logo-yaguarete-alpha.png.b64 > logo-yaguarete-alpha.png
+          mkdir -p out
+          time ../blender-4.0.2-linux-x64/blender -b --python cena_salas.py -- \
+            --sala ${{ matrix.sala }} --samples 32 --res 2560x1440 --outdir out
+          ls -lh out
+      - name: Enviar PNG para a prerelease renders-hd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload renders-hd \
+            "blender/out/preview-sala-${{ matrix.sala }}.png" \
+            --repo "$GITHUB_REPOSITORY" --clobber

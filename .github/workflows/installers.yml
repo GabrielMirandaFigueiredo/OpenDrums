@@ -64,7 +64,17 @@ jobs:
         run: |
           if [ -d packs-src ]; then echo "packs-src ja presente"; ls packs-src; exit 0; fi
           mkdir -p packs-src
-          curl -fL "${{ vars.PACKS_ARCHIVE_URL }}" -o packs.tar.zst
+          URL="${{ vars.PACKS_ARCHIVE_URL }}"
+          if [[ "$URL" == *.part00 ]]; then
+            # Archive em partes (asset GitHub < 2 GiB): .part00, .part01, ...
+            BASE="${URL%.part00}"; : > packs.tar.zst; i=0
+            while :; do printf -v PART "part%02d" "$i"
+              if curl -fL "$BASE.$PART" >> packs.tar.zst; then i=$((i+1));
+              elif [ "$i" -gt 0 ]; then break; else exit 1; fi; done
+            echo "partes baixadas: $i"
+          else
+            curl -fL "$URL" -o packs.tar.zst
+          fi
           tar --zstd -xf packs.tar.zst -C packs-src
           ls packs-src
       - name: Garage opcional separado (fora do principal/bundle)
@@ -159,7 +169,7 @@ jobs:
           $kits = @()
           if (Test-Path packs-src) {
             $kits = @(Get-ChildItem packs-src -Directory |
-              Where-Object { $_.Name -notlike '*-sem-bleed' })
+              Where-Object { $_.Name -notlike '*-sem-bleed' -and (Test-Path "$($_.FullName)/kit.json") })
           }
           if ($env:MODE -eq "bundle") {
             # Variante unica; both = sem bleed (bundle leve).

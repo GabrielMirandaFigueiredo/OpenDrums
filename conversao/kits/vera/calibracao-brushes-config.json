@@ -1,0 +1,107 @@
+{
+ "stem_gain_db": {
+  "close": 0.0,
+  "close:snare-bottom-dry": -3.0,
+  "close:kick-beater-dry": -5.0,
+  "close:cajon-front-dry": -10.0,
+  "room": -5.0,
+  "extra": -5.0,
+  "overhead": -5.0,
+  "bleed": -18.0
+ },
+ "optional_gain_db": -60.0,
+ "pans": {
+  "kick": 0,
+  "kick-cajon": 0,
+  "snare": -0.08,
+  "tom8": -0.4,
+  "tom10": -0.3,
+  "tom12": -0.15,
+  "tom13": 0.1,
+  "tom16": 0.3,
+  "hihat": -0.35,
+  "crash": 0.35,
+  "crash-broken": -0.45,
+  "ride": 0.3,
+  "splash": -0.2,
+  "splash-broken": 0.45,
+  "china": -0.5
+ },
+ "main_articulation": {
+  "kick": "hit",
+  "kick-cajon": "hit",
+  "snare": "center",
+  "tom8": "hit",
+  "tom10": "hit",
+  "tom12": "hit",
+  "tom13": "hit",
+  "tom16": "hit",
+  "hihat": "closed",
+  "crash": "hit",
+  "crash-broken": "hit",
+  "ride": "hit",
+  "splash": "hit",
+  "splash-broken": "hit",
+  "china": "hit"
+ },
+ "target_peak_dbfs": {
+  "kick": -11.0,
+  "kick-cajon": -11.0,
+  "snare": -10.5,
+  "tom8": -12.5,
+  "tom10": -12.0,
+  "tom12": -12.0,
+  "tom13": -11.5,
+  "tom16": -11.0,
+  "hihat": -16.0,
+  "crash": -12.5,
+  "crash-broken": -13.5,
+  "ride": -15.0,
+  "splash": -14.0,
+  "splash-broken": -14.5,
+  "china": -13.0
+ },
+ "art_offset_db": {
+  "kick/hit-buzz": 0.0,
+  "kick/pedal-noise": -12.0,
+  "snare/edge": -3.0,
+  "snare/dig": -1.0,
+  "snare/dig-release": -8.0,
+  "snare/stir-slow": -2.0,
+  "snare/stir-slow-top": -2.0,
+  "snare/stir-fast": -2.0,
+  "snare/stir-fast-top": -2.0,
+  "snare/flutter-slow": -2.0,
+  "snare/flutter-fast": -2.0,
+  "hihat/tightly-closed": -2.0,
+  "hihat/loosely-closed": 0.5,
+  "hihat/quarter-open": 1.0,
+  "hihat/half-open": 1.5,
+  "hihat/open": 2.0,
+  "hihat/pedal": -3.5,
+  "hihat/pedal-splash": -2.0,
+  "hihat/pedal-noise": -12.0
+ },
+ "worst_case": [
+  [
+   "kick",
+   "hit"
+  ],
+  [
+   "snare",
+   "center"
+  ],
+  [
+   "crash",
+   "hit"
+  ],
+  [
+   "hihat",
+   "open"
+  ],
+  [
+   "tom16",
+   "hit"
+  ]
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "kit": "naked-kit",
+ "date": "2026-12-28",
+ "status": "converted",
+ "source": {
+  "name": "Naked Drums (Wilkinson Audio; SFZ by kinwie)",
+  "url": "https://github.com/sfzinstruments/WilkinsonAudio.NakedDrums",
+  "commit": "407732a548606ac715ad8f3fbac63d9f4df77c0d",
+  "license_spdx": "CC-BY-4.0",
+  "attribution": "Naked Kit samples: Naked Drums by Wilkinson Audio, licensed CC BY 4.0; SFZ version by kinwie.",
+  "modifications": "Reorganized into OpenDrums pack; FLAC copied bit-exact; 6 mic layers named (Direct/Overheads/Close Room/Far Rooms/Mid-Side exposed as source stereo pair not decoded/China Wide OH); crash/splash/china without direct mic, none invented; source trims preserved as source_trim_db; two snares interchangeable. No normalization/EQ/compression/trim/resample."
+ },
+ "counts": {
+  "pieces": 16,
+  "articulations": 26,
+  "layers": 68,
+  "takes": 680,
+  "stems": 3840
+ },
+ "pack_bytes": 1289181271,
+ "pack_bytes_por_role": {
+  "close": 114115377,
+  "overhead": 277009395,
+  "room": 138219925,
+  "extra": 756590194
+ },
+ "pack_sem_bleed_bytes": 1289187457,
+ "counts_sem_bleed": {
+  "pieces": 16,
+  "articulations": 26,
+  "layers": 68,
+  "takes": 680,
+  "stems": 3840
+ },
+ "ram_float32_bytes": 3850699872,
+ "ram_float32_sem_bleed_bytes": 3850699872,
+ "ram_int16_bytes": 1925349936,
+ "ram_int16_sem_bleed_bytes": 1925349936,
+ "sample_rate": 44100,
+ "bit_depth": [
+  24
+ ],
+ "empty_slots": [
+  "cowbell",
+  "tambourine"
+ ],
+ "stems_padded_silence": 946,
+ "empty_stems": [
+  "audio/hihat-pedal-v001-127-t01-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t02-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t03-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t04-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t05-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t06-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t07-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t08-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t09-close-direct.flac",
+  "audio/hihat-pedal-v001-127-t10-close-direct.flac"
+ ],
+ "calibration": {
+  "stem_gain_db": {
+   "close": 0.0,
+   "close:snare-bottom": -5.0,
+   "close:kick-sub": -3.0,
+   "close:snare-top2": -3.0,
+   "overhead": -6.0,
+   "room": -9.0,
+   "extra": -12.0,
+   "extra:china-wide-oh": -12.0,
+   "bleed": -18.0
+  },
+  "pieces": {
+   "kick": {
+    "gain_db": -1.36,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -6.08,
+    "peak_depois_dbfs": -11.0
+   },
+   "snare1": {
+    "gain_db": -7.54,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": 0.1,
+    "peak_depois_dbfs": -10.5
+   },
+   "snare2": {
+    "gain_db": -6.62,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": 2.49,
+    "peak_depois_dbfs": -10.5
+   },
+   "tom10": {
+    "gain_db": -5.71,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -5.4,
+    "peak_depois_dbfs": -12.0
+   },
+   "tom12": {
+    "gain_db": -6.96,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -2.54,
+    "peak_depois_dbfs": -12.01
+   },
+   "tom13": {
+    "gain_db": -4.34,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -3.46,
+    "peak_depois_dbfs": -11.5
+   },
+   "tom14": {
+    "gain_db": -1.98,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -7.34,
+    "peak_depois_dbfs": -11.5
+   },
+   "tom16": {
+    "gain_db": -1.84,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -9.05,
+    "peak_depois_dbfs": -11.0
+   },
+   "hihat": {
+    "gain_db": 1.52,
+    "main_articulation": "closed",
+    "peak_antes_unity_dbfs": -7.03,
+    "peak_depois_dbfs": -16.0
+   },
+   "ride": {
+    "gain_db": -3.24,
+    "main_articulation": "bow",
+    "peak_antes_unity_dbfs": -2.83,
+    "peak_depois_dbfs": -14.99
+   },
+   "crash1": {
+    "gain_db": 4.9,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -6.96,
+    "peak_depois_dbfs": -12.5
+   },
+   "crash2": {
+    "gain_db": 5.05,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -7.75,
+    "peak_depois_dbfs": -13.49
+   },
+   "splash1": {
+    "gain_db": 4.74,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -2.83,
+    "peak_depois_dbfs": -14.0
+   },
+   "splash2": {
+    "gain_db": 2.13,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -5.63,
+    "peak_depois_dbfs": -14.0
+   },
+   "china1": {
+    "gain_db": 4.8,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -5.78,
+    "peak_depois_dbfs": -13.0
+   },
+   "china2": {
+    "gain_db": 2.77,
+    "main_articulation": "edge",
+    "peak_antes_unity_dbfs": -4.49,
+    "peak_depois_dbfs": -13.0
+   }
+  },
+  "worst_case_antes": {
+   "peak_dbfs": 3.82,
+   "rms100_dbfs": -11.39,
+   "rms300_dbfs": -15.43,
+   "rms_dbfs": -28.32,
+   "true_peak_dbtp_approx4x": 3.87,
+   "pieces": [
+    "kick/center",
+    "snare1/center",
+    "crash1/edge",
+    "hihat/open",
+    "tom16/center"
+   ]
+  },
+  "worst_case_depois": {
+   "peak_dbfs": -3.34,
+   "rms100_dbfs": -17.31,
+   "rms300_dbfs": -21.07,
+   "rms_dbfs": -33.92,
+   "true_peak_dbtp_approx4x": -3.33,
+   "pieces": [
+    "kick/center",
+    "snare1/center",
+    "crash1/edge",
+    "hihat/open",
+    "tom16/center"
+   ]
+  }
+ },
+ "hardlinks_locais_audio_sem_bleed": true,
+ "license_reconfirmed_in_download": true,
+ "validation": "validar_pack_vera.py OK (naked-kit e naked-kit-sem-bleed); conversao/validar_pack.py OK (naked-kit)",
+ "round_robin_measured": 10,
+ "source_flac_total": 3840,
+ "source_flac_used": 3840,
+ "source_flac_unused": 0
+}

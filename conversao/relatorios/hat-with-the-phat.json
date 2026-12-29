@@ -1,0 +1,38 @@
+{
+ "kit": "hat-with-the-phat",
+ "status": "convertido",
+ "autorizacao": "Gabriel 2026-12-28 18:06 -03",
+ "counts": {
+  "pieces": 2,
+  "articulations": 46,
+  "layers": 178,
+  "takes": 712,
+  "stems": 712
+ },
+ "pack_bytes": 343057924,
+ "pack_bytes_sem_down_aprox": 206546301,
+ "down_stem_bytes": 136511623,
+ "ram_float32_bytes": 1304976544,
+ "ram_int16_bytes": 652488272,
+ "sample_rate": 44100,
+ "bit_depth": [
+  24
+ ],
+ "worst_case": {
+  "unity": {
+   "peak_dbfs": -6.03,
+   "pieces": [
+    "hihat-20/closed-bow"
+   ]
+  },
+  "pack": {
+   "peak_dbfs": -14.65,
+   "pieces": [
+    "hihat-20/closed-bow"
+   ]
+  }
+ },
+ "validacao_ok": true,
+ "decisao_pendente": "Gabriel: enxuto (sem down) x completo (com down)",
+ "relatorio": "conversao/relatorios/hat-with-the-phat.md"
+}

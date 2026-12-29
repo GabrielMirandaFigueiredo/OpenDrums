@@ -1,0 +1,3459 @@
+{
+ "kit": "jazz-kit",
+ "name": "Jazz Kit",
+ "date": "2026-12-28",
+ "source": {
+  "name": "Virtuosity Drums (Versilian Studios LLC and Karoryfer Lecolds, performed by Austin McMahon)",
+  "url": "https://github.com/sfzinstruments/virtuosity_drums",
+  "commit": "9f04cf9a734527edfbb0a4eee1f674e45bbf71bc",
+  "license_spdx": "CC0-1.0",
+  "attribution": "Jazz Kit samples: Virtuosity Drums by Versilian Studios LLC and Karoryfer Lecolds, performed by Austin McMahon (CC0).",
+  "modifications": "Reorganized into OpenDrums pack format; the six microphone positions are kept as separate stems (kick/snare close or bleed, overhead, mid, room, vintage); FLAC stems copied bit-exact, snare roll WAV stems converted to FLAC losslessly (loop points not carried over). Auxiliary percussion, epic transpose layers, kick dampen/tune controls, hi-hat silence mute groups and the roll release mapping (which reuses center samples) are omitted; snare rimshot with snares off was not recorded (the source reuses stickshot-alt snares-off). No normalization, EQ, compression, trimming or resampling applied.",
+  "exclusions": [
+   {
+    "item": "auxiliary percussion (Full Kit, VSCO 2/Karoryfer)",
+    "reason": "fora do pack por decisão do inventário §5; opção p/ Gabriel como peças avulsas de percussão"
+   },
+   {
+    "item": "epic layers (transpose -12)",
+    "reason": "efeito da fonte (CC113), não posição de microfone"
+   },
+   {
+    "item": "kick dampen (CC71 filter), tune CCs, hi-hat silences",
+    "reason": "controles/mute groups do SFZ, sem samples próprios"
+   },
+   {
+    "item": "snare roll_end (release)",
+    "reason": "reutiliza samples center vl4/8/12/16/20/24 por faixa de CC1; sem samples novos"
+   },
+   {
+    "item": "snare rimshot snares-off",
+    "reason": "não gravado; a fonte reutiliza stickshot2 snares-off na key 40 com snares off"
+   }
+  ]
+ },
+ "sample_rate": 48000,
+ "bit_depth": [
+  24
+ ],
+ "counts": {
+  "pieces": 8,
+  "articulations": 43,
+  "layers": 453,
+  "takes": 575,
+  "stems": 3450
+ },
+ "stems_por_role": {
+  "close": 326,
+  "bleed": 824,
+  "overhead": 575,
+  "extra": 1150,
+  "room": 575
+ },
+ "empty_slots": [
+  "tom2",
+  "tom3",
+  "crash2",
+  "splash",
+  "china",
+  "cowbell",
+  "tambourine"
+ ],
+ "slots": [
+  {
+   "id": "kick",
+   "family": "kick",
+   "strip": 0,
+   "choke_group": 0,
+   "piece_id": "kick"
+  },
+  {
+   "id": "snare",
+   "family": "snare",
+   "strip": 1,
+   "choke_group": 0,
+   "piece_id": "snare"
+  },
+  {
+   "id": "tom1",
+   "family": "tom",
+   "strip": 2,
+   "choke_group": 0,
+   "piece_id": "tom1"
+  },
+  {
+   "id": "floor",
+   "family": "tom",
+   "strip": 5,
+   "choke_group": 0,
+   "piece_id": "floor"
+  },
+  {
+   "id": "hihat",
+   "family": "hihat",
+   "strip": 6,
+   "choke_group": 1,
+   "piece_id": "hihat"
+  },
+  {
+   "id": "crash1",
+   "family": "cymbal",
+   "strip": 7,
+   "choke_group": 2,
+   "piece_id": "crash1"
+  },
+  {
+   "id": "ride",
+   "family": "cymbal",
+   "strip": 9,
+   "choke_group": 4,
+   "piece_id": "ride"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "kick",
+   "label": "Bumbo",
+   "alternate_of": null,
+   "gain_db": -8.17,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "kick_snon_map.sfz",
+     "layers": 4,
+     "takes": 16,
+     "rr_por_camada": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "hit-snares-off",
+     "source": "kick_snoff_map.sfz",
+     "layers": 4,
+     "takes": 16,
+     "rr_por_camada": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snare",
+   "label": "Caixa",
+   "alternate_of": null,
+   "gain_db": -9.64,
+   "articulations": [
+    {
+     "id": "stickshot",
+     "source": "snare_stickshot1_map.sfz",
+     "layers": 8,
+     "takes": 8,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       15
+      ],
+      [
+       16,
+       31
+      ],
+      [
+       32,
+       47
+      ],
+      [
+       48,
+       63
+      ],
+      [
+       64,
+       79
+      ],
+      [
+       80,
+       95
+      ],
+      [
+       96,
+       111
+      ],
+      [
+       112,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "center",
+     "source": "snare_center_map.sfz",
+     "layers": 36,
+     "takes": 36,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       11,
+       14
+      ],
+      [
+       15,
+       17
+      ],
+      [
+       18,
+       21
+      ],
+      [
+       22,
+       24
+      ],
+      [
+       25,
+       27
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       32,
+       34
+      ],
+      [
+       35,
+       38
+      ],
+      [
+       39,
+       41
+      ],
+      [
+       42,
+       45
+      ],
+      [
+       46,
+       48
+      ],
+      [
+       49,
+       52
+      ],
+      [
+       53,
+       55
+      ],
+      [
+       56,
+       59
+      ],
+      [
+       60,
+       63
+      ],
+      [
+       64,
+       66
+      ],
+      [
+       67,
+       70
+      ],
+      [
+       71,
+       73
+      ],
+      [
+       74,
+       77
+      ],
+      [
+       78,
+       80
+      ],
+      [
+       81,
+       84
+      ],
+      [
+       85,
+       87
+      ],
+      [
+       88,
+       91
+      ],
+      [
+       92,
+       95
+      ],
+      [
+       96,
+       98
+      ],
+      [
+       99,
+       102
+      ],
+      [
+       103,
+       105
+      ],
+      [
+       106,
+       109
+      ],
+      [
+       110,
+       112
+      ],
+      [
+       113,
+       116
+      ],
+      [
+       117,
+       119
+      ],
+      [
+       120,
+       123
+      ],
+      [
+       124,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "off-center",
+     "source": "snare_offcenter_map.sfz",
+     "layers": 36,
+     "takes": 36,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       3
+      ],
+      [
+       4,
+       7
+      ],
+      [
+       8,
+       10
+      ],
+      [
+       11,
+       14
+      ],
+      [
+       15,
+       17
+      ],
+      [
+       18,
+       21
+      ],
+      [
+       22,
+       24
+      ],
+      [
+       25,
+       27
+      ],
+      [
+       28,
+       31
+      ],
+      [
+       32,
+       34
+      ],
+      [
+       35,
+       38
+      ],
+      [
+       39,
+       41
+      ],
+      [
+       42,
+       45
+      ],
+      [
+       46,
+       48
+      ],
+      [
+       49,
+       52
+      ],
+      [
+       53,
+       55
+      ],
+      [
+       56,
+       59
+      ],
+      [
+       60,
+       63
+      ],
+      [
+       64,
+       66
+      ],
+      [
+       67,
+       70
+      ],
+      [
+       71,
+       73
+      ],
+      [
+       74,
+       77
+      ],
+      [
+       78,
+       80
+      ],
+      [
+       81,
+       84
+      ],
+      [
+       85,
+       87
+      ],
+      [
+       88,
+       91
+      ],
+      [
+       92,
+       95
+      ],
+      [
+       96,
+       98
+      ],
+      [
+       99,
+       102
+      ],
+      [
+       103,
+       105
+      ],
+      [
+       106,
+       109
+      ],
+      [
+       110,
+       112
+      ],
+      [
+       113,
+       116
+      ],
+      [
+       117,
+       119
+      ],
+      [
+       120,
+       123
+      ],
+      [
+       124,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "rimshot",
+     "source": "snare_rimshot_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "stickshot-alt",
+     "source": "snare_stickshot2_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "hand-muted",
+     "source": "snare_muted_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "half-hand-muted",
+     "source": "snare_halfopen_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "cross-stick",
+     "source": "snare_crossstick_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "buzz",
+     "source": "snare_buzz_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "flam",
+     "source": "snare_flam_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "roll",
+     "source": "snare_roll_map.sfz",
+     "layers": 5,
+     "takes": 5,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       51
+      ],
+      [
+       52,
+       76
+      ],
+      [
+       77,
+       102
+      ],
+      [
+       103,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "stickshot-snares-off",
+     "source": "snareoff_stickshot1_map.sfz",
+     "layers": 10,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       12
+      ],
+      [
+       13,
+       25
+      ],
+      [
+       26,
+       37
+      ],
+      [
+       38,
+       50
+      ],
+      [
+       51,
+       63
+      ],
+      [
+       64,
+       75
+      ],
+      [
+       76,
+       88
+      ],
+      [
+       89,
+       101
+      ],
+      [
+       102,
+       113
+      ],
+      [
+       114,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "center-snares-off",
+     "source": "snareoff_center_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "off-center-snares-off",
+     "source": "snareoff_offcenter_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "stickshot-alt-snares-off",
+     "source": "snareoff_stickshot2_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "hand-muted-snares-off",
+     "source": "snareoff_muted_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "half-hand-muted-snares-off",
+     "source": "snareoff_halfopen_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "cross-stick-snares-off",
+     "source": "snareoff_crossstick_map.sfz",
+     "layers": 10,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       12
+      ],
+      [
+       13,
+       25
+      ],
+      [
+       26,
+       37
+      ],
+      [
+       38,
+       50
+      ],
+      [
+       51,
+       63
+      ],
+      [
+       64,
+       75
+      ],
+      [
+       76,
+       88
+      ],
+      [
+       89,
+       101
+      ],
+      [
+       102,
+       113
+      ],
+      [
+       114,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "buzz-snares-off",
+     "source": "snareoff_buzz_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "flam-snares-off",
+     "source": "snareoff_flam_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "roll-snares-off",
+     "source": "snareoff_roll_map.sfz",
+     "layers": 5,
+     "takes": 5,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       51
+      ],
+      [
+       52,
+       76
+      ],
+      [
+       77,
+       102
+      ],
+      [
+       103,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tom1",
+   "label": "Tom agudo (high tom)",
+   "alternate_of": null,
+   "gain_db": -6.31,
+   "articulations": [
+    {
+     "id": "center",
+     "source": "htom_center_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "off-center",
+     "source": "htom_offcenter_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Surdo (low tom)",
+   "alternate_of": null,
+   "gain_db": -4.85,
+   "articulations": [
+    {
+     "id": "center",
+     "source": "ltom_center_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "off-center",
+     "source": "ltom_offcenter_map.sfz",
+     "layers": 12,
+     "takes": 12,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       10
+      ],
+      [
+       11,
+       21
+      ],
+      [
+       22,
+       32
+      ],
+      [
+       33,
+       42
+      ],
+      [
+       43,
+       53
+      ],
+      [
+       54,
+       63
+      ],
+      [
+       64,
+       74
+      ],
+      [
+       75,
+       85
+      ],
+      [
+       86,
+       95
+      ],
+      [
+       96,
+       106
+      ],
+      [
+       107,
+       117
+      ],
+      [
+       118,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "rimshot",
+     "source": "ltom_rimshot_map.sfz",
+     "layers": 10,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       12
+      ],
+      [
+       13,
+       25
+      ],
+      [
+       26,
+       37
+      ],
+      [
+       38,
+       50
+      ],
+      [
+       51,
+       63
+      ],
+      [
+       64,
+       75
+      ],
+      [
+       76,
+       88
+      ],
+      [
+       89,
+       101
+      ],
+      [
+       102,
+       113
+      ],
+      [
+       114,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "cross-stick",
+     "source": "ltom_crossstick_map.sfz",
+     "layers": 10,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       12
+      ],
+      [
+       13,
+       25
+      ],
+      [
+       26,
+       37
+      ],
+      [
+       38,
+       50
+      ],
+      [
+       51,
+       63
+      ],
+      [
+       64,
+       75
+      ],
+      [
+       76,
+       88
+      ],
+      [
+       89,
+       101
+      ],
+      [
+       102,
+       113
+      ],
+      [
+       114,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "hand-muted",
+     "source": "ltom_muted_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "half-hand-muted",
+     "source": "ltom_halfopen_map.sfz",
+     "layers": 16,
+     "takes": 16,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       7
+      ],
+      [
+       8,
+       15
+      ],
+      [
+       16,
+       23
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       32,
+       39
+      ],
+      [
+       40,
+       47
+      ],
+      [
+       48,
+       55
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       64,
+       71
+      ],
+      [
+       72,
+       79
+      ],
+      [
+       80,
+       87
+      ],
+      [
+       88,
+       95
+      ],
+      [
+       96,
+       103
+      ],
+      [
+       104,
+       111
+      ],
+      [
+       112,
+       119
+      ],
+      [
+       120,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hihat",
+   "label": "Chimbal",
+   "alternate_of": null,
+   "gain_db": -5.44,
+   "articulations": [
+    {
+     "id": "closed",
+     "source": "hh_closed_map.sfz",
+     "layers": 4,
+     "takes": 16,
+     "rr_por_camada": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "pedal",
+     "source": "hh_pedal_map.sfz",
+     "layers": 3,
+     "takes": 12,
+     "rr_por_camada": [
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "half-open",
+     "source": "hh_half_map.sfz",
+     "layers": 4,
+     "takes": 16,
+     "rr_por_camada": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "three-quarter-open",
+     "source": "hh_34_map.sfz",
+     "layers": 4,
+     "takes": 16,
+     "rr_por_camada": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "open",
+     "source": "hh_open_map.sfz",
+     "layers": 4,
+     "takes": 12,
+     "rr_por_camada": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "splash",
+     "source": "hh_splash_map.sfz",
+     "layers": 1,
+     "takes": 4,
+     "rr_por_camada": [
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash1",
+   "label": "Crash",
+   "alternate_of": null,
+   "gain_db": 1.18,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "crash_crash_map.sfz",
+     "layers": 3,
+     "takes": 12,
+     "rr_por_camada": [
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "sizzle",
+     "source": "crash_sizzle_map.sfz",
+     "layers": 3,
+     "takes": 12,
+     "rr_por_camada": [
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ride",
+   "label": "Ride",
+   "alternate_of": null,
+   "gain_db": 1.45,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "ride_ride_map.sfz",
+     "layers": 3,
+     "takes": 12,
+     "rr_por_camada": [
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "bell",
+     "source": "ride_bell_map.sfz",
+     "layers": 3,
+     "takes": 9,
+     "rr_por_camada": [
+      3,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flat-ride",
+   "label": "Flat ride",
+   "alternate_of": "ride",
+   "gain_db": -0.88,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "flatride_ride_map.sfz",
+     "layers": 3,
+     "takes": 12,
+     "rr_por_camada": [
+      4,
+      4,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       42
+      ],
+      [
+       43,
+       85
+      ],
+      [
+       86,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "crash",
+     "source": "flatride_crash_map.sfz",
+     "layers": 4,
+     "takes": 4,
+     "rr_por_camada": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "pack_bytes": 1048192058,
+ "pack_mb": 1048.2,
+ "pack_bytes_por_role": {
+  "close": 37025699,
+  "bleed": 153407493,
+  "overhead": 225439018,
+  "extra": 379194194,
+  "room": 250664527
+ },
+ "pack_sem_bleed_bytes": 894246873,
+ "pack_sem_bleed_mb": 894.2,
+ "ram_float32_mb": 3291.5,
+ "ram_float32_sem_bleed_mb": 2694.5,
+ "ram_int16_mb": 1645.7,
+ "ram_int16_sem_bleed_mb": 1347.2,
+ "stem_write_methods": {
+  "flac-copy-bit-exact": 3390,
+  "wav-to-flac-lossless": 60
+ },
+ "calibration": {
+  "stem_gain_db": {
+   "overhead": -5.0,
+   "room": -5.0,
+   "bleed": -18.0,
+   "extra:mid": -8.0,
+   "extra:vintage": -12.0,
+   "close:snare-bottom": -5.0,
+   "close": 0.0,
+   "extra": -8.0
+  },
+  "pieces": {
+   "kick": {
+    "gain_db": -8.17,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "measured_peak_unity_dbfs": -1.095,
+    "measured_peak_proposta_dbfs": -2.83,
+    "final_peak_dbfs": -11.0,
+    "final_peak_sem_bleed_dbfs": -11.01,
+    "rms100_final_dbfs": -20.67,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -1.095,
+      "measured_peak_proposta_dbfs": -2.83,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -11.01,
+      "rms100_final_dbfs": -20.67,
+      "n_takes_topo": 4
+     },
+     "hit-snares-off": {
+      "gain_db": -1.12,
+      "measured_peak_unity_dbfs": 0.145,
+      "measured_peak_proposta_dbfs": -1.7149999999999999,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -11.01,
+      "rms100_final_dbfs": -20.59,
+      "n_takes_topo": 4
+     }
+    }
+   },
+   "snare": {
+    "gain_db": -9.64,
+    "main_articulation": "center",
+    "target_peak_dbfs": -10.5,
+    "measured_peak_unity_dbfs": 3.29,
+    "measured_peak_proposta_dbfs": -0.86,
+    "final_peak_dbfs": -10.5,
+    "final_peak_sem_bleed_dbfs": -10.61,
+    "rms100_final_dbfs": -25.09,
+    "articulations": {
+     "stickshot": {
+      "gain_db": 0.29,
+      "measured_peak_unity_dbfs": -1.92,
+      "measured_peak_proposta_dbfs": -7.15,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.59,
+      "rms100_final_dbfs": -32.65,
+      "n_takes_topo": 1
+     },
+     "center": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": 3.29,
+      "measured_peak_proposta_dbfs": -0.86,
+      "final_peak_dbfs": -10.5,
+      "final_peak_sem_bleed_dbfs": -10.61,
+      "rms100_final_dbfs": -25.09,
+      "n_takes_topo": 1
+     },
+     "off-center": {
+      "gain_db": 0.08,
+      "measured_peak_unity_dbfs": 3.77,
+      "measured_peak_proposta_dbfs": -1.94,
+      "final_peak_dbfs": -11.5,
+      "final_peak_sem_bleed_dbfs": -11.6,
+      "rms100_final_dbfs": -25.31,
+      "n_takes_topo": 1
+     },
+     "rimshot": {
+      "gain_db": -3.02,
+      "measured_peak_unity_dbfs": 3.04,
+      "measured_peak_proposta_dbfs": -1.34,
+      "final_peak_dbfs": -14.0,
+      "final_peak_sem_bleed_dbfs": -14.05,
+      "rms100_final_dbfs": -28.35,
+      "n_takes_topo": 1
+     },
+     "stickshot-alt": {
+      "gain_db": 3.3,
+      "measured_peak_unity_dbfs": -6.54,
+      "measured_peak_proposta_dbfs": -10.16,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.51,
+      "rms100_final_dbfs": -34.61,
+      "n_takes_topo": 1
+     },
+     "hand-muted": {
+      "gain_db": -0.78,
+      "measured_peak_unity_dbfs": -0.6,
+      "measured_peak_proposta_dbfs": -6.08,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.63,
+      "rms100_final_dbfs": -31.41,
+      "n_takes_topo": 1
+     },
+     "half-hand-muted": {
+      "gain_db": 2.0,
+      "measured_peak_unity_dbfs": -0.68,
+      "measured_peak_proposta_dbfs": -5.86,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.62,
+      "rms100_final_dbfs": -27.27,
+      "n_takes_topo": 1
+     },
+     "cross-stick": {
+      "gain_db": 4.87,
+      "measured_peak_unity_dbfs": -6.32,
+      "measured_peak_proposta_dbfs": -11.73,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.48,
+      "rms100_final_dbfs": -32.17,
+      "n_takes_topo": 1
+     },
+     "buzz": {
+      "gain_db": 0.13,
+      "measured_peak_unity_dbfs": -1.7,
+      "measured_peak_proposta_dbfs": -6.99,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.6,
+      "rms100_final_dbfs": -29.65,
+      "n_takes_topo": 1
+     },
+     "flam": {
+      "gain_db": 1.63,
+      "measured_peak_unity_dbfs": 1.02,
+      "measured_peak_proposta_dbfs": -3.49,
+      "final_peak_dbfs": -11.5,
+      "final_peak_sem_bleed_dbfs": -11.6,
+      "rms100_final_dbfs": -27.47,
+      "n_takes_topo": 1
+     },
+     "roll": {
+      "gain_db": 2.61,
+      "measured_peak_unity_dbfs": -3.49,
+      "measured_peak_proposta_dbfs": -9.47,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.63,
+      "rms100_final_dbfs": -27.75,
+      "n_takes_topo": 1
+     },
+     "stickshot-snares-off": {
+      "gain_db": 1.15,
+      "measured_peak_unity_dbfs": -0.98,
+      "measured_peak_proposta_dbfs": -8.01,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.57,
+      "rms100_final_dbfs": -31.26,
+      "n_takes_topo": 1
+     },
+     "center-snares-off": {
+      "gain_db": 1.91,
+      "measured_peak_unity_dbfs": 2.05,
+      "measured_peak_proposta_dbfs": -2.77,
+      "final_peak_dbfs": -10.5,
+      "final_peak_sem_bleed_dbfs": -10.61,
+      "rms100_final_dbfs": -26.14,
+      "n_takes_topo": 1
+     },
+     "off-center-snares-off": {
+      "gain_db": 4.2,
+      "measured_peak_unity_dbfs": 0.02,
+      "measured_peak_proposta_dbfs": -6.06,
+      "final_peak_dbfs": -11.5,
+      "final_peak_sem_bleed_dbfs": -11.61,
+      "rms100_final_dbfs": -25.04,
+      "n_takes_topo": 1
+     },
+     "stickshot-alt-snares-off": {
+      "gain_db": 4.23,
+      "measured_peak_unity_dbfs": -5.21,
+      "measured_peak_proposta_dbfs": -11.09,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.5,
+      "rms100_final_dbfs": -32.89,
+      "n_takes_topo": 1
+     },
+     "hand-muted-snares-off": {
+      "gain_db": 1.35,
+      "measured_peak_unity_dbfs": -4.01,
+      "measured_peak_proposta_dbfs": -8.21,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.59,
+      "rms100_final_dbfs": -31.54,
+      "n_takes_topo": 1
+     },
+     "half-hand-muted-snares-off": {
+      "gain_db": 5.75,
+      "measured_peak_unity_dbfs": -4.19,
+      "measured_peak_proposta_dbfs": -9.61,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.63,
+      "rms100_final_dbfs": -26.86,
+      "n_takes_topo": 1
+     },
+     "cross-stick-snares-off": {
+      "gain_db": 2.96,
+      "measured_peak_unity_dbfs": -4.31,
+      "measured_peak_proposta_dbfs": -9.82,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.5,
+      "rms100_final_dbfs": -32.37,
+      "n_takes_topo": 1
+     },
+     "buzz-snares-off": {
+      "gain_db": 2.97,
+      "measured_peak_unity_dbfs": -3.49,
+      "measured_peak_proposta_dbfs": -9.83,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.47,
+      "rms100_final_dbfs": -26.78,
+      "n_takes_topo": 1
+     },
+     "flam-snares-off": {
+      "gain_db": 3.66,
+      "measured_peak_unity_dbfs": 0.24,
+      "measured_peak_proposta_dbfs": -5.52,
+      "final_peak_dbfs": -11.5,
+      "final_peak_sem_bleed_dbfs": -11.59,
+      "rms100_final_dbfs": -26.47,
+      "n_takes_topo": 1
+     },
+     "roll-snares-off": {
+      "gain_db": 3.83,
+      "measured_peak_unity_dbfs": -4.11,
+      "measured_peak_proposta_dbfs": -10.69,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.6,
+      "rms100_final_dbfs": -28.0,
+      "n_takes_topo": 1
+     }
+    }
+   },
+   "tom1": {
+    "gain_db": -6.31,
+    "main_articulation": "center",
+    "target_peak_dbfs": -12.0,
+    "measured_peak_unity_dbfs": 0.12,
+    "measured_peak_proposta_dbfs": -5.69,
+    "final_peak_dbfs": -12.0,
+    "final_peak_sem_bleed_dbfs": -12.13,
+    "rms100_final_dbfs": -23.38,
+    "articulations": {
+     "center": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": 0.12,
+      "measured_peak_proposta_dbfs": -5.69,
+      "final_peak_dbfs": -12.0,
+      "final_peak_sem_bleed_dbfs": -12.13,
+      "rms100_final_dbfs": -23.38,
+      "n_takes_topo": 1
+     },
+     "off-center": {
+      "gain_db": 4.98,
+      "measured_peak_unity_dbfs": -5.94,
+      "measured_peak_proposta_dbfs": -11.67,
+      "final_peak_dbfs": -13.0,
+      "final_peak_sem_bleed_dbfs": -12.91,
+      "rms100_final_dbfs": -24.32,
+      "n_takes_topo": 1
+     }
+    }
+   },
+   "floor": {
+    "gain_db": -4.85,
+    "main_articulation": "center",
+    "target_peak_dbfs": -11.0,
+    "measured_peak_unity_dbfs": -0.94,
+    "measured_peak_proposta_dbfs": -6.15,
+    "final_peak_dbfs": -11.0,
+    "final_peak_sem_bleed_dbfs": -10.79,
+    "rms100_final_dbfs": -21.8,
+    "articulations": {
+     "center": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -0.94,
+      "measured_peak_proposta_dbfs": -6.15,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -10.79,
+      "rms100_final_dbfs": -21.8,
+      "n_takes_topo": 1
+     },
+     "off-center": {
+      "gain_db": 2.66,
+      "measured_peak_unity_dbfs": -3.35,
+      "measured_peak_proposta_dbfs": -9.81,
+      "final_peak_dbfs": -12.0,
+      "final_peak_sem_bleed_dbfs": -11.83,
+      "rms100_final_dbfs": -22.19,
+      "n_takes_topo": 1
+     },
+     "rimshot": {
+      "gain_db": 0.49,
+      "measured_peak_unity_dbfs": -2.26,
+      "measured_peak_proposta_dbfs": -10.14,
+      "final_peak_dbfs": -14.5,
+      "final_peak_sem_bleed_dbfs": -14.43,
+      "rms100_final_dbfs": -26.03,
+      "n_takes_topo": 1
+     },
+     "cross-stick": {
+      "gain_db": 4.18,
+      "measured_peak_unity_dbfs": -8.28,
+      "measured_peak_proposta_dbfs": -16.33,
+      "final_peak_dbfs": -17.0,
+      "final_peak_sem_bleed_dbfs": -16.89,
+      "rms100_final_dbfs": -31.01,
+      "n_takes_topo": 1
+     },
+     "hand-muted": {
+      "gain_db": -2.91,
+      "measured_peak_unity_dbfs": -3.74,
+      "measured_peak_proposta_dbfs": -9.24,
+      "final_peak_dbfs": -17.0,
+      "final_peak_sem_bleed_dbfs": -16.95,
+      "rms100_final_dbfs": -28.28,
+      "n_takes_topo": 1
+     },
+     "half-hand-muted": {
+      "gain_db": -2.57,
+      "measured_peak_unity_dbfs": -1.05,
+      "measured_peak_proposta_dbfs": -6.58,
+      "final_peak_dbfs": -14.0,
+      "final_peak_sem_bleed_dbfs": -13.91,
+      "rms100_final_dbfs": -25.99,
+      "n_takes_topo": 1
+     }
+    }
+   },
+   "hihat": {
+    "gain_db": -5.44,
+    "main_articulation": "closed",
+    "target_peak_dbfs": -16.0,
+    "measured_peak_unity_dbfs": -5.485,
+    "measured_peak_proposta_dbfs": -10.565,
+    "final_peak_dbfs": -16.0,
+    "final_peak_sem_bleed_dbfs": -16.03,
+    "rms100_final_dbfs": -34.46,
+    "articulations": {
+     "closed": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -5.485,
+      "measured_peak_proposta_dbfs": -10.565,
+      "final_peak_dbfs": -16.0,
+      "final_peak_sem_bleed_dbfs": -16.03,
+      "rms100_final_dbfs": -34.46,
+      "n_takes_topo": 4
+     },
+     "pedal": {
+      "gain_db": 6.24,
+      "measured_peak_unity_dbfs": -13.605,
+      "measured_peak_proposta_dbfs": -20.295,
+      "final_peak_dbfs": -19.5,
+      "final_peak_sem_bleed_dbfs": -19.55,
+      "rms100_final_dbfs": -33.69,
+      "n_takes_topo": 4
+     },
+     "half-open": {
+      "gain_db": 5.48,
+      "measured_peak_unity_dbfs": -7.869999999999999,
+      "measured_peak_proposta_dbfs": -14.54,
+      "final_peak_dbfs": -14.5,
+      "final_peak_sem_bleed_dbfs": -14.57,
+      "rms100_final_dbfs": -27.63,
+      "n_takes_topo": 4
+     },
+     "three-quarter-open": {
+      "gain_db": 3.5,
+      "measured_peak_unity_dbfs": -6.220000000000001,
+      "measured_peak_proposta_dbfs": -12.805,
+      "final_peak_dbfs": -14.75,
+      "final_peak_sem_bleed_dbfs": -14.69,
+      "rms100_final_dbfs": -27.78,
+      "n_takes_topo": 4
+     },
+     "open": {
+      "gain_db": -0.86,
+      "measured_peak_unity_dbfs": -1.63,
+      "measured_peak_proposta_dbfs": -8.7,
+      "final_peak_dbfs": -15.0,
+      "final_peak_sem_bleed_dbfs": -14.96,
+      "rms100_final_dbfs": -28.94,
+      "n_takes_topo": 3
+     },
+     "splash": {
+      "gain_db": 10.76,
+      "measured_peak_unity_dbfs": -23.43,
+      "measured_peak_proposta_dbfs": -29.315,
+      "final_peak_dbfs": -24.0,
+      "final_peak_sem_bleed_dbfs": -23.99,
+      "rms100_final_dbfs": -40.7,
+      "n_takes_topo": 4
+     }
+    }
+   },
+   "crash1": {
+    "gain_db": 1.18,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -12.5,
+    "measured_peak_unity_dbfs": -6.605,
+    "measured_peak_proposta_dbfs": -13.675,
+    "final_peak_dbfs": -12.5,
+    "final_peak_sem_bleed_dbfs": -12.48,
+    "rms100_final_dbfs": -27.48,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -6.605,
+      "measured_peak_proposta_dbfs": -13.675,
+      "final_peak_dbfs": -12.5,
+      "final_peak_sem_bleed_dbfs": -12.48,
+      "rms100_final_dbfs": -27.48,
+      "n_takes_topo": 4
+     },
+     "sizzle": {
+      "gain_db": -1.04,
+      "measured_peak_unity_dbfs": -7.055,
+      "measured_peak_proposta_dbfs": -13.645,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.43,
+      "rms100_final_dbfs": -29.16,
+      "n_takes_topo": 4
+     }
+    }
+   },
+   "ride": {
+    "gain_db": 1.45,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -15.0,
+    "measured_peak_unity_dbfs": -11.225000000000001,
+    "measured_peak_proposta_dbfs": -16.450000000000003,
+    "final_peak_dbfs": -15.0,
+    "final_peak_sem_bleed_dbfs": -15.05,
+    "rms100_final_dbfs": -34.3,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -11.225000000000001,
+      "measured_peak_proposta_dbfs": -16.450000000000003,
+      "final_peak_dbfs": -15.0,
+      "final_peak_sem_bleed_dbfs": -15.05,
+      "rms100_final_dbfs": -34.3,
+      "n_takes_topo": 4
+     },
+     "bell": {
+      "gain_db": 2.8,
+      "measured_peak_unity_dbfs": -12.25,
+      "measured_peak_proposta_dbfs": -17.75,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.48,
+      "rms100_final_dbfs": -27.73,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "flat-ride": {
+    "gain_db": -0.88,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -15.0,
+    "measured_peak_unity_dbfs": -9.16,
+    "measured_peak_proposta_dbfs": -14.125,
+    "final_peak_dbfs": -15.01,
+    "final_peak_sem_bleed_dbfs": -14.99,
+    "rms100_final_dbfs": -35.71,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -9.16,
+      "measured_peak_proposta_dbfs": -14.125,
+      "final_peak_dbfs": -15.01,
+      "final_peak_sem_bleed_dbfs": -14.99,
+      "rms100_final_dbfs": -35.71,
+      "n_takes_topo": 4
+     },
+     "crash": {
+      "gain_db": 1.71,
+      "measured_peak_unity_dbfs": -8.32,
+      "measured_peak_proposta_dbfs": -13.33,
+      "final_peak_dbfs": -12.5,
+      "final_peak_sem_bleed_dbfs": -12.5,
+      "rms100_final_dbfs": -26.26,
+      "n_takes_topo": 1
+     }
+    }
+   }
+  },
+  "warnings": []
+ },
+ "worst_case": {
+  "events": [
+   "kick/hit vel127",
+   "snare/center vel127",
+   "crash1/hit vel127",
+   "hihat/open vel127",
+   "floor/center vel127"
+  ],
+  "unity": {
+   "peak_dbfs": 7.52,
+   "worst_rr_combo_take_idx": [
+    2,
+    0,
+    3,
+    2,
+    0
+   ],
+   "combos_tested": 48
+  },
+  "pack": {
+   "peak_dbfs": -5.05,
+   "worst_rr_combo_take_idx": [
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "combos_tested": 48
+  }
+ },
+ "notas": {
+  "calibracao_extra": ", mid (extra) a −8 dB e vintage (extra) a −12 dB (na fonte nascem desligados — ver ressalvas); offsets de articulação novos nomeados: off-center −1, stickshot/stickshot-alt/hand-muted −6, half-hand-muted −3, sizzle −1, three-quarter-open +1,25, hihat splash −8, flat-ride crash +2,5 dB relativos à principal (snares-off herda o offset da articulação base)",
+  "checklist": [
+   "[Tito/completude] 43/43 articulações do kit mapeadas à mão (converter_jazz.py); 575 takes × 6 mics = 3.450 stems = 3.450/3.450 samples de kit da fonte usados exatamente 1 vez (0 não usados, 0 stems vazios); mapas SFZ idênticos entre os 6 mics (reconfirido região a região no conversor); alinhamento de frames perfeito nos 575 takes; flat-ride como peça alternável do ride; slots vazios tom2/tom3/crash2/splash/china/cowbell/tambourine declarados.",
+   "[Severa/licença+autorização] CC0 1.0 reconfirmada no LICENSE baixado (texto completo CC0 1.0 Universal, sha256 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499), sem divergência com o inventário §5; crédito de cortesia Versilian/Karoryfer/Austin McMahon no NOTICE/kit.json dos dois packs. A fonte foi sinalizada na verificação de risco de execução e a frente parou sem processar; Gabriel foi informado de que processar pode executar código e respondeu em 28/12/2026 18:30 -03: \"Sim, autorizo Jazz e Vintage também\" — retomada sob essa autorização, sem executar código/script da fonte (só leitura de áudio/SFZ/PDF com nossas ferramentas).",
+   "[Tito/clipping] Pico solo vel127 depois da calibração entre −16,0 (hihat fechado) e −10,5 dBFS (caixa) nas articulações principais; pior caso somado vel127 (kick/hit+caixa/center+crash1/hit+hihat/open+surdo/center, pior combo entre 48 combos de RR) +7,52 dBFS antes (unity, 6 mics somando) → −5,05 dBFS depois, sem trim escondido e sem nenhum trim de articulação no teto [−6,+16].",
+   "[Severa/caráter] Só gain_db (peça/articulação/stem), nenhum compressor/limiter/EQ/normalização por arquivo/resample/trim; 3.390 stems FLAC copiados bit a bit e 60 stems de roll WAV→FLAC lossless verificado por hash de PCM; dinâmica das camadas intacta (caixa center close: −34,9 dBFS na camada 1–3 → −1,2 na 124–127, progressão monotônica com variância natural da gravação wave); bleed preservado a −18 dB e recuperável; articulações suaves (stickshot/cross-stick/buzz/roll a −16,5, hihat splash a −24,0 dBFS) continuam suaves.",
+   "[Tito/equilíbrio] RMS100 depois: kick −20,7, surdo −21,8, tom1 −23,4, caixa −25,1, crash −27,5, hihat fechado −34,5, ride −34,3, flat-ride −35,7 dBFS. Picos nos alvos do método, mas kick/surdo têm RMS100 quente (ressonância longa do kit de jazz + mid/room/vintage habilitados baixos na calibração, quando na fonte nascem desligados) — equilíbrio final é julgamento de ouvido de Gabriel/preset, nomeado nas ressalvas."
+  ],
+  "exclusoes": [
+   "Percussão embutida do Full Kit (VSCO 2/Karoryfer): fora do pack por decisão do inventário §5. Na fonte baixada são 1.408 arquivos / ~310 MB em Samples/perc (close/mid/oh/room; sem kick/vintage, alguns só overhead): cowbell, vibraslap, bongôs, conga, tumba, timbales, agogô, cabasa, shaker, whistle, guiro, claves, woodblock, cuíca, triângulo, sleigh bell, bell tree, tambourine. Opção registrada p/ Gabriel: virar peças avulsas de percussão (não substitui a lista aprovada).",
+   "Camadas 'epic' (cópias transpose −12 dos mics oh/mid/room/vintage, CC113): efeito da fonte, não posição de microfone — fora.",
+   "Kick dampen (filtro CC71), tune por peça (CC72/76/81/86/90) e silences de hi-hat (mute groups, sample *silence): controles do SFZ sem samples próprios — fora; choke do hi-hat fica p/ o motor (choke_group).",
+   "Roll_end (release do roll): reutiliza samples center vl4/8/12/16/20/24 por faixa de CC1, sem samples novos — fora; o roll em si entrou como articulação com 5 camadas (ver mapeamento).",
+   "Rimshot com snares off: não gravado na fonte (a key 40 com snares off reutiliza stickshot-alt snares-off) — articulação não inventada; stickshot-alt-snares-off está no pack.",
+   "GUI do Sforzando e programas Basic/single-mic: não são samples do kit; o mapeamento veio do Full Kit (02-full-kit.sfz) + keymap default."
+  ],
+  "fonte_licenca": "Virtuosity Drums (kit da casa da Virtuosity Musical Instruments, Boston, tocado por Austin McMahon, só baquetas), Versilian Studios LLC + Karoryfer Lecolds. O LICENSE baixado é o texto completo da CC0 1.0 Universal — confere com o inventário §5, sem divergência; crédito de cortesia no NOTICE/kit.json (CC0 não exige). Autorização registrada: a fonte foi sinalizada na verificação de risco de execução e a frente parou sem processar; Gabriel foi informado de que processar pode executar código e respondeu em 28/12/2026 18:30 -03 \"Sim, autorizo Jazz e Vintage também\". Download completado da fonte oficial (clone shallow blob-filtered completado por sparse-checkout, incluindo Samples/perc e GUI por completude): árvore sem .git com 5.358 arquivos, ~1,4 GB; samples do kit 3.450 arquivos (6 mics × 575), percussão 1.408 arquivos fora do pack.",
+  "fonte_slug": "virtuosity-drums",
+  "mapeamento": "43 articulações mapeadas à mão (conversao/kits/ciro/converter_jazz.py) a partir do keymap default e dos mapas SFZ por mic (Programs/mappings/<mic>/*_map.sfz, regiões idênticas nos 6 mics — reconfirido no conversor). Peças: kick (hit snares on/off), snare (21 articulações: stickshot/center/off-center/rimshot/stickshot-alt/hand-muted/half-hand-muted/cross-stick/buzz/flam/roll + conjunto snares-off sem rimshot), tom1=high tom (center/off-center), floor=low tom (center/off-center/rimshot/cross-stick/hand-muted/half-hand-muted), hihat (closed/pedal/half-open/three-quarter-open/open/splash, com openness), crash1 (hit/sizzle), ride (hit/bell) e flat-ride (hit/crash) como peça alternável do ride (alternate_of, sem slot/strip próprios). 6 posições de mic nomeadas conforme a fonte, 1 stem por posição em todo take: kick close (Hummingbird, mono), snare close (Shure 545SD, mono), overhead (Blue Hummingbirds, estéreo), mid (Samar VL-373A ribbon, estéreo, role extra/bus mid), room (sE RN17 NOS, estéreo), vintage (Shure Hercules anos 50, mono, role extra/bus vintage). Close = mic próprio (só kick e caixa têm); nos outros takes kick/snare mics são bleed (a fonte grava o kit inteiro neles; bleed 'All' é o default CC102/CC104=127). Nenhum mic inventado: tom/chimbal/pratos não ganham close. Tamanhos das peças não informados na fonte (diameter/depth null).",
+  "mapeamento_notas": "Velocity/RR medidos nos mapas (corrige a leitura do inventário/manual): as 36 camadas wave sem RR existem só na caixa center e off-center (faixas de 3–4 de velocity); demais articulações de tambor têm 8–16 camadas sem RR (caixa stickshot 8, rimshot/buzz/flam 12, muted/cross-stick/stickshot-alt 16, snares-off 10–12; tons 10–16). Bumbo e pratos: 3–4 camadas com RR — bumbo 4×4, hihat 4 camadas ×4 RR (open ×3, pedal 3×4, splash 1 camada ×4 RR), crash/sizzle/ride/flat-ride 3×4 (ride bell ×3, flat-ride crash 4 camadas sem RR). Roll contínuo: na fonte é loop WAV com dinâmica por CC1 e crossfade entre 5 vl; no pack virou articulação de 5 camadas de velocity pelos limites do crossfade CC1 (1–25/26–51/52–76/77–102/103–127), stems WAV→FLAC lossless, loop points não carregados (declarado no kit.json). amp_veltrack/curvas da fonte (caixa/tons 0 = só camadas; bumbo/chimbal/crash 100 com amp_velcurve_1=0,4; ride/flat/pedal/splash 50) não viajam no pack: a dinâmica é das camadas + curva residual do motor (exp 0,35), como no método do Studio. SR 48 kHz / 24 bits nativos em todos os stems (sem resample p/ 44,1).",
+  "ressalvas": [
+   "Tamanho/RAM: pack completo 1.048,2 MB e RAM float32 3.291,5 MB se carregar tudo (sem bleed 894,2 MB / 2.694,5 MB; int16 1.645,7 / 1.347,2 MB) — é o kit mais pesado até aqui: 6 mics, 48 kHz e caudas longas (takes de até ~14,5 s). Extra (mid+vintage 379,2 MB) + room (250,7 MB) são 60% do pack; um recorte kick/snare/overhead (default da fonte) seria ~415,9 MB com bleed / ~262,5 MB sem bleed. Decisão de Gabriel/Zico: download por kit, stems extra/room opcionais ou streaming/lazy-load no motor — nada foi cortado na conversão.",
+   "Mid/room/vintage nascem DESLIGADOS no Full Kit (set_cc107/109/111=0; default da fonte é kick+snare+overhead com bleed All). A calibração os habilita baixos (room −5, mid −8, vintage −12 dB de stem) p/ o pack soar como kit completo no motor; quem quiser o default da fonte baixa esses gain_db (ou os buses) — julgamento de ouvido de Gabriel.",
+   "RMS100 de kick (−20,7) e surdo (−21,8) quente frente à caixa (−25,1) com picos nos alvos: ressonância do kit + mics de sala habilitados. Se soar boomy, o ajuste é gain_db de peça/preset, não normalização.",
+   "Roll sem loop: os 5 takes são loops de 9,9–14,3 s convertidos p/ FLAC sem loop points; sustentar roll além disso pede loop no motor (pontos originais estão nos WAV da fonte) ou retrigger. Roll_end de release não entrou (reutiliza center).",
+   "flat-ride sem slot/strip próprios (alternate_of ride): a troca de peça no motor precisa aceitar peça alternativa no slot ride — confirmar na integração (Zico), como kick-l/ride-l do Arena.",
+   "True-peak não medido (só pico de amostra renderizado); margem de 5,05 dB no pior caso vel127 com tudo unity, antes de preset/master.",
+   "Percussão embutida (1.408 arquivos) baixada e fora do pack: opção p/ Gabriel aprovar como peças avulsas; cowbell/tambourine dos slots seguem vazios neste kit."
+  ],
+  "validacao": [
+   "`conversao/validar_pack.py packs/jazz-kit` — VALIDAÇÃO OK antes e depois da calibração (8 peças, 43 articulações, 453 camadas, 575 takes, 3.450 stems; RAM float32 3.291,5 MB).",
+   "`conversao/validar_pack.py packs/jazz-kit-sem-bleed` — VALIDAÇÃO OK antes e depois da calibração (2.626 stems; RAM float32 2.694,5 MB).",
+   "`conversao/kits/ciro/validar_extra.py` nos dois packs — OK: roles close 326 / bleed 824 / overhead 575 / extra 1.150 (mid 575 + vintage 575, com bus) / room 575 no completo; nenhum stem de trigger; overhead/room únicos por take; gain_db em peça/articulação/stem.",
+   "Stems: 3.390 cópias FLAC bit a bit, 60 conversões WAV→FLAC lossless verificadas por hash de PCM (roll); alinhamento de frames idêntico nos 6 mics em todos os 575 takes (medido na fonte e no validador)."
+  ]
+ }
+}

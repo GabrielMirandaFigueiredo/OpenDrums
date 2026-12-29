@@ -1,10 +1,60 @@
+# OpenDrums — o que nunca entra no git
+# Packs de samples (GBs) sao assets de release / downloads por kit (Bleed C),
+# nunca arquivos do repositorio. Fontes originais idem.
+packs/
+packs-src/
+fontes/
+demos/
+*.wav
+*.flac
+*.mp3
+*.blend
+*.blend1
+
+# Builds e artefatos
 build/
-build-*/
-*.user
-.vs/
+out/
 dist/
+staged/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.deb
+*.pkg
+*.dmg
+*.vst3/
+*.component/
+*.app/
+CMakeCache.txt
+CMakeFiles/
+_deps/
+
+# Assets binarios decodificados a partir dos .b64 versionados
+# (interface/assets, grooves): o .b64 e a fonte; o binario e gerado.
+interface/assets/**/*.jpg
+interface/assets/**/*.png
+interface/assets/**/*.ttf
+grooves/**/*.mid
+grooves/biblioteca/
+
+# Caches e medicoes regeneraveis da conversao
 __pycache__/
 *.pyc
+.medicoes-*.json
+conversao/**/.medicoes-*.json
+
+# Paineis/screenshots de trabalho e estado interno
+painel-*.png
+pagina-*-render.png
+estado-painel.json
+interface/screenshots/
+conceitos/
+aprovado/
+
+# Diversos
 .DS_Store
-# kits/ is generated: tools/make_demo_kits.py + tools/make_electronic_kits.py (synthetic) and tools/build_real_kits.sh (real kits)
-kits/
+*.log
+*.bak-*

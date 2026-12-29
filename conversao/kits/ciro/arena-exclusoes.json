@@ -1,0 +1,16 @@
+[
+ {
+  "folder": "HihatOpen",
+  "hit": 1,
+  "reason": "em disco mas fora do region da fonte (bug conhecido 1-HihatOpen vazio)"
+ },
+ {
+  "folder": "RideL",
+  "hit": 3,
+  "vel_min": 32,
+  "vel_max": 63,
+  "seq_position": 2,
+  "seq_length": 3,
+  "reason": "bug conhecido (wiki/inventário §2)"
+ }
+]

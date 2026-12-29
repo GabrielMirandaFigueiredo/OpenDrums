@@ -1,0 +1,31 @@
+{
+ "events": [
+  "kick/hit vel127",
+  "snare/center vel127",
+  "crash1/hit vel127",
+  "hihat/open vel127",
+  "floor/center vel127"
+ ],
+ "unity": {
+  "peak_dbfs": 7.52,
+  "worst_rr_combo_take_idx": [
+   2,
+   0,
+   3,
+   2,
+   0
+  ],
+  "combos_tested": 48
+ },
+ "pack": {
+  "peak_dbfs": -5.05,
+  "worst_rr_combo_take_idx": [
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "combos_tested": 48
+ }
+}

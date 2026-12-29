@@ -1,0 +1,47 @@
+{
+ "kit": "extreme-kit",
+ "status": "convertido",
+ "counts": {
+  "pieces": 15,
+  "articulations": 24,
+  "layers": 509,
+  "takes": 536,
+  "stems": 6432
+ },
+ "pack_bytes": 883969921,
+ "pack_bytes_sem_bleed": 318511171,
+ "ram_float32_bytes": 2781491608,
+ "ram_float32_sem_bleed_bytes": 940254312,
+ "ram_int16_bytes": 1390745804,
+ "sample_rate": 44100,
+ "bit_depth": [
+  24
+ ],
+ "worst_case": {
+  "unity": {
+   "peak_dbfs": 3.25,
+   "pieces": [
+    "kick-r/hit",
+    "snare/hit",
+    "crash1/hit",
+    "hihat/open",
+    "floor/hit"
+   ]
+  },
+  "pack": {
+   "peak_dbfs": -3.97,
+   "pieces": [
+    "kick-r/hit",
+    "snare/hit",
+    "crash1/hit",
+    "hihat/open",
+    "floor/hit"
+   ]
+  }
+ },
+ "validacao_ok": true,
+ "validacao_sem_bleed_ok": true,
+ "onset_candidatos_total": 127,
+ "onset_candidatos_room_kick": 75,
+ "relatorio": "conversao/relatorios/extreme-kit.md"
+}

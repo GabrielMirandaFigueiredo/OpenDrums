@@ -1,0 +1,348 @@
+{
+ "commit": "69a0274cdc39c99c3098cde1bc3789690de86d62",
+ "authorization": "Fonte sinalizada na verificacao de risco de execucao; Gabriel autorizou explicitamente em 28/12/2026 18:30 -03 ('Sim, autorizo Jazz e Vintage tambem') apos ser informado do sinal.",
+ "summary": [
+  {
+   "piece": "kick",
+   "articulation": "hit",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "center",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "edge",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "sidestick",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-high",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-mid",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-low",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "tightly-closed",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "closed",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "loosely-closed",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "half-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "open",
+   "layers": 5,
+   "takes": 15,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal",
+   "layers": 3,
+   "takes": 12,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  }
+ ],
+ "unused_samples": [],
+ "report": {
+  "kit": "vintage-kit",
+  "source_commit": "69a0274cdc39c99c3098cde1bc3789690de86d62",
+  "pack_bytes": 80663318,
+  "pack_bytes_por_role": {
+   "close": 28025797,
+   "bleed": 18335661,
+   "overhead": 21531839,
+   "room": 11675036
+  },
+  "pack_bytes_sem_bleed": 62327657,
+  "ram_float32_bytes": 732129384,
+  "ram_float32_sem_bleed_bytes": 547981592,
+  "ram_int16_bytes": 366064692,
+  "ram_int16_sem_bleed_bytes": 273990796,
+  "sample_rate": 44100,
+  "bit_depth": [
+   16,
+   24
+  ],
+  "counts": {
+   "pieces": 6,
+   "articulations": 13,
+   "layers": 62,
+   "takes": 243,
+   "stems": 1458
+  },
+  "empty_slots": [
+   "tom3",
+   "crash1",
+   "crash2",
+   "ride",
+   "splash",
+   "china",
+   "cowbell",
+   "tambourine"
+  ],
+  "stems_padded_silence": 3,
+  "padded_detail": [
+   {
+    "file": "audio/hihat-loosely-closed-v032-063-t04-close-retro.flac",
+    "from_frames": 48705,
+    "to_frames": 51125
+   },
+   {
+    "file": "audio/hihat-half-open-v032-063-t01-overhead-overhead.flac",
+    "from_frames": 82874,
+    "to_frames": 88633
+   },
+   {
+    "file": "audio/hihat-half-open-v064-095-t02-overhead-overhead.flac",
+    "from_frames": 99049,
+    "to_frames": 104101
+   }
+  ],
+  "empty_stems": [],
+  "tempo_conversao_s": 27.6,
+  "includes_bleed": true
+ },
+ "report_sem_bleed": {
+  "kit": "vintage-kit-sem-bleed",
+  "source_commit": "69a0274cdc39c99c3098cde1bc3789690de86d62",
+  "pack_bytes": 62063422,
+  "pack_bytes_por_role": {
+   "close": 28025797,
+   "bleed": 18335661,
+   "overhead": 21531839,
+   "room": 11675036
+  },
+  "pack_bytes_sem_bleed": 62331712,
+  "ram_float32_bytes": 547981592,
+  "ram_float32_sem_bleed_bytes": 547981592,
+  "ram_int16_bytes": 273990796,
+  "ram_int16_sem_bleed_bytes": 273990796,
+  "sample_rate": 44100,
+  "bit_depth": [
+   16,
+   24
+  ],
+  "counts": {
+   "pieces": 6,
+   "articulations": 13,
+   "layers": 62,
+   "takes": 243,
+   "stems": 1056
+  },
+  "empty_slots": [
+   "tom3",
+   "crash1",
+   "crash2",
+   "ride",
+   "splash",
+   "china",
+   "cowbell",
+   "tambourine"
+  ],
+  "stems_padded_silence": 3,
+  "padded_detail": [
+   {
+    "file": "audio/hihat-loosely-closed-v032-063-t04-close-retro.flac",
+    "from_frames": 48705,
+    "to_frames": 51125
+   },
+   {
+    "file": "audio/hihat-half-open-v032-063-t01-overhead-overhead.flac",
+    "from_frames": 82874,
+    "to_frames": 88633
+   },
+   {
+    "file": "audio/hihat-half-open-v064-095-t02-overhead-overhead.flac",
+    "from_frames": 99049,
+    "to_frames": 104101
+   }
+  ],
+  "empty_stems": [],
+  "tempo_conversao_s": 27.6,
+  "includes_bleed": false,
+  "hardlinks_locais_audio": true,
+  "nota": "audio/ sao hardlinks locais p/ o pack principal; materializar ao empacotar"
+ }
+}

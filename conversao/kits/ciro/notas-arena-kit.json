@@ -1,0 +1,34 @@
+{
+ "checklist": [
+  "[Tito/completude] 17/17 pastas da fonte mapeadas; 252 takes = 253 hits do region − 1 bug (3-RideL); 1-HihatOpen já fora do region e com 6 frames em disco; trigger fora; 2 bumbos e 2 rides presentes como peças (kick-r/ride-r nos slots, kick-l/ride-l alternáveis); china presente; slots vazios splash/cowbell/tambourine declarados.",
+  "[Severa/licença] CC-BY 4.0 reconfirmada no LICENSE baixado (texto completo) e no README; LICENSE.txt + NOTICE.txt com atribuição, fonte, commit, modificações (fase do snare-bottom, trigger e bugs omitidos) e linha \"Drum samples provided by DrumGizmo.org\" nos dois packs.",
+  "[Tito/clipping] Pico solo vel127 depois da calibração entre −16,0 (hihat fechado) e −10,5 dBFS (caixa) nas articulações principais; pior caso somado vel127 (kick-r+caixa+crash1+hihat aberto+surdo, pior combo entre 2.016 combos de RR) +6,05 dBFS antes → −3,00 dBFS depois, sem trim escondido.",
+  "[Severa/caráter] Só gain_db (peça/articulação/stem), nenhum compressor/limiter/EQ/normalização por arquivo; dinâmica das camadas intacta; bleed preservado a −18 dB e recuperável; ride-r bell segue alto (−7,75 dBFS) pelo teto de trim −6 dB do método — caráter da fonte, não achatado à força.",
+  "[Tito/equilíbrio] RMS100 depois: caixa −24,0, bumbos −24,2, surdo −23,8, tons −22,1 a −26,8, crashes/china −26,2 a −26,5, rides −29,3, hihat fechado −32,8 dBFS — hierarquia musical do Studio mantida (hihat/ride abaixo de bumbo/caixa)."
+ ],
+ "exclusoes": [
+  "Canal Trigger (252 takes × 1 arquivo) excluído: sinal de trigger DDrum, não microfone.",
+  "3-RideL (golpe duplo, bug conhecido da wiki): excluído da camada 32–63, que ficou com 2 RR (hits 2 e 4) — nenhum substituto inventado.",
+  "1-HihatOpen (vazio): arquivos em disco têm só 6 frames; o próprio region da fonte já o omite (começa no hit 2). Não usado; camada 1–25 do chimbal aberto ficou com os hits 2–3.",
+  "KdrumR hit 19 não existe em disco nem no region (a fonte pula do 18 para o 20) — registrado, nada a excluir.",
+  "Arquivo solto Samples/CrashL/1-CrashL-AmbR.ana (texto de análise FLAC) ignorado, não é áudio.",
+  "Sem articulação de pedal/meio-aberto de chimbal, sem splash/cowbell/tambourine na fonte."
+ ],
+ "fonte_licenca": "MuldjordKit v1.0 (Tama Superstar de Lars Muldjord, gravado em 2010), porte SFZ/FLAC de kinwie. O LICENSE baixado é o texto completo da Creative Commons Attribution 4.0 International e o README declara CC BY 4.0 com link — confere com o inventário §2, sem divergência. O README pede para não contatar os autores originais sobre esta versão SFZ (não é termo da licença); a atribuição CC-BY e a linha \"Drum samples provided by DrumGizmo.org\" vão no NOTICE/kit.json. Árvore da fonte sem .git: 347.324.280 bytes, 4.064 FLACs.",
+ "fonte_slug": "muldjordkit-sfz",
+ "mapeamento": "17 pastas de articulação da fonte mapeadas à mão (conversao/kits/ciro/converter_arena.py): KdrumL/R, Snare, SnareRest, Tom1–Tom4, HihatClosed/Open, CrashL/R, RideL/R + bells, China. 16 canais: 11 close mono (kick L/R, snare top/bottom, tom1–4, hihat, ride L/R) + overhead L/R e ambiência L/R juntados em stems estéreo lossless + trigger excluído. Close = mic próprio da peça; os outros 10 close viram bleed; crash1/crash2/china não têm mic close na fonte (só overhead/room/bleed, nenhum mic inventado). kick-r ocupa o slot kick e ride-r o slot ride; kick-l e ride-l são peças alternativas trocáveis (alternate_of kick/ride, sem slot/strip próprios — strips são únicas). Tom4 é o surdo (slot floor). Snare-bottom com fase invertida em todos os takes (close da caixa e bleed nas outras peças), negado lossless e flag phase_inverted no kit.json.",
+ "mapeamento_notas": "Velocity/RR medidos do region SFZ: tambores/pratos com 4–5 camadas e RR variável por camada (caixa: 5 camadas, 7–16 takes por camada, 56 takes); RideLBell tem 1 camada 1–127 com 3 RR (como na fonte). Chimbal só fechado/aberto (sem pedal, sem meio-aberto na fonte).",
+ "ressalvas": [
+  "ride-r/bell: trim no teto −6 dB, pico final −7,75 dBFS (alvo −13,5). Se Gabriel quiser exceção ao teto só p/ esse bell, é um número no kit.json — decisão de ouvido dele.",
+  "Chimbal sem pedal/meio-aberto e caixa sem rimshot nomeado na fonte (SnareRest key 37 tratado como \"rest\" com offset de sidestick); articulações que faltam entram por troca de peça de outros kits/bibliotecas.",
+  "kick-l/ride-l sem slot/strip próprios (alternate_of): a troca de peça no motor precisa aceitar peça alternativa no slot kick/ride — confirmar na integração (Zico).",
+  "True-peak não medido (só pico de amostra renderizado); margem de 3,0 dB no pior caso vel127 com tudo unity, antes de preset/master.",
+  "Julgar de ouvido: equilíbrio kick-l × kick-r (igualados em pico, RMS100 quase igual) e o bell do ride direito."
+ ],
+ "validacao": [
+  "`conversao/validar_pack.py packs/arena-kit` — VALIDAÇÃO OK (13 peças, 17 articulações, 70 camadas, 252 takes, 3.276 stems; RAM float32 1.426,0 MB).",
+  "`conversao/validar_pack.py packs/arena-kit-sem-bleed` — VALIDAÇÃO OK (790 stems; RAM float32 460,9 MB).",
+  "`conversao/kits/ciro/validar_extra.py` nos dois packs — OK: nenhum stem de trigger, overhead/room únicos por take, phase_inverted só nos 252 stems snare-bottom do pack completo (63 close na variante), gain_db em peça/articulação/stem.",
+  "Stems: 2.520 cópias FLAC bit a bit, 504 junções estéreo lossless verificadas por hash de PCM, 252 inversões de fase lossless verificadas (negado exato)."
+ ]
+}

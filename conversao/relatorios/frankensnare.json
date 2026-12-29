@@ -1,0 +1,37 @@
+{
+ "kit": "frankensnare",
+ "status": "convertido",
+ "autorizacao": "Gabriel 2026-12-28 18:06 -03",
+ "counts": {
+  "pieces": 20,
+  "articulations": 57,
+  "layers": 289,
+  "takes": 1164,
+  "stems": 3520
+ },
+ "pack_bytes": 302843769,
+ "pack_bytes_sem_bleed": 302843769,
+ "ram_float32_bytes": 1858766416,
+ "ram_int16_bytes": 929383208,
+ "sample_rate": 44100,
+ "bit_depth": [
+  16,
+  24
+ ],
+ "worst_case": {
+  "unity": {
+   "peak_dbfs": -1.1,
+   "pieces": [
+    "ash-10x6/hit"
+   ]
+  },
+  "pack": {
+   "peak_dbfs": -7.9,
+   "pieces": [
+    "ash-10x6/hit"
+   ]
+  }
+ },
+ "validacao_ok": true,
+ "relatorio": "conversao/relatorios/frankensnare.md"
+}

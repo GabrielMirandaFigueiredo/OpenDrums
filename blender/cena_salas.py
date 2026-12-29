@@ -111,11 +111,6 @@ def init_materiais():
     M['crowd1'] = mat("Publico1", (0.10, 0.10, 0.13), 0.9, emission=(0.35, 0.38, 0.5), estr=0.25)
     M['crowd2'] = mat("Publico2", (0.14, 0.08, 0.08), 0.9, emission=(0.5, 0.35, 0.3), estr=0.25)
     M['crowd3'] = mat("Publico3", (0.08, 0.11, 0.09), 0.9, emission=(0.4, 0.5, 0.42), estr=0.25)
-    # Forca-tarefa HD: publico emissivo fraco nao entra na amostragem de luzes
-    # (continua visivel; contribuicao vs spots de 15000 e desprezivel).
-    for _k in ('crowd1', 'crowd2', 'crowd3'):
-        try: M[_k].cycles.emission_sampling = 'NONE'
-        except Exception: pass
 
 def reset():
     global scene
@@ -394,14 +389,11 @@ def renderizar(out, samples=44, res=(960, 540), exposure=-0.25, engine='cycles')
     except Exception:
         cy.use_denoising = False
     cy.use_adaptive_sampling = True; cy.adaptive_threshold = 0.08  # HD 29/12 qualidade prioritaria (Gabriel 02:24): samples 32 + OIDN + downscale
-    cy.max_bounces = 5; cy.transparent_max_bounces = 2; cy.volume_bounces = 0
-    # Forca-tarefa HD 29/12 (Zico/Luzia, Gabriel 11:19): cota da VM ~1,5 CPU,
-    # threads AUTO=4 so contendem; 2 threads = mesmo resultado, menos throttle.
-    # Nevoa homogenea (densidade constante): step_rate maior nao muda o haze
-    # visivel apos OIDN+downscale. Sem material Transmission: fechar a porta.
-    scene.render.threads_mode = 'FIXED'; scene.render.threads = 2
-    cy.volume_step_rate = 10.0
-    cy.transmission_bounces = 0; cy.caustics_refractive = False
+    cy.max_bounces = 5; cy.transparent_max_bounces = 4; cy.volume_bounces = 0
+    # Forca-tarefa HD 29/12 (Zico/Luzia): benchmark mostrou threads=2 pior
+    # que AUTO (78s vs 60s no crop); qualidade identica p/ GitHub Actions,
+    # entao volume_step_rate e bounces ficam nos valores aprovados.
+    cy.volume_step_rate = 6.0
     cy.device = 'CPU'
     os.makedirs(os.path.dirname(out), exist_ok=True)
     bpy.ops.render.render(write_still=True)

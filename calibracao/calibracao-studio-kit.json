@@ -1,0 +1,343 @@
+{
+ "kit": "studio-kit",
+ "date": "2026-12-28",
+ "correction_db": 0.0,
+ "reference": "velocity 127, camada do topo, pan padrao, micGain/faders/master unity, 44.1 kHz",
+ "stem_gain_db": {
+  "overhead": -5.0,
+  "room": -5.0,
+  "bleed": -18.0,
+  "close:kick-back": -3.0,
+  "close:snare-bottom": -5.0,
+  "close": 0.0
+ },
+ "pieces": {
+  "kick": {
+   "gain_db": -6.4,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "measured_peak_dbfs": -4.6,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -4.6,
+     "final_peak_dbfs": -11.0,
+     "rms100_dbfs": -18.765,
+     "final_rms100_dbfs": -25.16
+    },
+    "hit-contact": {
+     "gain_db": -1.64,
+     "measured_peak_dbfs": -2.455,
+     "final_peak_dbfs": -10.5,
+     "rms100_dbfs": -16.405,
+     "final_rms100_dbfs": -24.45
+    }
+   }
+  },
+  "snare": {
+   "gain_db": -4.5,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -10.5,
+   "measured_peak_dbfs": -6.0,
+   "articulations": {
+    "circle-whisker": {
+     "gain_db": 16.0,
+     "measured_peak_dbfs": -47.885,
+     "final_peak_dbfs": -36.38,
+     "rms100_dbfs": -64.57,
+     "final_rms100_dbfs": -53.07
+    },
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -6.0,
+     "final_peak_dbfs": -10.5,
+     "rms100_dbfs": -21.8,
+     "final_rms100_dbfs": -26.3
+    },
+    "rimshot": {
+     "gain_db": 15.81,
+     "measured_peak_dbfs": -25.31,
+     "final_peak_dbfs": -14.0,
+     "rms100_dbfs": -38.78,
+     "final_rms100_dbfs": -27.47
+    },
+    "sidestick": {
+     "gain_db": 8.53,
+     "measured_peak_dbfs": -20.53,
+     "final_peak_dbfs": -16.5,
+     "rms100_dbfs": -39.385,
+     "final_rms100_dbfs": -35.35
+    },
+    "whisker": {
+     "gain_db": 1.69,
+     "measured_peak_dbfs": -19.69,
+     "final_peak_dbfs": -22.5,
+     "rms100_dbfs": -35.79,
+     "final_rms100_dbfs": -38.6
+    }
+   }
+  },
+  "tom1": {
+   "gain_db": -6.88,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.0,
+   "measured_peak_dbfs": -5.125,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -5.125,
+     "final_peak_dbfs": -12.0,
+     "rms100_dbfs": -19.200000000000003,
+     "final_rms100_dbfs": -26.08
+    },
+    "whisker": {
+     "gain_db": 2.11,
+     "measured_peak_dbfs": -19.225,
+     "final_peak_dbfs": -24.0,
+     "rms100_dbfs": -29.375,
+     "final_rms100_dbfs": -34.15
+    }
+   }
+  },
+  "floor1": {
+   "gain_db": -9.3,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.5,
+   "measured_peak_dbfs": -2.2,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -2.2,
+     "final_peak_dbfs": -11.5,
+     "rms100_dbfs": -14.64,
+     "final_rms100_dbfs": -23.94
+    },
+    "whisker": {
+     "gain_db": 3.37,
+     "measured_peak_dbfs": -17.57,
+     "final_peak_dbfs": -23.5,
+     "rms100_dbfs": -26.85,
+     "final_rms100_dbfs": -32.78
+    }
+   }
+  },
+  "floor2": {
+   "gain_db": -9.73,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "measured_peak_dbfs": -1.27,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -1.27,
+     "final_peak_dbfs": -11.0,
+     "rms100_dbfs": -15.69,
+     "final_rms100_dbfs": -25.42
+    },
+    "whisker": {
+     "gain_db": 0.43,
+     "measured_peak_dbfs": -13.695,
+     "final_peak_dbfs": -23.0,
+     "rms100_dbfs": -24.015,
+     "final_rms100_dbfs": -33.32
+    }
+   }
+  },
+  "hihat": {
+   "gain_db": -6.08,
+   "main_articulation": "closed",
+   "target_peak_dbfs": -16.0,
+   "measured_peak_dbfs": -9.92,
+   "articulations": {
+    "closed": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -9.92,
+     "final_peak_dbfs": -16.0,
+     "rms100_dbfs": -24.21,
+     "final_rms100_dbfs": -30.29
+    },
+    "closed-tip": {
+     "gain_db": 1.43,
+     "measured_peak_dbfs": -15.35,
+     "final_peak_dbfs": -20.0,
+     "rms100_dbfs": -31.38,
+     "final_rms100_dbfs": -36.03
+    },
+    "closed-whisker": {
+     "gain_db": 7.53,
+     "measured_peak_dbfs": -31.45,
+     "final_peak_dbfs": -30.0,
+     "rms100_dbfs": -48.97,
+     "final_rms100_dbfs": -47.52
+    },
+    "open": {
+     "gain_db": 0.23,
+     "measured_peak_dbfs": -9.15,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -23.24,
+     "final_rms100_dbfs": -29.09
+    },
+    "open-tip": {
+     "gain_db": 2.06,
+     "measured_peak_dbfs": -14.98,
+     "final_peak_dbfs": -19.0,
+     "rms100_dbfs": -31.09,
+     "final_rms100_dbfs": -35.11
+    },
+    "open-whisker": {
+     "gain_db": 4.81,
+     "measured_peak_dbfs": -22.735,
+     "final_peak_dbfs": -24.0,
+     "rms100_dbfs": -37.1,
+     "final_rms100_dbfs": -38.37
+    },
+    "pedal": {
+     "gain_db": 11.62,
+     "measured_peak_dbfs": -25.04,
+     "final_peak_dbfs": -19.5,
+     "rms100_dbfs": -42.86,
+     "final_rms100_dbfs": -37.32
+    },
+    "semi-open": {
+     "gain_db": -0.75,
+     "measured_peak_dbfs": -7.67,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -21.2,
+     "final_rms100_dbfs": -28.03
+    }
+   }
+  },
+  "crash1": {
+   "gain_db": 7.88,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.5,
+   "measured_peak_dbfs": -20.38,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -20.38,
+     "final_peak_dbfs": -12.5,
+     "rms100_dbfs": -33.56,
+     "final_rms100_dbfs": -25.68
+    },
+    "tip": {
+     "gain_db": -1.21,
+     "measured_peak_dbfs": -22.17,
+     "final_peak_dbfs": -15.5,
+     "rms100_dbfs": -37.74,
+     "final_rms100_dbfs": -31.07
+    },
+    "whisker": {
+     "gain_db": 12.14,
+     "measured_peak_dbfs": -48.519999999999996,
+     "final_peak_dbfs": -28.5,
+     "rms100_dbfs": -61.555,
+     "final_rms100_dbfs": -41.53
+    }
+   }
+  },
+  "crash2": {
+   "gain_db": 9.97,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -13.5,
+   "measured_peak_dbfs": -23.47,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -23.47,
+     "final_peak_dbfs": -13.5,
+     "rms100_dbfs": -36.185,
+     "final_rms100_dbfs": -26.22
+    },
+    "tip": {
+     "gain_db": -6.0,
+     "measured_peak_dbfs": -18.09,
+     "final_peak_dbfs": -14.12,
+     "rms100_dbfs": -39.87,
+     "final_rms100_dbfs": -35.9
+    },
+    "whisker": {
+     "gain_db": 1.12,
+     "measured_peak_dbfs": -40.59,
+     "final_peak_dbfs": -29.5,
+     "rms100_dbfs": -55.480000000000004,
+     "final_rms100_dbfs": -44.39
+    }
+   }
+  },
+  "ride": {
+   "gain_db": 2.35,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -15.0,
+   "measured_peak_dbfs": -17.35,
+   "articulations": {
+    "bell": {
+     "gain_db": -5.87,
+     "measured_peak_dbfs": -9.98,
+     "final_peak_dbfs": -13.5,
+     "rms100_dbfs": -30.9,
+     "final_rms100_dbfs": -34.42
+    },
+    "bell-chain": {
+     "gain_db": -6.0,
+     "measured_peak_dbfs": -9.59,
+     "final_peak_dbfs": -13.24,
+     "rms100_dbfs": -30.06,
+     "final_rms100_dbfs": -33.71
+    },
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -17.35,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -30.56,
+     "final_rms100_dbfs": -28.21
+    },
+    "rest": {
+     "gain_db": -0.46,
+     "measured_peak_dbfs": -30.895,
+     "final_peak_dbfs": -29.0,
+     "rms100_dbfs": -47.99,
+     "final_rms100_dbfs": -46.1
+    },
+    "shank": {
+     "gain_db": -6.0,
+     "measured_peak_dbfs": -7.97,
+     "final_peak_dbfs": -11.62,
+     "rms100_dbfs": -23.395,
+     "final_rms100_dbfs": -27.04
+    },
+    "shank-bell": {
+     "gain_db": -6.0,
+     "measured_peak_dbfs": -7.205,
+     "final_peak_dbfs": -10.86,
+     "rms100_dbfs": -25.56,
+     "final_rms100_dbfs": -29.21
+    },
+    "tip-chain": {
+     "gain_db": -0.91,
+     "measured_peak_dbfs": -18.445,
+     "final_peak_dbfs": -17.0,
+     "rms100_dbfs": -33.019999999999996,
+     "final_rms100_dbfs": -31.58
+    },
+    "whisker": {
+     "gain_db": 5.47,
+     "measured_peak_dbfs": -40.82,
+     "final_peak_dbfs": -33.0,
+     "rms100_dbfs": -55.2,
+     "final_rms100_dbfs": -47.38
+    }
+   }
+  }
+ },
+ "motor": {
+  "velocity_curve_exp": 0.35,
+  "layer_floor_gain": 0.82,
+  "mic_gain_default_db": {
+   "close": 0,
+   "overhead": 0,
+   "room": 0,
+   "bleed": 0
+  }
+ }
+}

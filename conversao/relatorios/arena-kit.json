@@ -1,0 +1,1163 @@
+{
+ "kit": "arena-kit",
+ "name": "Arena Kit",
+ "date": "2026-12-28",
+ "source": {
+  "name": "MuldjordKit (Lars Muldjord / DrumGizmo team; SFZ port by kinwie)",
+  "url": "https://github.com/sfzinstruments/DrumGizmo.MuldjordKit",
+  "commit": "fc165714974aa843125ce88597f341b31376e1d5",
+  "license_spdx": "CC-BY-4.0",
+  "attribution": "Arena Kit samples: MuldjordKit by Lars Muldjord / the DrumGizmo team, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); SFZ port by kinwie. Source: https://github.com/sfzinstruments/DrumGizmo.MuldjordKit. Drum samples provided by DrumGizmo.org.",
+  "modifications": "Reorganized into OpenDrums pack format; overhead and ambience mono pairs joined into stereo FLAC (lossless, verified); mono stems copied bit-exact except snare-bottom stems, whose phase was inverted as advised by the source wiki (lossless negation, verified). Trigger channel omitted (not a microphone). Known faulty samples 3-RideL (double hit) and 1-HihatOpen (empty) omitted. No normalization, EQ, compression, trimming or resampling applied.",
+  "exclusions": [
+   {
+    "folder": "HihatOpen",
+    "hit": 1,
+    "reason": "em disco mas fora do region da fonte (bug conhecido 1-HihatOpen vazio)"
+   },
+   {
+    "folder": "RideL",
+    "hit": 3,
+    "vel_min": 32,
+    "vel_max": 63,
+    "seq_position": 2,
+    "seq_length": 3,
+    "reason": "bug conhecido (wiki/inventário §2)"
+   }
+  ]
+ },
+ "sample_rate": 44100,
+ "bit_depth": [
+  24
+ ],
+ "counts": {
+  "pieces": 13,
+  "articulations": 17,
+  "layers": 70,
+  "takes": 252,
+  "stems": 3276
+ },
+ "stems_por_role": {
+  "bleed": 2486,
+  "close": 286,
+  "overhead": 252,
+  "room": 252
+ },
+ "empty_slots": [
+  "splash",
+  "cowbell",
+  "tambourine"
+ ],
+ "slots": [
+  {
+   "id": "kick",
+   "family": "kick",
+   "strip": 0,
+   "choke_group": 0,
+   "piece_id": "kick-r"
+  },
+  {
+   "id": "snare",
+   "family": "snare",
+   "strip": 1,
+   "choke_group": 0,
+   "piece_id": "snare"
+  },
+  {
+   "id": "tom1",
+   "family": "tom",
+   "strip": 2,
+   "choke_group": 0,
+   "piece_id": "tom1"
+  },
+  {
+   "id": "tom2",
+   "family": "tom",
+   "strip": 3,
+   "choke_group": 0,
+   "piece_id": "tom2"
+  },
+  {
+   "id": "tom3",
+   "family": "tom",
+   "strip": 4,
+   "choke_group": 0,
+   "piece_id": "tom3"
+  },
+  {
+   "id": "floor",
+   "family": "tom",
+   "strip": 5,
+   "choke_group": 0,
+   "piece_id": "floor"
+  },
+  {
+   "id": "hihat",
+   "family": "hihat",
+   "strip": 6,
+   "choke_group": 1,
+   "piece_id": "hihat"
+  },
+  {
+   "id": "crash1",
+   "family": "cymbal",
+   "strip": 7,
+   "choke_group": 2,
+   "piece_id": "crash1"
+  },
+  {
+   "id": "crash2",
+   "family": "cymbal",
+   "strip": 8,
+   "choke_group": 3,
+   "piece_id": "crash2"
+  },
+  {
+   "id": "ride",
+   "family": "cymbal",
+   "strip": 9,
+   "choke_group": 4,
+   "piece_id": "ride-r"
+  },
+  {
+   "id": "china",
+   "family": "cymbal",
+   "strip": 11,
+   "choke_group": 5,
+   "piece_id": "china"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "kick-r",
+   "label": "Bumbo direito",
+   "alternate_of": null,
+   "gain_db": -7.2,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "KdrumR",
+     "layers": 5,
+     "takes": 26,
+     "rr_por_camada": [
+      1,
+      2,
+      6,
+      9,
+      8
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       50
+      ],
+      [
+       51,
+       76
+      ],
+      [
+       77,
+       101
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kick-l",
+   "label": "Bumbo esquerdo",
+   "alternate_of": "kick",
+   "gain_db": -5.36,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "KdrumL",
+     "layers": 5,
+     "takes": 25,
+     "rr_por_camada": [
+      1,
+      5,
+      5,
+      5,
+      9
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       50
+      ],
+      [
+       51,
+       76
+      ],
+      [
+       77,
+       101
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "snare",
+   "label": "Caixa",
+   "alternate_of": null,
+   "gain_db": -8.02,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "Snare",
+     "layers": 5,
+     "takes": 56,
+     "rr_por_camada": [
+      9,
+      10,
+      14,
+      16,
+      7
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       50
+      ],
+      [
+       51,
+       76
+      ],
+      [
+       77,
+       101
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "rest",
+     "source": "SnareRest",
+     "layers": 4,
+     "takes": 7,
+     "rr_por_camada": [
+      1,
+      2,
+      2,
+      2
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tom1",
+   "label": "Tom suspenso 1",
+   "alternate_of": null,
+   "gain_db": -8.81,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "Tom1",
+     "layers": 4,
+     "takes": 9,
+     "rr_por_camada": [
+      2,
+      2,
+      2,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tom2",
+   "label": "Tom suspenso 2",
+   "alternate_of": null,
+   "gain_db": -4.41,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "Tom2",
+     "layers": 4,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      3,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tom3",
+   "label": "Tom suspenso 3",
+   "alternate_of": null,
+   "gain_db": -3.96,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "Tom3",
+     "layers": 4,
+     "takes": 10,
+     "rr_por_camada": [
+      2,
+      2,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "label": "Surdo",
+   "alternate_of": null,
+   "gain_db": -7.42,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "Tom4",
+     "layers": 4,
+     "takes": 11,
+     "rr_por_camada": [
+      2,
+      3,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hihat",
+   "label": "Chimbal",
+   "alternate_of": null,
+   "gain_db": -4.26,
+   "articulations": [
+    {
+     "id": "closed",
+     "source": "HihatClosed",
+     "layers": 5,
+     "takes": 22,
+     "rr_por_camada": [
+      5,
+      5,
+      4,
+      5,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       50
+      ],
+      [
+       51,
+       76
+      ],
+      [
+       77,
+       101
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "open",
+     "source": "HihatOpen",
+     "layers": 5,
+     "takes": 17,
+     "rr_por_camada": [
+      2,
+      4,
+      2,
+      5,
+      4
+     ],
+     "vel_ranges": [
+      [
+       1,
+       25
+      ],
+      [
+       26,
+       50
+      ],
+      [
+       51,
+       76
+      ],
+      [
+       77,
+       101
+      ],
+      [
+       102,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash1",
+   "label": "Crash esquerdo",
+   "alternate_of": null,
+   "gain_db": -4.52,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "CrashL",
+     "layers": 4,
+     "takes": 9,
+     "rr_por_camada": [
+      2,
+      2,
+      2,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crash2",
+   "label": "Crash direito",
+   "alternate_of": null,
+   "gain_db": -1.22,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "CrashR",
+     "layers": 4,
+     "takes": 10,
+     "rr_por_camada": [
+      2,
+      3,
+      3,
+      2
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ride-r",
+   "label": "Ride direito",
+   "alternate_of": null,
+   "gain_db": 2.66,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "RideR",
+     "layers": 4,
+     "takes": 9,
+     "rr_por_camada": [
+      1,
+      3,
+      2,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "bell",
+     "source": "RideRBell",
+     "layers": 4,
+     "takes": 8,
+     "rr_por_camada": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ride-l",
+   "label": "Ride esquerdo",
+   "alternate_of": "ride",
+   "gain_db": 2.05,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "RideL",
+     "layers": 4,
+     "takes": 10,
+     "rr_por_camada": [
+      1,
+      2,
+      5,
+      2
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    },
+    {
+     "id": "bell",
+     "source": "RideLBell",
+     "layers": 1,
+     "takes": 3,
+     "rr_por_camada": [
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       127
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "label": "China",
+   "alternate_of": null,
+   "gain_db": -4.25,
+   "articulations": [
+    {
+     "id": "hit",
+     "source": "China",
+     "layers": 4,
+     "takes": 10,
+     "rr_por_camada": [
+      2,
+      2,
+      3,
+      3
+     ],
+     "vel_ranges": [
+      [
+       1,
+       31
+      ],
+      [
+       32,
+       63
+      ],
+      [
+       64,
+       95
+      ],
+      [
+       96,
+       127
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "pack_bytes": 333024652,
+ "pack_mb": 333.0,
+ "pack_bytes_por_role": {
+  "bleed": 184038233,
+  "close": 27126219,
+  "overhead": 55251320,
+  "room": 64385680
+ },
+ "pack_sem_bleed_bytes": 147370989,
+ "pack_sem_bleed_mb": 147.4,
+ "ram_float32_mb": 1426.0,
+ "ram_float32_sem_bleed_mb": 460.9,
+ "ram_int16_mb": 713.0,
+ "ram_int16_sem_bleed_mb": 230.5,
+ "stem_write_methods": {
+  "flac-copy-bit-exact": 2520,
+  "phase-invert-lossless": 252,
+  "stereo-join-lossless": 504
+ },
+ "calibration": {
+  "stem_gain_db": {
+   "overhead": -5.0,
+   "room": -5.0,
+   "bleed": -18.0,
+   "close:snare-bottom": -5.0,
+   "close": 0.0
+  },
+  "pieces": {
+   "kick-r": {
+    "gain_db": -7.2,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "measured_peak_unity_dbfs": -1.2850000000000001,
+    "measured_peak_proposta_dbfs": -3.8,
+    "final_peak_dbfs": -11.0,
+    "final_peak_sem_bleed_dbfs": -11.02,
+    "rms100_final_dbfs": -24.24,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -1.2850000000000001,
+      "measured_peak_proposta_dbfs": -3.8,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -11.02,
+      "rms100_final_dbfs": -24.24,
+      "n_takes_topo": 8
+     }
+    }
+   },
+   "kick-l": {
+    "gain_db": -5.36,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "measured_peak_unity_dbfs": -5.78,
+    "measured_peak_proposta_dbfs": -5.64,
+    "final_peak_dbfs": -11.0,
+    "final_peak_sem_bleed_dbfs": -10.98,
+    "rms100_final_dbfs": -24.18,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -5.78,
+      "measured_peak_proposta_dbfs": -5.64,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -10.98,
+      "rms100_final_dbfs": -24.18,
+      "n_takes_topo": 9
+     }
+    }
+   },
+   "snare": {
+    "gain_db": -8.02,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -10.5,
+    "measured_peak_unity_dbfs": -0.02,
+    "measured_peak_proposta_dbfs": -2.48,
+    "final_peak_dbfs": -10.5,
+    "final_peak_sem_bleed_dbfs": -10.56,
+    "rms100_final_dbfs": -23.99,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -0.02,
+      "measured_peak_proposta_dbfs": -2.48,
+      "final_peak_dbfs": -10.5,
+      "final_peak_sem_bleed_dbfs": -10.56,
+      "rms100_final_dbfs": -23.99,
+      "n_takes_topo": 7
+     },
+     "rest": {
+      "gain_db": -0.77,
+      "measured_peak_unity_dbfs": -5.9,
+      "measured_peak_proposta_dbfs": -7.715,
+      "final_peak_dbfs": -16.5,
+      "final_peak_sem_bleed_dbfs": -16.54,
+      "rms100_final_dbfs": -29.27,
+      "n_takes_topo": 2
+     }
+    }
+   },
+   "tom1": {
+    "gain_db": -8.81,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -12.0,
+    "measured_peak_unity_dbfs": -1.38,
+    "measured_peak_proposta_dbfs": -3.19,
+    "final_peak_dbfs": -12.0,
+    "final_peak_sem_bleed_dbfs": -12.01,
+    "rms100_final_dbfs": -26.79,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -1.38,
+      "measured_peak_proposta_dbfs": -3.19,
+      "final_peak_dbfs": -12.0,
+      "final_peak_sem_bleed_dbfs": -12.01,
+      "rms100_final_dbfs": -26.79,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "tom2": {
+    "gain_db": -4.41,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.75,
+    "measured_peak_unity_dbfs": -4.05,
+    "measured_peak_proposta_dbfs": -7.34,
+    "final_peak_dbfs": -11.75,
+    "final_peak_sem_bleed_dbfs": -11.76,
+    "rms100_final_dbfs": -23.86,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -4.05,
+      "measured_peak_proposta_dbfs": -7.34,
+      "final_peak_dbfs": -11.75,
+      "final_peak_sem_bleed_dbfs": -11.76,
+      "rms100_final_dbfs": -23.86,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "tom3": {
+    "gain_db": -3.96,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.5,
+    "measured_peak_unity_dbfs": -5.14,
+    "measured_peak_proposta_dbfs": -7.54,
+    "final_peak_dbfs": -11.5,
+    "final_peak_sem_bleed_dbfs": -11.47,
+    "rms100_final_dbfs": -22.14,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -5.14,
+      "measured_peak_proposta_dbfs": -7.54,
+      "final_peak_dbfs": -11.5,
+      "final_peak_sem_bleed_dbfs": -11.47,
+      "rms100_final_dbfs": -22.14,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "floor": {
+    "gain_db": -7.42,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "measured_peak_unity_dbfs": 0.92,
+    "measured_peak_proposta_dbfs": -3.58,
+    "final_peak_dbfs": -11.0,
+    "final_peak_sem_bleed_dbfs": -11.01,
+    "rms100_final_dbfs": -23.81,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": 0.92,
+      "measured_peak_proposta_dbfs": -3.58,
+      "final_peak_dbfs": -11.0,
+      "final_peak_sem_bleed_dbfs": -11.01,
+      "rms100_final_dbfs": -23.81,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "hihat": {
+    "gain_db": -4.26,
+    "main_articulation": "closed",
+    "target_peak_dbfs": -16.0,
+    "measured_peak_unity_dbfs": -11.55,
+    "measured_peak_proposta_dbfs": -11.74,
+    "final_peak_dbfs": -16.0,
+    "final_peak_sem_bleed_dbfs": -16.0,
+    "rms100_final_dbfs": -32.78,
+    "articulations": {
+     "closed": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -11.55,
+      "measured_peak_proposta_dbfs": -11.74,
+      "final_peak_dbfs": -16.0,
+      "final_peak_sem_bleed_dbfs": -16.0,
+      "rms100_final_dbfs": -32.78,
+      "n_takes_topo": 3
+     },
+     "open": {
+      "gain_db": 0.49,
+      "measured_peak_unity_dbfs": -11.01,
+      "measured_peak_proposta_dbfs": -11.235,
+      "final_peak_dbfs": -15.0,
+      "final_peak_sem_bleed_dbfs": -15.02,
+      "rms100_final_dbfs": -29.37,
+      "n_takes_topo": 4
+     }
+    }
+   },
+   "crash1": {
+    "gain_db": -4.52,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -12.5,
+    "measured_peak_unity_dbfs": -2.95,
+    "measured_peak_proposta_dbfs": -7.98,
+    "final_peak_dbfs": -12.5,
+    "final_peak_sem_bleed_dbfs": -12.51,
+    "rms100_final_dbfs": -26.53,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -2.95,
+      "measured_peak_proposta_dbfs": -7.98,
+      "final_peak_dbfs": -12.5,
+      "final_peak_sem_bleed_dbfs": -12.51,
+      "rms100_final_dbfs": -26.53,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "crash2": {
+    "gain_db": -1.22,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -13.5,
+    "measured_peak_unity_dbfs": -7.225,
+    "measured_peak_proposta_dbfs": -12.28,
+    "final_peak_dbfs": -13.5,
+    "final_peak_sem_bleed_dbfs": -13.52,
+    "rms100_final_dbfs": -26.24,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -7.225,
+      "measured_peak_proposta_dbfs": -12.28,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.52,
+      "rms100_final_dbfs": -26.24,
+      "n_takes_topo": 2
+     }
+    }
+   },
+   "ride-r": {
+    "gain_db": 2.66,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -15.0,
+    "measured_peak_unity_dbfs": -16.21,
+    "measured_peak_proposta_dbfs": -17.66,
+    "final_peak_dbfs": -15.0,
+    "final_peak_sem_bleed_dbfs": -15.06,
+    "rms100_final_dbfs": -29.32,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -16.21,
+      "measured_peak_proposta_dbfs": -17.66,
+      "final_peak_dbfs": -15.0,
+      "final_peak_sem_bleed_dbfs": -15.06,
+      "rms100_final_dbfs": -29.32,
+      "n_takes_topo": 3
+     },
+     "bell": {
+      "gain_db": -6.0,
+      "measured_peak_unity_dbfs": -4.2,
+      "measured_peak_proposta_dbfs": -4.415,
+      "final_peak_dbfs": -7.75,
+      "final_peak_sem_bleed_dbfs": -7.75,
+      "rms100_final_dbfs": -26.02,
+      "n_takes_topo": 2
+     }
+    }
+   },
+   "ride-l": {
+    "gain_db": 2.05,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -15.0,
+    "measured_peak_unity_dbfs": -15.885,
+    "measured_peak_proposta_dbfs": -17.055,
+    "final_peak_dbfs": -15.0,
+    "final_peak_sem_bleed_dbfs": -15.0,
+    "rms100_final_dbfs": -29.23,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -15.885,
+      "measured_peak_proposta_dbfs": -17.055,
+      "final_peak_dbfs": -15.0,
+      "final_peak_sem_bleed_dbfs": -15.0,
+      "rms100_final_dbfs": -29.23,
+      "n_takes_topo": 2
+     },
+     "bell": {
+      "gain_db": -4.63,
+      "measured_peak_unity_dbfs": -10.66,
+      "measured_peak_proposta_dbfs": -10.92,
+      "final_peak_dbfs": -13.5,
+      "final_peak_sem_bleed_dbfs": -13.53,
+      "rms100_final_dbfs": -29.05,
+      "n_takes_topo": 3
+     }
+    }
+   },
+   "china": {
+    "gain_db": -4.25,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -13.0,
+    "measured_peak_unity_dbfs": -3.69,
+    "measured_peak_proposta_dbfs": -8.75,
+    "final_peak_dbfs": -13.0,
+    "final_peak_sem_bleed_dbfs": -13.02,
+    "rms100_final_dbfs": -26.45,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "measured_peak_unity_dbfs": -3.69,
+      "measured_peak_proposta_dbfs": -8.75,
+      "final_peak_dbfs": -13.0,
+      "final_peak_sem_bleed_dbfs": -13.02,
+      "rms100_final_dbfs": -26.45,
+      "n_takes_topo": 3
+     }
+    }
+   }
+  },
+  "warnings": [
+   "ride-r/bell: trim no teto -6.0 dB (final -7.75, alvo -13.5)"
+  ]
+ },
+ "worst_case": {
+  "events": [
+   "kick-r/hit vel127",
+   "snare/hit vel127",
+   "crash1/hit vel127",
+   "hihat/open vel127",
+   "floor/hit vel127"
+  ],
+  "unity": {
+   "peak_dbfs": 6.05,
+   "worst_rr_combo_take_idx": [
+    7,
+    1,
+    2,
+    2,
+    0
+   ],
+   "combos_tested": 2016
+  },
+  "pack": {
+   "peak_dbfs": -3.0,
+   "worst_rr_combo_take_idx": [
+    7,
+    6,
+    2,
+    0,
+    0
+   ],
+   "combos_tested": 2016
+  }
+ },
+ "notas": {
+  "checklist": [
+   "[Tito/completude] 17/17 pastas da fonte mapeadas; 252 takes = 253 hits do region − 1 bug (3-RideL); 1-HihatOpen já fora do region e com 6 frames em disco; trigger fora; 2 bumbos e 2 rides presentes como peças (kick-r/ride-r nos slots, kick-l/ride-l alternáveis); china presente; slots vazios splash/cowbell/tambourine declarados.",
+   "[Severa/licença] CC-BY 4.0 reconfirmada no LICENSE baixado (texto completo) e no README; LICENSE.txt + NOTICE.txt com atribuição, fonte, commit, modificações (fase do snare-bottom, trigger e bugs omitidos) e linha \"Drum samples provided by DrumGizmo.org\" nos dois packs.",
+   "[Tito/clipping] Pico solo vel127 depois da calibração entre −16,0 (hihat fechado) e −10,5 dBFS (caixa) nas articulações principais; pior caso somado vel127 (kick-r+caixa+crash1+hihat aberto+surdo, pior combo entre 2.016 combos de RR) +6,05 dBFS antes → −3,00 dBFS depois, sem trim escondido.",
+   "[Severa/caráter] Só gain_db (peça/articulação/stem), nenhum compressor/limiter/EQ/normalização por arquivo; dinâmica das camadas intacta; bleed preservado a −18 dB e recuperável; ride-r bell segue alto (−7,75 dBFS) pelo teto de trim −6 dB do método — caráter da fonte, não achatado à força.",
+   "[Tito/equilíbrio] RMS100 depois: caixa −24,0, bumbos −24,2, surdo −23,8, tons −22,1 a −26,8, crashes/china −26,2 a −26,5, rides −29,3, hihat fechado −32,8 dBFS — hierarquia musical do Studio mantida (hihat/ride abaixo de bumbo/caixa)."
+  ],
+  "exclusoes": [
+   "Canal Trigger (252 takes × 1 arquivo) excluído: sinal de trigger DDrum, não microfone.",
+   "3-RideL (golpe duplo, bug conhecido da wiki): excluído da camada 32–63, que ficou com 2 RR (hits 2 e 4) — nenhum substituto inventado.",
+   "1-HihatOpen (vazio): arquivos em disco têm só 6 frames; o próprio region da fonte já o omite (começa no hit 2). Não usado; camada 1–25 do chimbal aberto ficou com os hits 2–3.",
+   "KdrumR hit 19 não existe em disco nem no region (a fonte pula do 18 para o 20) — registrado, nada a excluir.",
+   "Arquivo solto Samples/CrashL/1-CrashL-AmbR.ana (texto de análise FLAC) ignorado, não é áudio.",
+   "Sem articulação de pedal/meio-aberto de chimbal, sem splash/cowbell/tambourine na fonte."
+  ],
+  "fonte_licenca": "MuldjordKit v1.0 (Tama Superstar de Lars Muldjord, gravado em 2010), porte SFZ/FLAC de kinwie. O LICENSE baixado é o texto completo da Creative Commons Attribution 4.0 International e o README declara CC BY 4.0 com link — confere com o inventário §2, sem divergência. O README pede para não contatar os autores originais sobre esta versão SFZ (não é termo da licença); a atribuição CC-BY e a linha \"Drum samples provided by DrumGizmo.org\" vão no NOTICE/kit.json. Árvore da fonte sem .git: 347.324.280 bytes, 4.064 FLACs.",
+  "fonte_slug": "muldjordkit-sfz",
+  "mapeamento": "17 pastas de articulação da fonte mapeadas à mão (conversao/kits/ciro/converter_arena.py): KdrumL/R, Snare, SnareRest, Tom1–Tom4, HihatClosed/Open, CrashL/R, RideL/R + bells, China. 16 canais: 11 close mono (kick L/R, snare top/bottom, tom1–4, hihat, ride L/R) + overhead L/R e ambiência L/R juntados em stems estéreo lossless + trigger excluído. Close = mic próprio da peça; os outros 10 close viram bleed; crash1/crash2/china não têm mic close na fonte (só overhead/room/bleed, nenhum mic inventado). kick-r ocupa o slot kick e ride-r o slot ride; kick-l e ride-l são peças alternativas trocáveis (alternate_of kick/ride, sem slot/strip próprios — strips são únicas). Tom4 é o surdo (slot floor). Snare-bottom com fase invertida em todos os takes (close da caixa e bleed nas outras peças), negado lossless e flag phase_inverted no kit.json.",
+  "mapeamento_notas": "Velocity/RR medidos do region SFZ: tambores/pratos com 4–5 camadas e RR variável por camada (caixa: 5 camadas, 7–16 takes por camada, 56 takes); RideLBell tem 1 camada 1–127 com 3 RR (como na fonte). Chimbal só fechado/aberto (sem pedal, sem meio-aberto na fonte).",
+  "ressalvas": [
+   "ride-r/bell: trim no teto −6 dB, pico final −7,75 dBFS (alvo −13,5). Se Gabriel quiser exceção ao teto só p/ esse bell, é um número no kit.json — decisão de ouvido dele.",
+   "Chimbal sem pedal/meio-aberto e caixa sem rimshot nomeado na fonte (SnareRest key 37 tratado como \"rest\" com offset de sidestick); articulações que faltam entram por troca de peça de outros kits/bibliotecas.",
+   "kick-l/ride-l sem slot/strip próprios (alternate_of): a troca de peça no motor precisa aceitar peça alternativa no slot kick/ride — confirmar na integração (Zico).",
+   "True-peak não medido (só pico de amostra renderizado); margem de 3,0 dB no pior caso vel127 com tudo unity, antes de preset/master.",
+   "Julgar de ouvido: equilíbrio kick-l × kick-r (igualados em pico, RMS100 quase igual) e o bell do ride direito."
+  ],
+  "validacao": [
+   "`conversao/validar_pack.py packs/arena-kit` — VALIDAÇÃO OK (13 peças, 17 articulações, 70 camadas, 252 takes, 3.276 stems; RAM float32 1.426,0 MB).",
+   "`conversao/validar_pack.py packs/arena-kit-sem-bleed` — VALIDAÇÃO OK (790 stems; RAM float32 460,9 MB).",
+   "`conversao/kits/ciro/validar_extra.py` nos dois packs — OK: nenhum stem de trigger, overhead/room únicos por take, phase_inverted só nos 252 stems snare-bottom do pack completo (63 close na variante), gain_db em peça/articulação/stem.",
+   "Stems: 2.520 cópias FLAC bit a bit, 504 junções estéreo lossless verificadas por hash de PCM, 252 inversões de fase lossless verificadas (negado exato)."
+  ]
+ }
+}

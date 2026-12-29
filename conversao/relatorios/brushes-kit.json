@@ -1,0 +1,189 @@
+{
+ "kit": "brushes-kit",
+ "date": "2026-12-28",
+ "status": "converted",
+ "source": {
+  "name": "Swirly Drums (Karoryfer Samples)",
+  "url": "https://github.com/sfzinstruments/karoryfer.swirly-drums",
+  "commit": "c40dafe0011cb2e54c0c220ff0fa308a11fc60f5",
+  "license_spdx": "CC0-1.0",
+  "attribution": "Brushes Kit samples: Swirly Drums by Karoryfer Samples (CC0).",
+  "modifications": "Reorganized into OpenDrums pack; WAV->FLAC lossless; dry=close base, wet=optional room, wetter=optional extra room layer (off by default); brushes percussion registered in metadata without duplicating audio; cajon as interchangeable kick. No normalization/EQ/compression/trim/resample."
+ },
+ "counts": {
+  "pieces": 15,
+  "articulations": 34,
+  "layers": 294,
+  "takes": 1178,
+  "stems": 4100
+ },
+ "pack_bytes": 515652813,
+ "pack_bytes_por_role": {
+  "close": 98278507,
+  "room": 167730045,
+  "extra": 246160740
+ },
+ "pack_sem_bleed_bytes": 515659502,
+ "counts_sem_bleed": {
+  "pieces": 15,
+  "articulations": 34,
+  "layers": 294,
+  "takes": 1178,
+  "stems": 4100
+ },
+ "ram_float32_bytes": 3622859136,
+ "ram_float32_sem_bleed_bytes": 3622859136,
+ "ram_int16_bytes": 1811429568,
+ "ram_int16_sem_bleed_bytes": 1811429568,
+ "sample_rate": 44100,
+ "bit_depth": [
+  16
+ ],
+ "empty_slots": [
+  "cowbell",
+  "tambourine"
+ ],
+ "stems_padded_silence": 2892,
+ "empty_stems": [],
+ "calibration": {
+  "stem_gain_db": {
+   "close": 0.0,
+   "close:snare-bottom-dry": -3.0,
+   "close:kick-beater-dry": -5.0,
+   "close:cajon-front-dry": -10.0,
+   "room": -5.0,
+   "extra": -5.0,
+   "overhead": -5.0,
+   "bleed": -18.0
+  },
+  "pieces": {
+   "kick": {
+    "gain_db": -7.1,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -0.58,
+    "peak_depois_dbfs": -11.0
+   },
+   "kick-cajon": {
+    "gain_db": -5.98,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -3.94,
+    "peak_depois_dbfs": -11.0
+   },
+   "snare": {
+    "gain_db": -6.0,
+    "main_articulation": "center",
+    "peak_antes_unity_dbfs": -3.37,
+    "peak_depois_dbfs": -10.5
+   },
+   "tom8": {
+    "gain_db": 6.0,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -18.5,
+    "peak_depois_dbfs": -12.5
+   },
+   "tom10": {
+    "gain_db": 4.91,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -16.91,
+    "peak_depois_dbfs": -12.0
+   },
+   "tom12": {
+    "gain_db": 6.78,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -18.78,
+    "peak_depois_dbfs": -12.0
+   },
+   "tom13": {
+    "gain_db": 8.24,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -19.74,
+    "peak_depois_dbfs": -11.5
+   },
+   "tom16": {
+    "gain_db": 5.64,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -16.64,
+    "peak_depois_dbfs": -11.0
+   },
+   "hihat": {
+    "gain_db": -6.53,
+    "main_articulation": "closed",
+    "peak_antes_unity_dbfs": -9.47,
+    "peak_depois_dbfs": -16.0
+   },
+   "crash": {
+    "gain_db": 6.81,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -19.31,
+    "peak_depois_dbfs": -12.5
+   },
+   "crash-broken": {
+    "gain_db": 0.32,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -13.82,
+    "peak_depois_dbfs": -13.5
+   },
+   "ride": {
+    "gain_db": -0.3,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -14.7,
+    "peak_depois_dbfs": -15.0
+   },
+   "splash": {
+    "gain_db": 6.83,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -20.83,
+    "peak_depois_dbfs": -14.0
+   },
+   "splash-broken": {
+    "gain_db": 4.47,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -18.97,
+    "peak_depois_dbfs": -14.5
+   },
+   "china": {
+    "gain_db": 6.43,
+    "main_articulation": "hit",
+    "peak_antes_unity_dbfs": -19.43,
+    "peak_depois_dbfs": -13.0
+   }
+  },
+  "worst_case_antes": {
+   "peak_dbfs": 4.16,
+   "rms100_dbfs": -9.83,
+   "rms300_dbfs": -14.47,
+   "rms_dbfs": -26.64,
+   "true_peak_dbtp_approx4x": 4.27,
+   "pieces": [
+    "kick/hit",
+    "snare/center",
+    "crash/hit",
+    "hihat/open",
+    "tom16/hit"
+   ]
+  },
+  "worst_case_depois": {
+   "peak_dbfs": -2.44,
+   "rms100_dbfs": -16.43,
+   "rms300_dbfs": -20.75,
+   "rms_dbfs": -32.7,
+   "true_peak_dbtp_approx4x": -2.35,
+   "pieces": [
+    "kick/hit",
+    "snare/center",
+    "crash/hit",
+    "hihat/open",
+    "tom16/hit"
+   ]
+  }
+ },
+ "hardlinks_locais_audio_sem_bleed": true,
+ "license_reconfirmed_in_download": true,
+ "authorization": "Gabriel autorizou processar apesar do sinal de risco de execucao em 2026-12-28 18:06 -03",
+ "validation": "validar_pack_vera.py OK (brushes-kit e brushes-kit-sem-bleed)",
+ "ram_float32_default_only_bytes": 750397104,
+ "source_wav_total": 4796,
+ "source_wav_used": 4076,
+ "source_wav_unused_percussion_registered": 636,
+ "source_wav_unused_unreferenced": 84
+}

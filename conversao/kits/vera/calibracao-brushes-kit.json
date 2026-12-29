@@ -1,0 +1,536 @@
+{
+ "kit": "brushes-kit",
+ "date": "2026-12-28",
+ "method": "Studio (CALIBRACAO-GANHOS.md)",
+ "reference": "vel127 camada do topo, pan padrao, faders/master unity, stems default",
+ "stem_gain_db": {
+  "close": 0.0,
+  "close:snare-bottom-dry": -3.0,
+  "close:kick-beater-dry": -5.0,
+  "close:cajon-front-dry": -10.0,
+  "room": -5.0,
+  "extra": -5.0,
+  "overhead": -5.0,
+  "bleed": -18.0
+ },
+ "pieces": {
+  "kick": {
+   "gain_db": -7.1,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "peak_antes_unity_dbfs": -0.58,
+   "peak_proposta_dbfs": -3.9,
+   "rms100_antes_unity_dbfs": -14.33,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -0.58,
+     "peak_final_dbfs": -11.0,
+     "rms100_final_dbfs": -23.1,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.0,
+     "rms100_depois_medido_dbfs": -23.1
+    },
+    "hit-buzz": {
+     "gain_db": -0.39,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -3.51,
+     "peak_final_dbfs": -11.0,
+     "rms100_final_dbfs": -25.64,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.0,
+     "rms100_depois_medido_dbfs": -25.64
+    },
+    "pedal-noise": {
+     "gain_db": -0.04,
+     "offset_target_db": -12.0,
+     "peak_antes_unity_dbfs": -15.86,
+     "peak_final_dbfs": -23.0,
+     "rms100_final_dbfs": -46.12,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -23.0,
+     "rms100_depois_medido_dbfs": -46.12
+    }
+   }
+  },
+  "kick-cajon": {
+   "gain_db": -5.98,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "peak_antes_unity_dbfs": -3.94,
+   "peak_proposta_dbfs": -5.02,
+   "rms100_antes_unity_dbfs": -15.66,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -3.94,
+     "peak_final_dbfs": -11.0,
+     "rms100_final_dbfs": -22.14,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.0,
+     "rms100_depois_medido_dbfs": -22.13
+    }
+   }
+  },
+  "snare": {
+   "gain_db": -6.0,
+   "main_articulation": "center",
+   "target_peak_dbfs": -10.5,
+   "peak_antes_unity_dbfs": -3.37,
+   "peak_proposta_dbfs": -4.5,
+   "rms100_antes_unity_dbfs": -18.75,
+   "articulations": {
+    "center": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -3.37,
+     "peak_final_dbfs": -10.5,
+     "rms100_final_dbfs": -25.71,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -10.5,
+     "rms100_depois_medido_dbfs": -25.71
+    },
+    "edge": {
+     "gain_db": -3.09,
+     "offset_target_db": -3.0,
+     "peak_antes_unity_dbfs": -3.33,
+     "peak_final_dbfs": -13.5,
+     "rms100_final_dbfs": -27.25,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -13.5,
+     "rms100_depois_medido_dbfs": -27.25
+    },
+    "dig": {
+     "gain_db": -1.82,
+     "offset_target_db": -1.0,
+     "peak_antes_unity_dbfs": -2.92,
+     "peak_final_dbfs": -11.5,
+     "rms100_final_dbfs": -26.56,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.5,
+     "rms100_depois_medido_dbfs": -26.56
+    },
+    "dig-release": {
+     "gain_db": 12.93,
+     "offset_target_db": -8.0,
+     "peak_antes_unity_dbfs": -24.65,
+     "peak_final_dbfs": -18.5,
+     "rms100_final_dbfs": -31.66,
+     "n_takes_top": 6,
+     "peak_depois_medido_dbfs": -18.5,
+     "rms100_depois_medido_dbfs": -31.66
+    },
+    "stir-slow": {
+     "gain_db": 16.0,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -27.29,
+     "peak_final_dbfs": -19.73,
+     "rms100_final_dbfs": -35.89,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -19.73,
+     "rms100_depois_medido_dbfs": -35.89
+    },
+    "stir-slow-top": {
+     "gain_db": 14.48,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -18.2,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -29.25,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -29.26
+    },
+    "stir-fast": {
+     "gain_db": 16.0,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -23.22,
+     "peak_final_dbfs": -15.81,
+     "rms100_final_dbfs": -29.88,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -15.81,
+     "rms100_depois_medido_dbfs": -29.88
+    },
+    "stir-fast-top": {
+     "gain_db": 10.61,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -14.38,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -30.28,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -30.29
+    },
+    "flutter-slow": {
+     "gain_db": 14.31,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -18.05,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -28.94,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -28.94
+    },
+    "flutter-fast": {
+     "gain_db": 14.31,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -18.05,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -28.94,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -28.94
+    }
+   }
+  },
+  "tom8": {
+   "gain_db": 6.0,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.5,
+   "peak_antes_unity_dbfs": -18.5,
+   "peak_proposta_dbfs": -18.5,
+   "rms100_antes_unity_dbfs": -35.57,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -18.5,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -29.57,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -29.57
+    }
+   }
+  },
+  "tom10": {
+   "gain_db": 4.91,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.0,
+   "peak_antes_unity_dbfs": -16.91,
+   "peak_proposta_dbfs": -16.91,
+   "rms100_antes_unity_dbfs": -32.5,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -16.91,
+     "peak_final_dbfs": -12.0,
+     "rms100_final_dbfs": -27.59,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.0,
+     "rms100_depois_medido_dbfs": -27.59
+    }
+   }
+  },
+  "tom12": {
+   "gain_db": 6.78,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.0,
+   "peak_antes_unity_dbfs": -18.78,
+   "peak_proposta_dbfs": -18.78,
+   "rms100_antes_unity_dbfs": -33.81,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -18.78,
+     "peak_final_dbfs": -12.0,
+     "rms100_final_dbfs": -27.03,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.0,
+     "rms100_depois_medido_dbfs": -27.03
+    }
+   }
+  },
+  "tom13": {
+   "gain_db": 8.24,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.5,
+   "peak_antes_unity_dbfs": -19.74,
+   "peak_proposta_dbfs": -19.74,
+   "rms100_antes_unity_dbfs": -34.42,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -19.74,
+     "peak_final_dbfs": -11.5,
+     "rms100_final_dbfs": -26.18,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.5,
+     "rms100_depois_medido_dbfs": -26.19
+    }
+   }
+  },
+  "tom16": {
+   "gain_db": 5.64,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "peak_antes_unity_dbfs": -16.64,
+   "peak_proposta_dbfs": -16.64,
+   "rms100_antes_unity_dbfs": -31.98,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -16.64,
+     "peak_final_dbfs": -11.0,
+     "rms100_final_dbfs": -26.34,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -11.0,
+     "rms100_depois_medido_dbfs": -26.34
+    }
+   }
+  },
+  "hihat": {
+   "gain_db": -6.53,
+   "main_articulation": "closed",
+   "target_peak_dbfs": -16.0,
+   "peak_antes_unity_dbfs": -9.47,
+   "peak_proposta_dbfs": -9.47,
+   "rms100_antes_unity_dbfs": -24.29,
+   "articulations": {
+    "tightly-closed": {
+     "gain_db": 3.67,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -15.14,
+     "peak_final_dbfs": -18.0,
+     "rms100_final_dbfs": -35.75,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -18.01,
+     "rms100_depois_medido_dbfs": -35.75
+    },
+    "closed": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -9.47,
+     "peak_final_dbfs": -16.0,
+     "rms100_final_dbfs": -30.82,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -16.0,
+     "rms100_depois_medido_dbfs": -30.81
+    },
+    "loosely-closed": {
+     "gain_db": 0.55,
+     "offset_target_db": 0.5,
+     "peak_antes_unity_dbfs": -9.52,
+     "peak_final_dbfs": -15.5,
+     "rms100_final_dbfs": -31.0,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -15.5,
+     "rms100_depois_medido_dbfs": -31.0
+    },
+    "quarter-open": {
+     "gain_db": -0.05,
+     "offset_target_db": 1.0,
+     "peak_antes_unity_dbfs": -8.42,
+     "peak_final_dbfs": -15.0,
+     "rms100_final_dbfs": -29.03,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -15.0,
+     "rms100_depois_medido_dbfs": -29.03
+    },
+    "half-open": {
+     "gain_db": 1.41,
+     "offset_target_db": 1.5,
+     "peak_antes_unity_dbfs": -9.38,
+     "peak_final_dbfs": -14.5,
+     "rms100_final_dbfs": -29.31,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -14.5,
+     "rms100_depois_medido_dbfs": -29.3
+    },
+    "open": {
+     "gain_db": 2.54,
+     "offset_target_db": 2.0,
+     "peak_antes_unity_dbfs": -10.01,
+     "peak_final_dbfs": -14.0,
+     "rms100_final_dbfs": -27.47,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -14.0,
+     "rms100_depois_medido_dbfs": -27.46
+    },
+    "pedal": {
+     "gain_db": -1.31,
+     "offset_target_db": -3.5,
+     "peak_antes_unity_dbfs": -11.66,
+     "peak_final_dbfs": -19.5,
+     "rms100_final_dbfs": -36.96,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -19.51,
+     "rms100_depois_medido_dbfs": -36.96
+    },
+    "pedal-splash": {
+     "gain_db": 0.76,
+     "offset_target_db": -2.0,
+     "peak_antes_unity_dbfs": -12.23,
+     "peak_final_dbfs": -18.0,
+     "rms100_final_dbfs": -33.05,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -18.0,
+     "rms100_depois_medido_dbfs": -33.05
+    },
+    "pedal-noise": {
+     "gain_db": 12.87,
+     "offset_target_db": -12.0,
+     "peak_antes_unity_dbfs": -34.34,
+     "peak_final_dbfs": -28.0,
+     "rms100_final_dbfs": -49.08,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -28.0,
+     "rms100_depois_medido_dbfs": -49.08
+    }
+   }
+  },
+  "crash": {
+   "gain_db": 6.81,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.5,
+   "peak_antes_unity_dbfs": -19.31,
+   "peak_proposta_dbfs": -19.31,
+   "rms100_antes_unity_dbfs": -35.65,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -19.31,
+     "peak_final_dbfs": -12.5,
+     "rms100_final_dbfs": -28.84,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -12.5,
+     "rms100_depois_medido_dbfs": -28.84
+    }
+   }
+  },
+  "crash-broken": {
+   "gain_db": 0.32,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -13.5,
+   "peak_antes_unity_dbfs": -13.82,
+   "peak_proposta_dbfs": -13.82,
+   "rms100_antes_unity_dbfs": -28.95,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -13.82,
+     "peak_final_dbfs": -13.5,
+     "rms100_final_dbfs": -28.63,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -13.5,
+     "rms100_depois_medido_dbfs": -28.63
+    }
+   }
+  },
+  "ride": {
+   "gain_db": -0.3,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -15.0,
+   "peak_antes_unity_dbfs": -14.7,
+   "peak_proposta_dbfs": -14.7,
+   "rms100_antes_unity_dbfs": -31.54,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -14.7,
+     "peak_final_dbfs": -15.0,
+     "rms100_final_dbfs": -31.84,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -15.0,
+     "rms100_depois_medido_dbfs": -31.84
+    }
+   }
+  },
+  "splash": {
+   "gain_db": 6.83,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -14.0,
+   "peak_antes_unity_dbfs": -20.83,
+   "peak_proposta_dbfs": -20.83,
+   "rms100_antes_unity_dbfs": -35.91,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -20.83,
+     "peak_final_dbfs": -14.0,
+     "rms100_final_dbfs": -29.08,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -14.0,
+     "rms100_depois_medido_dbfs": -29.08
+    }
+   }
+  },
+  "splash-broken": {
+   "gain_db": 4.47,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -14.5,
+   "peak_antes_unity_dbfs": -18.97,
+   "peak_proposta_dbfs": -18.97,
+   "rms100_antes_unity_dbfs": -35.56,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -18.97,
+     "peak_final_dbfs": -14.5,
+     "rms100_final_dbfs": -31.09,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -14.5,
+     "rms100_depois_medido_dbfs": -31.09
+    }
+   }
+  },
+  "china": {
+   "gain_db": 6.43,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -13.0,
+   "peak_antes_unity_dbfs": -19.43,
+   "peak_proposta_dbfs": -19.43,
+   "rms100_antes_unity_dbfs": -33.78,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "offset_target_db": 0.0,
+     "peak_antes_unity_dbfs": -19.43,
+     "peak_final_dbfs": -13.0,
+     "rms100_final_dbfs": -27.35,
+     "n_takes_top": 4,
+     "peak_depois_medido_dbfs": -13.0,
+     "rms100_depois_medido_dbfs": -27.34
+    }
+   }
+  }
+ },
+ "worst_case_antes_unity": {
+  "peak_dbfs": 4.16,
+  "rms100_dbfs": -9.83,
+  "rms300_dbfs": -14.47,
+  "rms_dbfs": -26.64,
+  "true_peak_dbtp_approx4x": 4.27,
+  "pieces": [
+   "kick/hit",
+   "snare/center",
+   "crash/hit",
+   "hihat/open",
+   "tom16/hit"
+  ]
+ },
+ "worst_case_depois": {
+  "peak_dbfs": -2.44,
+  "rms100_dbfs": -16.43,
+  "rms300_dbfs": -20.75,
+  "rms_dbfs": -32.7,
+  "true_peak_dbtp_approx4x": -2.35,
+  "pieces": [
+   "kick/hit",
+   "snare/center",
+   "crash/hit",
+   "hihat/open",
+   "tom16/hit"
+  ]
+ }
+}

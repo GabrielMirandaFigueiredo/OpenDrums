@@ -1,0 +1,16 @@
+# kick+snare+crash+hat aberto+surdo simultaneos vel127 x3
+0.5,kick,hit,127
+0.5,snare,hit,127
+0.5,crash1,hit,127
+0.5,hihat,open,127
+0.5,floor2,hit,127
+3.5,kick,hit,127
+3.5,snare,hit,127
+3.5,crash1,hit,127
+3.5,hihat,open,127
+3.5,floor2,hit,127
+6.5,kick,hit,127
+6.5,snare,hit,127
+6.5,crash1,hit,127
+6.5,hihat,open,127
+6.5,floor2,hit,127

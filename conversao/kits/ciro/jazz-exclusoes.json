@@ -1,0 +1,25 @@
+{
+ "unused": [],
+ "exclusions": [
+  {
+   "item": "auxiliary percussion (Full Kit, VSCO 2/Karoryfer)",
+   "reason": "fora do pack por decisão do inventário §5; opção p/ Gabriel como peças avulsas de percussão"
+  },
+  {
+   "item": "epic layers (transpose -12)",
+   "reason": "efeito da fonte (CC113), não posição de microfone"
+  },
+  {
+   "item": "kick dampen (CC71 filter), tune CCs, hi-hat silences",
+   "reason": "controles/mute groups do SFZ, sem samples próprios"
+  },
+  {
+   "item": "snare roll_end (release)",
+   "reason": "reutiliza samples center vl4/8/12/16/20/24 por faixa de CC1; sem samples novos"
+  },
+  {
+   "item": "snare rimshot snares-off",
+   "reason": "não gravado; a fonte reutiliza stickshot2 snares-off na key 40 com snares off"
+  }
+ ]
+}

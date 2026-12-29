@@ -1,0 +1,103 @@
+{
+ "stem_gain_db": {
+  "close": 0.0,
+  "close:snare-bottom": -5.0,
+  "close:kick-sub": -3.0,
+  "close:snare-top2": -3.0,
+  "overhead": -6.0,
+  "room": -9.0,
+  "extra": -12.0,
+  "extra:china-wide-oh": -12.0,
+  "bleed": -18.0
+ },
+ "use_source_trim_db": true,
+ "optional_gain_db": -60.0,
+ "pans": {
+  "kick": 0,
+  "snare1": -0.08,
+  "snare2": -0.08,
+  "tom10": -0.35,
+  "tom12": -0.2,
+  "tom13": -0.05,
+  "tom14": 0.1,
+  "tom16": 0.3,
+  "hihat": -0.35,
+  "ride": 0.3,
+  "crash1": 0.35,
+  "crash2": -0.35,
+  "splash1": -0.2,
+  "splash2": 0.2,
+  "china1": -0.5,
+  "china2": 0.5
+ },
+ "main_articulation": {
+  "kick": "center",
+  "snare1": "center",
+  "snare2": "center",
+  "tom10": "center",
+  "tom12": "center",
+  "tom13": "center",
+  "tom14": "center",
+  "tom16": "center",
+  "hihat": "closed",
+  "ride": "bow",
+  "crash1": "edge",
+  "crash2": "edge",
+  "splash1": "edge",
+  "splash2": "edge",
+  "china1": "edge",
+  "china2": "edge"
+ },
+ "target_peak_dbfs": {
+  "kick": -11.0,
+  "snare1": -10.5,
+  "snare2": -10.5,
+  "tom10": -12.0,
+  "tom12": -12.0,
+  "tom13": -11.5,
+  "tom14": -11.5,
+  "tom16": -11.0,
+  "hihat": -16.0,
+  "ride": -15.0,
+  "crash1": -12.5,
+  "crash2": -13.5,
+  "splash1": -14.0,
+  "splash2": -14.0,
+  "china1": -13.0,
+  "china2": -13.0
+ },
+ "art_offset_db": {
+  "snare1/sidestick": -6.0,
+  "hihat/tightly-closed": -2.0,
+  "hihat/half-open": 1.5,
+  "hihat/open": 2.0,
+  "hihat/pedal": -3.5,
+  "ride/bell": 1.5,
+  "crash1/bell": 1.5,
+  "crash1/choke": -16.0,
+  "crash2/bell": 1.5,
+  "crash2/choke": -16.0
+ },
+ "worst_case": [
+  [
+   "kick",
+   "center"
+  ],
+  [
+   "snare1",
+   "center"
+  ],
+  [
+   "crash1",
+   "edge"
+  ],
+  [
+   "hihat",
+   "open"
+  ],
+  [
+   "tom16",
+   "center"
+  ]
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "stem_gain_db": {
+  "close": 0.0,
+  "overhead": -5.0,
+  "room": -5.0,
+  "bleed": -18.0
+ },
+ "optional_gain_db": -60.0,
+ "pans": {
+  "kick": 0.0,
+  "snare": -0.08,
+  "tom-high": -0.25,
+  "tom-mid": 0.0,
+  "tom-low": 0.25,
+  "hihat": -0.35
+ },
+ "main_articulation": {
+  "kick": "hit",
+  "snare": "center",
+  "tom-high": "hit",
+  "tom-mid": "hit",
+  "tom-low": "hit",
+  "hihat": "closed"
+ },
+ "target_peak_dbfs": {
+  "kick": -11.0,
+  "snare": -10.5,
+  "tom-high": -12.0,
+  "tom-mid": -12.0,
+  "tom-low": -11.0,
+  "hihat": -16.0
+ },
+ "art_offset_db": {
+  "snare/edge": -3.0,
+  "snare/sidestick": -6.0,
+  "hihat/tightly-closed": -2.0,
+  "hihat/loosely-closed": 0.5,
+  "hihat/half-open": 1.5,
+  "hihat/open": 2.0,
+  "hihat/pedal": -3.5
+ },
+ "worst_case": [
+  [
+   "kick",
+   "hit"
+  ],
+  [
+   "snare",
+   "center"
+  ],
+  [
+   "hihat",
+   "open"
+  ],
+  [
+   "tom-low",
+   "hit"
+  ]
+ ]
+}

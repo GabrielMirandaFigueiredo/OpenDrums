@@ -1,250 +1,486 @@
-# OpenDrums (v0.6, protótipo)
+# OpenDrums — manual do plugin
 
-Instrumento VSTi de bateria baseado em samples, pensado para usar **kits open source** e permitir que o
-usuário **veja o kit** e **troque cada peça** por uma peça de outro kit.
+<!-- OpenDrums (Yaguareté Audio) — manual em desenvolvimento; itens [PENDENTE]/[PENDING]/[PENDIENTE] só viram promessa na primeira release. Screenshots reais substituem os placeholders; mockup nunca é apresentado como plugin. -->
 
-## Estado desta versão (v0.6)
+<p align="center"><b>Yaguareté Audio</b></p>
 
-| Parte | Estado |
-|---|---|
-| Núcleo (kits, motor, mixer, EQ, compressor, reverb, MIDI, grooves) | Escrito e **testado** (`tests/core_test.cpp`, tudo passando) |
-| Plugin JUCE (4 telas, parâmetros, 8 saídas estéreo, CC, matrix, estado) | **Compilado no Linux (JUCE 8.0.6, Standalone) e aberto de verdade** num display virtual; telas conferidas por screenshots reais |
-| Caminho de áudio do plugin | Teste automático headless (`tests/processor_test.cpp`): rota para 3/4 e mono, mute, filtro de canal MIDI, CC → fader, player de grooves, salvar/carregar estado |
-| Windows / VST3 numa DAW | **Ainda não testado** (compilar com VS2022; abrir numa DAW real) |
-| Kits | 2 kits **sintéticos** (CC0) só para teste. Kits reais ainda precisam de conversão |
-| Grooves | 1.738 clipes **originais** (CC0), 15 estilos, gerados por `tools/make_grooves.py`. É um conjunto inicial, **não** equivale ao tamanho das bibliotecas comerciais |
+<p align="center"><b>Download: <a href="https://gabrielmirandafigueiredo.github.io/OpenDrums/">página de instalação</a></b> [PENDENTE: links ativos na primeira release]</p>
 
-## As 4 telas
+> **[PENDENTE: screenshot real — tela Kit, Studio Kit na Sala Grande]**
+> `docs/images/kit-sala-grande.png`
 
-1. **KIT** – kit escolhido, lista de kits, troca de peças e a caixa **Sala** (Garagem, Studio pequeno/médio/grande,
-   Club pequeno/médio/grande, Estádio). Cada sala muda o reverb e o **cenário cartoon** atrás do kit.
-2. **MIX** – console: por peça, fader, pan, nome, imagem, M/S/Ø, saída (Master, estéreo 1/2…15/16, mono 1…16),
-   aba SENDS (reverb e paralelo), compressor (on, threshold, ratio, makeup, release, FAST/SLOW) e EQ estilo SSL
-   (HF kHz/dB/bell, HMF kHz/dB/Q, LMF kHz/dB/Q, LF Hz/dB/bell). Fixos à direita: bus de **compressão paralela**,
-   bus de **reverb** (sala, decay, pré-delay, tom, largura, cortes) e **master**.
-3. **GROOVES** – abas Estilos/Favoritos; colunas Estilo › Compasso/BPM › Seção (intro, verso, pré-refrão, refrão,
-   ponte, viradas, especiais, finais); lista de clipes com mini piano-roll, estrela e **arrastar o .mid para a DAW**.
-   Duplo clique toca em loop; BPM do clipe, do host ou manual.
-4. **MATRIX** – saídas de áudio por peça, canais MIDI por peça, mapeamento de MIDI CC para fader/pan/sends/mute/solo/master,
-   e notas MIDI de cada articulação.
+O **OpenDrums**, da **Yaguareté Audio**, é uma bateria acústica virtual
+(VST3 + standalone [PENDENTE: confirmar formatos finais, incl. AU no macOS])
+feita a partir de gravações reais de kits abertos, com percussão, salas que
+mudam cenário e som juntos, grooves humanizados e uma mesa de mixagem de
+console analógica clássica. A câmera fica atrás e um pouco acima do
+banquinho, olhando por cima do kit para o cenário: você vê a bateria como o
+baterista vê. Ao abrir, o plugin mostra o kit na **Sala Grande** (palco de
+teatro, cortina vermelha, plateia vazia); trocar de sala troca o cenário
+inteiro, a luz e o reverb ao mesmo tempo.
 
-## Reverbs
+São **11 kits de bateria**, bibliotecas de troca de caixa e de chimbal,
+**36 instrumentos de percussão** mais duas bibliotecas de percussão, **8
+salas** e dois reverbs de efeito no mixer (plate e gated). Cada kit tem
+visual próprio sobre uma base compartilhada — cor, acabamento e tamanho na
+tela acompanham a peça real que foi gravada — e trocar uma peça troca o que
+você vê e o que você ouve.
 
-- Reverb próprio (estrutura Freeverb, domínio público, + pré-delay, reflexões iniciais e RT60 calibrado por sala).
-  Medi o RT60 de cada sala contra o alvo (teste automático).
-- Outras opções avaliadas, **não incluídas**: RoomReverb (GPL3), Dragonfly Reverb (licença a confirmar; acredito ser GPL3),
-  respostas ao impulso OpenAIR (licença por arquivo). Convolução com IRs é uma evolução possível.
+Não há kits sintéticos nem drum machines eletrônicas no OpenDrums: tudo aqui
+é bateria e percussão acústicas (com uma parte da percussão brasileira
+sintetizada pela própria Yaguareté Audio onde não havia gravação aberta —
+ver [Percussão](#percussão) e [Créditos e licenças](#créditos-e-licenças-dos-samples)).
 
-## Saídas separadas
+## Sumário
 
-O plugin declara 8 saídas estéreo (1/2 ativa; 3/4…15/16 você ativa no host). Cada peça vai para as saídas marcadas
-na Mix ou na Matrix. Os buses de reverb e de paralelo entram no Master.
+- [Instalação (Windows, Linux e Mac)](#instalação-windows-linux-e-mac)
+- [Início rápido: primeiro som em 1 minuto](#início-rápido-primeiro-som-em-1-minuto)
+- [A tela Kit e o browser lateral](#a-tela-kit-e-o-browser-lateral)
+- [Os 11 kits](#os-11-kits)
+- [Troca de peças: caixas e chimbal](#troca-de-peças-caixas-e-chimbal)
+- [Percussão](#percussão)
+- [Salas e reverbs](#salas-e-reverbs)
+- [Grooves humanizados](#grooves-humanizados)
+- [Mixer: a console](#mixer-a-console)
+- [Presets](#presets)
+- [MIDI, MIDI Learn e Settings](#midi-midi-learn-e-settings)
+- [Atualizações (Check for Updates)](#atualizações-check-for-updates)
+- [Créditos e licenças dos samples](#créditos-e-licenças-dos-samples)
+- [Apoiar o projeto (Donate)](#apoiar-o-projeto-donate)
+- [Ressalvas honestas](#ressalvas-honestas)
 
-## Formato da biblioteca de grooves
+## Instalação (Windows, Linux e Mac)
 
-`Grooves/<Estilo>/<num>-<den> <bpm>bpm/<NN Seção>/<clipe>.mid` (ex.: `Funk/4-4 90bpm/02 Verso/Verso 01.mid`).
-Basta colocar pastas nesse formato na pasta de grooves (botão "Pasta de grooves…" ou variável `OPENDRUMS_GROOVES`).
+[PENDENTE: links dos instaladores, versão e tamanhos — dependem da conversão
+dos samples e da primeira release. Nenhum número de tamanho/espaço em disco é
+prometido neste rascunho.]
 
-## Como compilar (Windows)
+O OpenDrums instala o plugin **e** a biblioteca de samples. Reserve espaço em
+disco para os dois: [PENDENTE: espaço total instalado, por sistema].
 
-Precisa de: Visual Studio 2022 (carga "Desenvolvimento para desktop com C++"), CMake 3.22+, Git e Python 3
-com `numpy` (só para gerar os kits de demonstração).
+### Windows
 
-```bat
-cd OpenDrums
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-cmake --build build --config Release --target OpenDrums_VST3
-```
+1. Baixe e rode o instalador **[PENDENTE: nome final, ex. `OpenDrums-Windows-Installer.exe`]**.
+   Ele instala o plugin em `C:\Program Files\Common Files\VST3`, o standalone
+   e os samples em [PENDENTE: pasta final], com desinstalador.
+2. Alternativa portátil: [PENDENTE: confirmar se haverá zip portátil e como os
+   samples acompanham].
+3. Na sua DAW, reescaneie os plugins VST3 e insira o **OpenDrums** numa track
+   de instrumento/MIDI. Na lista da DAW ele aparece como **"OpenDrums"**, do
+   fabricante **Yaguareté Audio**.
+4. Sem DAW: abra o standalone pelo menu Iniciar e escolha sua interface de
+   áudio/MIDI nas opções de áudio dele.
 
-O CMake baixa o JUCE 8.0.6 sozinho (precisa de internet na primeira vez). O plugin fica em
-`build\plugin\OpenDrums_artefacts\Release\VST3\OpenDrums.vst3`; copie para `C:\Program Files\Common Files\VST3`.
-Também é gerado um aplicativo `Standalone`, bom para testar sem DAW.
+> O instalador do Windows não tem assinatura digital [PENDENTE: confirmar na
+> release], então o SmartScreen pode avisar na primeira execução.
 
-Só o núcleo e os testes (sem JUCE):
+### Linux (Debian/Ubuntu e portátil)
 
-```bat
-cmake -S . -B build-core -DOPENDRUMS_BUILD_PLUGIN=OFF
-cmake --build build-core --config Release
-build-core\Release\core_test.exe kits
-build-core\Release\render_demo.exe kits demo-rock saida.wav snare=demo-tight/snare
-```
+1. **`.deb`**: baixe **[PENDENTE: nome final, ex. `OpenDrums-Linux.deb`]** e
+   instale com `sudo apt install ./OpenDrums-Linux.deb`. O VST3 vai para
+   `/usr/lib/vst3` e os samples para [PENDENTE: pasta final].
+2. **Portátil**: descompacte **[PENDENTE: nome final, ex. `OpenDrums-Linux.tar.gz`]**
+   e rode `./install.sh` dentro da pasta — instala só para o seu usuário, sem
+   sudo: VST3 em `~/.vst3` e samples em [PENDENTE: pasta final].
+3. Reescaneie os plugins VST3 na sua DAW e insira o **OpenDrums**.
 
-## Instalar kits
+### Mac (macOS)
 
-O plugin procura kits em `%APPDATA%\OpenDrums\Kits` (uma subpasta por kit, cada uma com um `kit.json`).
-Dá para escolher outra pasta no botão **Pasta de kits…**, ou definir a variável de ambiente `OPENDRUMS_KITS`.
+1. Baixe **[PENDENTE: nome final, ex. `OpenDrums-macOS.pkg` / `.dmg`]** e siga
+   o instalador. Ele instala o VST3 em `/Library/Audio/Plug-Ins/VST3`
+   [PENDENTE: confirmar AU em `/Library/Audio/Plug-Ins/Components`], o
+   standalone em `/Applications` e os samples em [PENDENTE: pasta final].
+   [PENDENTE: confirmar binário universal Apple Silicon + Intel.]
+2. **Aviso importante:** o instalador **não é assinado nem notarizado** pela
+   Apple (o projeto não tem conta Apple Developer) [PENDENTE: confirmar na
+   release], então o Gatekeeper pode bloquear a primeira abertura. Se
+   acontecer: clique com o botão direito no arquivo → **Abrir**, ou libere em
+   **Ajustes do Sistema → Privacidade e Segurança → "Abrir mesmo assim"**.
+3. Reescaneie os plugins na sua DAW e insira o **OpenDrums**.
 
-```bat
-python tools\make_demo_kits.py "%APPDATA%\OpenDrums\Kits"
-```
+## Início rápido: primeiro som em 1 minuto
 
-## Formato do kit (`kit.json`)
+1. Insira o OpenDrums numa track e toque: ao abrir, ele já vem com um kit
+   pronto na **Sala Grande**. Clique nas peças do kit na tela — cada peça
+   soa (e se move) ao clique; a força do clique vira velocidade
+   [PENDENTE: confirmar comportamento final do clique].
+2. No painel lateral esquerdo, troque de **kit** e ouça o mesmo groove em
+   outra bateria.
+3. No topo direito, troque de **sala**: o cenário, a luz e o reverb mudam
+   juntos. Dose a quantidade de reverb no **knob ao lado do seletor de
+   sala**, sem abrir o mixer.
+4. Abra a aba **Grooves**, escolha uma levada e aperte o play: ela toca com
+   humanização (dinâmica e microtiming de baterista, não grade robótica).
+5. Abra a aba **Mixer** e misture como numa console: fader, pan, EQ e
+   compressor por canal, com os retornos de reverb e de compressão paralela
+   à direita.
 
-```json
-{
-  "format": 1,
-  "id": "meu-kit",
-  "name": "Meu Kit",
-  "author": "Fulano",
-  "license": "CC-BY-4.0",
-  "pieces": [
-    {
-      "id": "snare", "type": "snare",
-      "label": "Caixa 14x5,5 (o que se sabe sobre a peça)",
-      "image": "images/snare.svg", "diameter": 14,
-      "gainDb": -1.0, "pan": 0.0, "tune": 0.0,
-      "articulations": {
-        "hit": { "layers": [
-          { "velMin": 1,  "velMax": 60,  "files": ["samples/snare_soft_1.wav", "samples/snare_soft_2.wav"] },
-          { "velMin": 61, "velMax": 127, "files": ["samples/snare_hard_1.wav", "samples/snare_hard_2.wav"] }
-        ]},
-        "rimshot":   { "layers": [ { "files": ["samples/snare_rim.wav"] } ] },
-        "sidestick": { "layers": [ { "files": ["samples/snare_side.wav"] } ] }
-      }
-    }
-  ],
-  "layout": [ { "slot": "snare", "piece": "snare", "x": 0.35, "y": 0.60 } ]
-}
-```
+Se não sair som: confira se a track está armada para MIDI (ou clique direto
+nas peças), o volume master no Mixer e se nenhum canal está em MUTE/SOLO
+esquecido.
 
-- **Peça** (`pieces`): um tambor/prato com samples e imagem. `type`: `kick`, `snare`, `tom`, `hihat`, `crash`,
-  `ride`, `splash`, `china`, `perc`. `diameter` (polegadas) define o tamanho na tela; a imagem é desenhada com essa largura.
-- **Posição** (`layout`): onde a peça aparece (`x`, `y` de 0 a 1). Quem manda no MIDI é a posição, não a peça:
-  por isso uma peça trocada continua respondendo às mesmas notas.
-- **Posições conhecidas** (já com notas GM): `kick`, `snare`, `tom1`, `tom2`, `tom3`, `floor`, `hihat`, `crash1`, `crash2`,
-  `ride`, `splash`, `china`, `cowbell`, `tambourine`. Dá para sobrescrever as notas com `"midi": { "hit": [38] }`.
-- **Funções** (`articulations`): `hit`, `rimshot`, `sidestick`, `closed`/`pedal`/`open` (chimbal), `bell` (prato).
-  Se a peça não tiver a função pedida, usa `hit`.
-- Samples em **WAV** (PCM 8/16/24/32 bits ou float 32), mono ou estéreo, em qualquer taxa (é reamostrado).
-- Descreva a peça só com o que o kit documenta. Evite logotipos e marcas nas imagens.
-- Estantes, pezinhos, pedal e animações não vêm do kit: são desenhados pelo plugin a partir do tipo e do tamanho da peça.
+## A tela Kit e o browser lateral
 
-Prévia sem abrir o plugin (congela a animação num instante, t em segundos):
+> **[PENDENTE: screenshot real — browser lateral com lista de kits e peças]**
+> `docs/images/browser-lateral.png`
 
-```bat
-build-core\Release\preview_kit.exe kits demo-rock tela.svg hit=kick:hit:0:120 snare=demo-tight/snare
-```
+A interface tem uma barra superior fina e escura com as abas **Kit**,
+**Grooves**, **Mixer** e **Settings**, o seletor de sala no topo direito e o
+knob de mix de reverb ao lado dele. Nas telas Kit e Grooves, o painel
+lateral esquerdo (cerca de 1/5 da largura, vidro escuro com acento âmbar)
+é o browser: lista de kits, miniaturas das peças para troca e, embaixo,
+**Volume** e **Tuning** (afinação) da peça selecionada. A cena do kit ocupa
+o restante da janela. A janela é redimensionável [PENDENTE: faixa final de
+escala].
 
-## Estrutura
+Trocar de peça é visível: a peça nova entra na mesma câmera e luz, com cor,
+material e tamanho próprios — uma caixa de outra cor aparece de outra cor, e
+o chimbal de 20" da biblioteca aparece grande de verdade.
 
-```
-core/      núcleo sem JUCE: Sample, Kit (kit.json), Library, Rig (kit carregado), Engine (áudio),
-           KitGeometry (estantes, pezinhos, pedal do bumbo e curvas de animação)
-plugin/    JUCE: PluginProcessor, PluginEditor, KitView (tela do kit)
-tools/     make_demo_kits.py (kits sintéticos), render_demo.cpp (renderiza uma levada em WAV),
-           preview_kit.cpp (desenha o kit em SVG com a mesma geometria do plugin; use rsvg-convert para PNG)
-tests/     core_test.cpp
-kits/      kits de demonstração já gerados
-third_party/nlohmann/json.hpp   (MIT)
-```
+## Os 11 kits
 
-## Licenças
+Cada kit é uma bateria real gravada com microfones separados (close,
+overhead e sala como buses do mixer, nos kits multi-mic), com camadas de
+velocidade e round-robins das gravações originais. O caráter abaixo é o da
+gravação de origem; os presets de fábrica mostram cada kit em vários
+contextos (ver [Presets](#presets)).
 
-- Código do OpenDrums: defina a licença que preferir antes de publicar.
-- JUCE 8: AGPLv3 ou licença comercial (inclui o SDK do VST3). Distribuir o plugin fechado exige a licença comercial.
-- nlohmann/json: MIT.
-- Cada kit tem a própria licença no `kit.json`. CC-BY exige atribuição; CC-BY-SA exige compartilhar derivados
-  sob a mesma licença; confira antes de redistribuir samples junto com o plugin.
-
-## Limitações conhecidas
-
-- Só WAV (sem FLAC/OGG/SFZ). Kits grandes são totalmente carregados na memória.
-- Sem microfones separados (overhead/room) por peça ainda; o reverb é um bus de sala simulado.
-- Os grooves são um conjunto inicial original; padrões são gerados por regras, com variações simples.
-- Não implementado: aba SENDS para outros buses além de reverb/paralelo, edição de clipes MIDI, humanização.
-- O player de grooves usa o tempo do host quando ele informa BPM; em hosts que não informam, usa o BPM manual.
-- A troca de clipe no player pode, raramente, liberar memória na thread de áudio (o clipe também fica no cache da UI).
-- Ganhos padrão do mixer (master −6 dB) foram escolhidos de ouvido sintético; ajuste com kits reais.
-
-## Próximos passos sugeridos
-
-1. Compilar no Windows (VS2022) e testar numa DAW (Reaper, FL, Cubase).
-2. Conversor de kits DrumGizmo/AVL para `kit.json`, com as imagens das peças.
-3. Ampliar a biblioteca de grooves (por exemplo importando o Groove MIDI Dataset, CC BY 4.0, com atribuição).
-
-## Conversor de kits reais (`tools/convert_kit.py`)
-
-Converte kits open source em pastas de samples para o formato `kit.json` do OpenDrums.
-
-```
-python3 tools/convert_kit.py tools/recipes/big-rusty-drums.json <pasta-do-kit-original> kits/big-rusty-drums \
-        [--layers 6] [--rr 3] [--bits 16|24] [--jobs 8]
-```
-
-- Requer `ffmpeg` e Python 3. Lê FLAC/WAV, mistura os microfones com os pesos da *receita*, normaliza por peça,
-  escolhe até N camadas de velocity e M round-robins, grava WAV (16 bits com dither, ou 24) e gera as imagens cartoon.
-- A *receita* (`tools/recipes/*.json`) diz quais pastas viram cada peça/articulação, a mixagem de mics e a posição no palco.
-- Incluída: **Big Rusty Drums** (Karoryfer, CC0) — https://github.com/sfzinstruments/karoryfer.big-rusty-drums
-  (684 MB originais → ~118 MB convertidos, 282 samples). Baixe o repositório e rode o comando acima.
-- Kits CC-BY (DRSKit, MuldjordKit) exigem atribuição ao autor e receita/parser próprio (SFZ ARIA com macros: não suportado).
-- Limitações: mistura de mics fixa pela receita (sem CC), sem choke groups/hi-hat por CC do SFZ; todo o kit vai para a RAM.
-
-### Receita do Unruly Drums (CC0)
-`tools/recipes/unruly-drums.json` — https://github.com/sfzinstruments/karoryfer.unruly-drums
-(771 MB originais → 93 MB, 10 peças, 258 samples). O kit não tem toms: as caixas de 13", 14" e 22" fazem esse papel.
-Nas receitas, uma articulação pode ser `{ "dir": "s14", "prefix": "s14_center" }` (pasta com várias articulações misturadas,
-estrutura `<instrumento>/<mic>/rrN/arquivo`), e um microfone mono pode ser posicionado: `"ohl": { "w": 0.4, "pan": -0.7 }`.
-
-## Parser de kits DrumGizmo (`tools/convert_drumgizmo.py`)
-
-```
-python3 tools/convert_drumgizmo.py <pasta-do-kit> kits --id muldjord-kit --name "MuldjordKit" \
-        --license CC-BY-4.0 --author "Lars Muldjord" --source <url> \
-        --map "KdrumR=-,Tom4=floor,RideL=-,RideLBell=-,CrashL=crash1,CrashR=crash2,SnareRest=-"
-```
-
-- Aceita o formato nativo (`drumkit.xml` + XMLs de instrumento; cada `<sample power>` vira uma camada de velocity,
-  cada `<audiofile channel>` um microfone) **ou** a pasta `Samples/<Instr>/<N>-<Instr>-<Canal>.flac` (N=1 é o mais suave).
-- Mapeia instrumentos para as peças por nome (Kdrum, Snare, Tom1–4, Hihat*, Crash*, Ride*, China…); `--map` corrige.
-  Use `--map "Inst=-"` para ignorar um instrumento. Mic próprio = 1,0; overheads = 0,9; sala = 0,4; vazamento = 0,12; trigger = 0.
-- Grava a receita resolvida (`<out>/<id>.recipe.json`) para ajuste manual; `--no-convert` só gera a receita.
-- Testado com o MuldjordKit (CC-BY-4.0, **exige atribuição a Lars Muldjord**): 670 MB → 32 MB, 11 peças, 78 samples.
-- O caminho XML nativo foi testado só com um kit sintético que montei a partir do Muldjord, não com um kit nativo real
-  (drumgizmo.org está inacessível daqui). Kits com `<velocities>`/`<channelmap>` mais complexos podem precisar de ajustes.
-
-## Compilar e gerar instaladores (GitHub Actions)
-
-O workflow `.github/workflows/build.yml` compila no Windows, macOS e Linux a cada push/PR, roda os testes do núcleo
-e gera os instaladores como *artifacts* da execução (aba **Actions**):
-
-| Sistema | Arquivo | Instala |
+| Kit | Visual | Caráter |
 |---|---|---|
-| Windows x64 | `OpenDrums-<versão>-Windows-x64-setup.exe` (Inno Setup) | VST3 em `C:\Program Files\Common Files\VST3`, app independente, kits/grooves em `C:\ProgramData\OpenDrums` |
-| macOS (Intel + Apple Silicon) | `OpenDrums-<versão>-macOS-universal.dmg` com um `.pkg` | VST3 e AU em `/Library/Audio/Plug-Ins`, app em `/Applications`, conteúdo em `/Library/Application Support/OpenDrums` |
-| Linux x86_64 | `.deb` e `.tar.gz` | VST3 em `/usr/lib/vst3`, `opendrums` em `/usr/bin`, conteúdo em `/usr/share/opendrums` |
+| **Studio Kit** | Vermelho laqueado, caixa cromada | Estúdio versátil pop/rock, multi-mic. O kit da cena de abertura |
+| **Arena Kit** | Azul profundo, configuração maior, 3 tons | Rock de arena, multi-mic |
+| **Rusty Kit** | Marrom ferrugem gasto, anos 80 | Rock/indie com caráter; baquetas, vassourinhas e maços |
+| **Unruly Kit** | Verde-oliva sujo e desgastado | Lo-fi/indie alto e sujo |
+| **Jazz Kit** | Madeira natural clara, kit menor | Jazz com baquetas, multi-mic |
+| **Brushes Kit** | Âmbar quente, kit pequeno | Vassourinhas: bossa, jazz, indie folk |
+| **Metal Kit** | Preto fosco, pedal duplo, mais pratos | Metal, multi-mic |
+| **Extreme Kit** | Grafite com detalhes vermelhos escuros | Death metal extremo |
+| **Naked Kit** | Branco cru / natural sem acabamento | Estúdio alternativo, multi-mic |
+| **Vintage Kit** | Dourado envelhecido anos 70 | Lo-fi close-mic [PENDENTE: crash/ride do Vintage — a gravação de origem não tem crash/ride próprios; os pratos que completam o kit serão de outra biblioteca aberta e creditados peça a peça] |
+| **Garage Kit** | Kit pequeno gasto de garagem | Cru, sem processamento — a garagem de verdade |
 
-Para publicar uma versão: `git tag v0.4.0 && git push --tags` — o workflow cria uma *Release* com os três instaladores.
+Além dos 11 kits, há um **preset de mix Worship** (não é um kit de samples
+novo): curadoria de peças dos kits acima com presets de mixer/EQ/reverb para
+worship/pop brasileiro, visual branco perolado como identidade do preset, sem
+download extra.
 
-O plugin procura kits/grooves nesta ordem: variável `OPENDRUMS_KITS`/`OPENDRUMS_GROOVES` → pasta do usuário
-(`%APPDATA%\OpenDrums\Kits`, `~/Library/Application Support/OpenDrums/Kits`, `~/.config/OpenDrums/Kits`) se tiver conteúdo →
-pasta instalada para todos os usuários. Kits reais convertidos podem ser copiados para a pasta do usuário.
+## Troca de peças: caixas e chimbal
 
-Build local: `cmake -S . -B build && cmake --build build --config Release` (o CMake baixa o JUCE 8.0.6).
-Linux precisa de: `libasound2-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libfreetype6-dev libfontconfig1-dev libgl1-mesa-dev`.
+> **[PENDENTE: screenshot real — biblioteca de caixas no browser]**
+> `docs/images/biblioteca-caixas.png`
 
-Observações: os instaladores não são assinados. No Windows o SmartScreen avisa ("Mais informações → Executar assim mesmo");
-no macOS o `.pkg` tem assinatura ad-hoc, então use botão direito → Abrir (ou assine com Developer ID e notarize).
+- **Biblioteca de caixas** — 17 caixas de tamanhos variados para trocar em
+  qualquer kit, cada uma com cor, material e tamanho próprios na tela.
+- **Biblioteca de chimbal** — um chimbal montado com dois rides de 20", com
+  12 articulações, para trocar no chimbal de qualquer kit. Na tela ele
+  aparece no tamanho real de 20": é um chimbal grande e pesado, e soa como
+  tal.
 
-## Kits incluídos
+A peça trocada entra no canal correspondente do mixer, com o mesmo EQ,
+compressor e sends que você já tinha ajustado [PENDENTE: confirmar
+comportamento final ao trocar de peça].
 
-| Kit | Tipo | Licença | Como entra |
+## Percussão
+
+> **[PENDENTE: screenshot real — cena de percussão]**
+> `docs/images/percussao.png`
+
+A percussão tem cena própria, na mesma câmera e luz do kit: **36
+instrumentos**, nem todos visíveis ao mesmo tempo — cena principal fixa,
+estante/mesinha com os pequenos e biblioteca por troca de peça visível.
+
+- **Cena principal:** cajón, quinto, conga, tumba, bongôs (macho e hembra),
+  timbales agudo e grave, surdo, cowbell, agogô, pandeiro, tamborim e
+  maracas — com articulações próprias (aberto/abafado/slap nas congas,
+  grave/slap/tap no cajón, pele/cáscara/aro nos timbales etc.).
+- **Estante e mesinha:** claves, woodblocks agudo e grave, cabasa, güiros
+  curto e longo, shaker, tambourine meia-lua, triângulo, castanholas.
+- **Biblioteca por troca:** darbuka, frame drum/bendir, ocean drum, djembe,
+  cuíca (subida/descida), caixa de samba de 12", brake drum, mark tree,
+  finger cymbals, vibraslap, flexatone, ratchet, slapstick e sleigh bells.
+
+Mais duas bibliotecas aprovadas entram na percussão:
+
+- **Tambores ganenses bobobo e cajón** (biblioteca de percussão).
+- **Percussão de objetos**: tronco, cadeira, palma, estalo, obturador de
+  câmera, vidro, xícara e caneca — para a levada que pede o som da cozinha,
+  não o do estúdio.
+
+A percussão é híbrida: a maioria dos instrumentos são gravações reais abertas
+(CC0); onde não havia gravação aberta — timbales, surdo, pandeiro, tamborim,
+cuíca e caixa de samba — o som é síntese própria da Yaguareté Audio, sem
+sample de terceiro. As fontes, peça a peça, estão em
+[Créditos e licenças](#créditos-e-licenças-dos-samples).
+
+## Salas e reverbs
+
+> **[PENDENTE: screenshots reais — o mesmo kit nas 8 salas]**
+> `docs/images/salas/*.png`
+
+Cada sala muda **cenário, luz e som juntos**, na mesma câmera atrás do kit.
+O reverb de cada sala é convolução com impulso gerado/modelado pela
+Yaguareté Audio (sem impulso de terceiros), somado aos microfones de sala e
+overhead do próprio kit.
+
+| Sala | Cenário | Som | Uso |
 |---|---|---|---|
-| Demo Rock, Demo Tight | sintéticos de teste | CC0 | gerados por `tools/make_demo_kits.py` (o workflow roda) |
-| Eletrônico 808, Eletrônico 909 | bateria eletrônica sintetizada | CC0 | gerados por `tools/make_electronic_kits.py` (o workflow roda) |
-| DRSKit | acústico de estúdio, multi-microfone (Michael Wolff) | CC-BY-4.0 | baixado e convertido no release |
-| MuldjordKit | acústico de estúdio, multi-microfone (Lars Muldjord) | CC-BY-4.0 | baixado e convertido no release |
-| Big Rusty Drums | acústico com caráter (Karoryfer) | CC0 | baixado e convertido no release |
-| Unruly Drums | acústico "sujo" (Karoryfer) | CC0 | baixado e convertido no release |
-| Percussão: Cajón, Bongôs e Congas | percussão real (Gogodze Phu I + VCSL) | CC0 | baixado e convertido no release |
+| **Seco** | Booth pequeno de estúdio: paredes de placas acústicas e difusores de madeira, carpete, janelinha para a técnica | Sem reverb de sala; só microfones próximos e overhead | Programar, mixar do zero, som íntimo |
+| **Garagem** | Tijolos, luz âmbar, janela azul do entardecer | Curto e brilhante, reflexões rápidas de parede dura | Ensaio, rock cru; o Garage Kit em casa |
+| **Estúdio Pequeno** | Sala tratada de madeira clara, painéis acústicos, luz neutra | Controlado, cauda curta e escura | Pop, worship, gravação limpa |
+| **Estúdio Principal** | Madeira quente, janela para a técnica | Amplo e musical | O som clássico de disco |
+| **Clube** | Palco pequeno, mesas e luzes coloridas de casa de show | Vivo, reflexões laterais marcadas | Ao vivo pequeno, jazz e blues |
+| **Sala Grande** | Palco de teatro, plateia vazia, cortina vermelha, névoa leve | Grande e quente | A sala-assinatura do plugin; é a que abre por padrão |
+| **Igreja** | Nave de pedra, vitrais, luz entrando de lado | Longo e difuso, graves longos | Worship, baladas, percussão ambiente |
+| **Estádio** | Arena aberta à noite, arquibancada e refletores | Enorme, com ecos discretos de arquibancada | Rock de arena, Metal e Extreme |
 
-`tools/build_real_kits.sh <pasta-de-downloads> kits` faz o mesmo localmente (precisa de git, ffmpeg, python3 e numpy; ~6 GB de download).
-No GitHub, a conversão roda no job **Real kits** ao publicar uma tag `v*` (ou em *Run workflow* manual) e o resultado entra nos três instaladores.
-Os kits eletrônicos são sons sintetizados do zero com as receitas clássicas (seno varrido, tom + ruído, osciladores quadrados
-desafinados); não são gravações de equipamentos Roland.
+Dois reverbs de efeito vivem no mixer, sem trocar o cenário:
 
-## Ambiência (reverb)
-A sala escolhida no Kit view agora soa de imediato: os *sends* de reverb de cada canal começam abertos (antes eram 0) e há um
-botão **AMBIENTE** ao lado da sala, que controla o retorno do reverb. O compressor de cada canal começa com *Fast attack* desligado.
+- **Plate** — placa clássica de estúdio, densa e brilhante, para caixa e
+  para a levada inteira.
+- **Gated** — reverb com gate anos 80, cauda cortada; o parceiro natural dos
+  presets Vintage e do Rusty Kit.
 
-Para rodar localmente sem o GitHub: `python tools/make_demo_kits.py kits && python tools/make_electronic_kits.py kits` (precisa de numpy e scipy);
-a pasta `kits/` não é versionada.
+Não há reverb de mola (spring) no OpenDrums — foi testado e retirado.
+
+Controles por sala: quantidade (mix), tamanho, pré-delay, amortecimento de
+agudos e graves, e nível dos microfones de sala separado do reverb
+[PENDENTE: confirmar quais controles ficam expostos na interface final]. Na
+tela do kit, o **knob de mix de reverb ao lado do seletor de sala** dosa a
+quantidade sem abrir o mixer. No Seco, esse knob não tem reverb de sala para
+dosar: a sala é seca de propósito.
+
+## Grooves humanizados
+
+> **[PENDENTE: screenshot real — tela Grooves]**
+> `docs/images/grooves.png`
+
+A aba **Grooves** traz **18 levadas** (2 por estilo), cada uma com as seções
+que uma música pede: **intro, verso, refrão e virada**. As levadas foram
+feitas para soar como baterista, não como grade: a humanização trabalha
+dinâmica por peça, microtiming por estilo, variação correlacionada entre as
+peças e as camadas reais de velocidade dos kits — a mesma levada não sai
+idêntica a cada volta [PENDENTE: confirmar controles finais de
+humanização/Feel expostos na tela Grooves].
+
+Você pode tocar os grooves dentro do plugin para compor e arrastar o MIDI
+para a sua DAW [PENDENTE: confirmar arrastar-e-soltar de MIDI e exportação
+na versão final], ou tocar o kit com seu controlador/bateria eletrônica: o
+motor tem choke de pratos e hi-hat contínuo por CC [PENDENTE: confirmar mapa
+MIDI/notas final e publicar a tabela aqui].
+
+## Mixer: a console
+
+> **[PENDENTE: screenshot real — tela Mixer]**
+> `docs/images/mixer.png`
+
+A tela Mixer é a exceção visual do plugin: nada de vidro translúcido — é uma
+**console analógica clássica de grande formato**, gasta de estúdio, com
+desgaste natural de décadas, laterais de madeira e **fita crepe com o nome
+de cada canal escrito à mão**. É linguagem visual de console clássica; não é
+produto de nenhum fabricante de consoles e não usa logo de terceiros.
+
+- **1 canal por strip, 1 fader por strip**: 14 strips (bumbo, caixa, tons,
+  surdo, chimbal, crashes, ride, splash, china, cowbell, tambourine
+  [PENDENTE: confirmar lista/ordem final das strips, incl. como overhead e
+  sala aparecem]) com rolagem horizontal, e **3 buses fixos à direita**,
+  sempre visíveis: **Paralelo** (compressão paralela), **Reverb** (retorno)
+  e **Master**.
+- **Dynamics por canal**: compressor com threshold, ratio, makeup e release,
+  botões ON e FAST (attack rápido) e medidor de redução de ganho.
+- **EQ de 4 bandas** com knobs concêntricos: o anel externo gira a
+  frequência (Hz), o centro gira o ganho (dB) e, nas bandas médias, um knob
+  menor ajusta o Q. Bandas altas e baixas alternam entre shelf e bell.
+- **Sends em seção própria**, separados do pan: **Rev** (para o reverb) e
+  **Comp** (para a compressão paralela), cada um com seu knob.
+- **Pan**, inversão de fase, **SOLO** e **MUTE** iluminados, medidores LED de
+  nível e de redução de ganho no topo da strip e **faders longos** com
+  escala impressa.
+- Peça que o kit não tem: a strip continua no lugar, apagada — a posição dos
+  canais é memória muscular e não muda de kit para kit.
+
+[PENDENTE: decisão de Gabriel — TRIM de entrada no topo da strip (18º knob)
+ou strip com 17 knobs; altura final da tela Mixer; controles extras do
+Master. Este manual não promete nenhum deles até a decisão.]
+
+## Presets
+
+[PENDENTE: esquema final de presets aguardando aprovação — a proposta é 6
+presets de fábrica por kit (66 nos 11 kits). Os nomes abaixo são exemplos da
+proposta, não lista final.]
+
+Cada kit nasce com presets de fábrica usando compressor, EQ, reverbs e os
+microfones de sala/overhead embutidos — por exemplo Natural, Punch, Sala
+Grande, Seco, Vintage e um preset de gênero por kit (Worship no Studio,
+Bossa no Brushes, Blast no Extreme). Cada preset de fábrica é renderizado e
+medido sem clipping antes de entrar.
+
+Um preset guarda: peças escolhidas (incl. caixa/chimbal trocados), volumes,
+afinação, faders e pans, níveis de microfone close/overhead/sala, EQ e
+compressor por canal e nos buses, sala/reverb e quantidade, e humanização.
+Presets seus salvam por cima, como no Mr. M [PENDENTE: confirmar pastas,
+formato de exportar/importar e comportamento final da barra de presets].
+
+## MIDI, MIDI Learn e Settings
+
+- **MIDI Learn**: clique com o botão direito em qualquer controle → *MIDI
+  Learn* → mexa um knob/fader do seu controlador: aquele CC passa a comandar
+  o parâmetro. A tela **Settings** mostra e edita todos os CCs atribuídos
+  (digite o número, *Learn* ou *Clear* por parâmetro). O mapa fica salvo no
+  projeto da DAW, não nos presets [PENDENTE: confirmar CCs reservados e
+  detalhes finais, no padrão do Mr. M].
+- **Settings**: ajustes do músico que não entram nos presets [PENDENTE:
+  lista final — no padrão do Mr. M: curva de velocidade, afinação geral,
+  qualidade/CPU, ganho de saída].
+- **Automação**: os controles do mixer e da tela do kit são parâmetros
+  automatizáveis da DAW [PENDENTE: confirmar lista/nomes finais].
+- **Bateria eletrônica/controlador**: choke de pratos e hi-hat contínuo por
+  CC [PENDENTE: mapa de notas final].
+
+## Atualizações (Check for Updates)
+
+O botão **Check for Updates** verifica — **só quando você clica**, sem
+checagem automática em segundo plano — se há uma versão mais nova. Se houver,
+ele mostra a versão e um resumo das novidades e pergunta antes de qualquer
+coisa: só com a sua confirmação ele baixa o instalador do seu sistema e abre
+o instalador. Ao final, feche a DAW para concluir e reabra o plugin. Sem
+conexão, ele apenas avisa — nada é baixado nem alterado. [PENDENTE: confirmar
+repositório/URL oficiais do OpenDrums; nenhum link é prometido neste
+rascunho.]
+
+## Créditos e licenças dos samples
+
+O OpenDrums usa gravações de bateria e percussão de autores que as liberaram
+sob licenças Creative Commons. Os samples foram convertidos, recortados,
+remapeados e mixados a partir dos canais de microfone originais para este
+plugin. **Nenhum autor abaixo endossa o OpenDrums ou a Yaguareté Audio.**
+O texto completo, com fonte e modificações de cada kit, está no arquivo
+**NOTICE** instalado com o plugin [PENDENTE: caminho/nome final] e na tela
+About/Créditos. Resumo:
+
+**Agradecimento:** obrigado ao **SFZ Instruments** e à **comunidade SFZ**
+([sfzinstruments.github.io/drums](https://sfzinstruments.github.io/drums/)),
+que mantêm o catálogo e os repositórios de onde vieram vários destes kits
+(Studio, Arena, Rusty, Unruly, Jazz, Brushes, Naked, Vintage, Frankensnare,
+The Hat With The Phat e Gogodze Phu Vol I) em formato SFZ aberto. Este
+agradecimento soma-se aos créditos por kit/autor abaixo.
+
+**CC BY 4.0 — atribuição obrigatória**
+(https://creativecommons.org/licenses/by/4.0/)
+
+- Studio Kit: **DRSKit**, da equipe DrumGizmo, kit emprestado por Jes Eiler
+  (DRSDrums); porte SFZ de kinwie.
+- Arena Kit: **MuldjordKit**, de Lars Muldjord / equipe DrumGizmo; porte SFZ
+  de kinwie.
+- Metal Kit: **CrocellKit**, da equipe DrumGizmo — kit de Andreas (Crocell),
+  microfones de Jacob Olsen (JBOSound), amostragem de Lars Muldjord.
+  [PENDENTE: confirmar grafias/papéis no download final.]
+- Extreme Kit: **The Aasimonster**, da equipe DrumGizmo (kit da banda DIE /
+  Execution Room). O canal de sample do módulo de trigger e os canais de
+  trigger do pacote original foram omitidos.
+- Naked Kit: **Naked Drums**, de Wilkinson Audio; versão SFZ de kinwie.
+- Garage Kit: **ShittyKit**, de Herr Doktor Sardonicus [PENDENTE: confirmar
+  forma do crédito]. [PENDENTE: pedidos extras do autor além da CC BY —
+  decisão de Gabriel antes de qualquer redistribuição.]
+- Percussão de objetos: **Sommerhack 2016 Kit**, de DrumGizmo.org.
+
+> **Drum samples provided by DrumGizmo.org.** Se você publicar música feita
+> com os kits DrumGizmo e houver créditos do álbum, inclua essa linha nos
+> créditos.
+
+**CC0 1.0 — crédito voluntário** (a licença não exige atribuição;
+https://creativecommons.org/publicdomain/zero/1.0/)
+
+- Rusty Kit: **Big Rusty Drums** — Karoryfer Samples
+- Unruly Kit: **Unruly Drums** — Karoryfer Samples
+- Jazz Kit: **Virtuosity Drums** — Versilian Studios LLC e Karoryfer Lecolds,
+  tocado por Austin McMahon
+- Brushes Kit: **Swirly Drums** — Karoryfer Samples
+- Vintage Kit: **Gogodze Phu Vol II** — Karoryfer Samples [PENDENTE: pratos
+  emprestados, a decidir e creditar]
+- Biblioteca de caixas: **Frankensnare** — Karoryfer Samples
+- Biblioteca de chimbal: **The Hat With The Phat** — Karoryfer Samples
+- Percussão: **Gogodze Phu Vol I** — Karoryfer Samples; **VCSL** — Versilian
+  Studios LLC; **FreePats World Percussion** — Xavimart, Gonzalo e Roberto
+  (claves/conga da VCSL)
+
+Parte da percussão brasileira é síntese própria do OpenDrums, sem samples de
+terceiros. Material Creative Commons é fornecido "como está", sem garantia
+dos licenciantes. [PENDENTE: licença do próprio OpenDrums — código, presets,
+grooves, síntese e arte — decisão de Gabriel.]
+
+## Apoiar o projeto (Donate)
+
+Se o OpenDrums te ajudou a fazer música, considere apoiar o desenvolvimento —
+cada contribuição ajuda a manter os plugins da Yaguareté Audio gratuitos. O
+botão **Donate** na barra superior abre as opções: **Pix** (Brasil) e
+**Revolut** (fora do Brasil). [QR Pix e link Revolut na página de download, seção #apoio]
+
+## Ressalvas honestas
+
+- **Rascunho**: este manual foi escrito antes da primeira release. Tudo que
+  está marcado [PENDENTE] — links, versão, tamanhos, formatos, mapa MIDI,
+  esquema de presets, controles finais — só vira promessa depois de
+  confirmado no produto. Screenshot de verdade substitui cada placeholder;
+  mockup nunca é apresentado como plugin.
+- **Tamanho**: a biblioteca de samples é grande por natureza (kits multi-mic
+  com camadas reais). O tamanho final do instalador e o espaço instalado só
+  serão anunciados com os números da conversão na mão.
+- **Instaladores sem assinatura**: Windows (SmartScreen) e macOS (Gatekeeper,
+  sem notarização) podem avisar na primeira abertura, como explicado na
+  instalação [PENDENTE: confirmar na release].
+- **Nome e fabricante**: o produto se chama **OpenDrums**, da **Yaguareté
+  Audio**. A console do Mixer segue a linguagem visual das consoles
+  analógicas clássicas de grande formato, sem logo nem endosso de nenhum
+  fabricante.
+- **Licenças**: nenhuma redistribuição dos samples acontece antes de as
+  confirmações de licença do NOTICE estarem fechadas (incl. os pedidos
+  extras do autor do Garage Kit e o uso somente das releases CC0 atuais das
+  bibliotecas que já tiveram outra licença).
+
+
+## Downloads e kits (Bleed C)
+
+Os packs de samples **não vivem neste repositório** (são gigabytes): são
+downloads selecionáveis por kit, publicados como assets de release. O
+instalador principal traz o plugin + **Studio Kit sem bleed** incluso
+(≈331 MB); cada kit extra tem pacote `-sem-bleed` (padrão) e, quando a
+fonte tem vazamento entre microfones, pacote `-com-bleed` opt-in. Nomes
+dos instaladores principais: `OpenDrums-Windows-Installer.exe`,
+`OpenDrums-macOS.pkg` e `OpenDrums-Linux.deb` (+ `.dmg`/tar portátil).
+Página de download: https://gabrielmirandafigueiredo.github.io/OpenDrums/
+[PENDENTE: links ativos na primeira release.]
+
+## Compilar do código-fonte
+
+Requer CMake ≥ 3.22, compilador C++17 e Python 3 (decodifica os assets
+`.b64` versionados — imagens, fonte, MIDI e a biblioteca de grooves —
+para a pasta de build; padrão Mr. M). O JUCE 8.0.9 é baixado na
+configuração, ou aponte `-DOPENDRUMS_JUCE_DIR=<pasta>` para uma cópia local.
+
+```sh
+cmake -S processor -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release --target OpenDrums_VST3 OpenDrums_Standalone
+# macOS: some o alvo OpenDrums_AU
+```
+
+Estrutura: `motor/` (núcleo C++ sem JUCE), `processor/` (plugin JUCE),
+`interface/` (editor), `mixer/`, `grooves/` (18 levadas + biblioteca de
+864 variantes em `biblioteca.tar.gz.b64`), `presets/` (JSON), `conversao/`
+(scripts que geram os packs a partir das fontes), `instaladores/` +
+`.github/workflows/` (Windows Inno, Linux .deb+tar, macOS .pkg+.dmg,
+release por tag `v*`) e `docs/` (página de download). Sem os packs, o
+plugin compila e abre, mas não tem kit para tocar: os packs vêm dos
+assets de release ou da conversão local (`conversao/`).
+
+## Licença
+
+Samples de terceiros: ver [NOTICE.md](NOTICE.md) (CC BY 4.0 com atribuição
+obrigatória e CC0 com crédito voluntário; agradecimento ao SFZ Instruments
+e à comunidade SFZ). Licença do código/presets/grooves/arte do próprio
+OpenDrums: **[licença a definir pelo autor]** — ainda não há arquivo
+`LICENSE` neste repositório.
+
+---
+
+*Versões deste manual: Português (este arquivo) · [English](README.en.md) ·
+[Español](README.es.md) [PENDENTE: confirmar nomes finais dos arquivos].*

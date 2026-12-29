@@ -1,0 +1,412 @@
+{
+ "stem_gain_db": {
+  "overhead": -5.0,
+  "room": -5.0,
+  "bleed": -18.0,
+  "close": 0.0,
+  "close:kick-back": -3.0,
+  "close:snare-bottom": -5.0
+ },
+ "pieces": {
+  "hihat-20": {
+   "gain_db": -8.62,
+   "main_articulation": "closed-bow",
+   "target_peak_dbfs": -16.0,
+   "measured_peak_dbfs": -7.38,
+   "rms100_dbfs": -29.75,
+   "articulations": {
+    "squash-bow": {
+     "gain_db": -2.35,
+     "measured_peak_dbfs": -7.03,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -29.08,
+     "final_rms100_dbfs": -40.05,
+     "n_takes_top": 4
+    },
+    "squash-edge": {
+     "gain_db": 1.36,
+     "measured_peak_dbfs": -7.74,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -22.6,
+     "final_rms100_dbfs": -29.86,
+     "n_takes_top": 4
+    },
+    "squash-bell": {
+     "gain_db": -2.84,
+     "measured_peak_dbfs": -3.04,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -26.46,
+     "final_rms100_dbfs": -37.92,
+     "n_takes_top": 4
+    },
+    "xtight-bow": {
+     "gain_db": -3.57,
+     "measured_peak_dbfs": -5.81,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -28.12,
+     "final_rms100_dbfs": -40.31,
+     "n_takes_top": 4
+    },
+    "xtight-edge": {
+     "gain_db": 0.86,
+     "measured_peak_dbfs": -7.24,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -21.36,
+     "final_rms100_dbfs": -29.12,
+     "n_takes_top": 4
+    },
+    "xtight-bell": {
+     "gain_db": -2.99,
+     "measured_peak_dbfs": -2.89,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -27.05,
+     "final_rms100_dbfs": -38.66,
+     "n_takes_top": 4
+    },
+    "closed-bow": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -7.38,
+     "final_peak_dbfs": -16.0,
+     "rms100_dbfs": -29.75,
+     "final_rms100_dbfs": -38.37,
+     "n_takes_top": 4
+    },
+    "closed-edge": {
+     "gain_db": 2.79,
+     "measured_peak_dbfs": -9.17,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -23.59,
+     "final_rms100_dbfs": -29.42,
+     "n_takes_top": 4
+    },
+    "closed-bell": {
+     "gain_db": -0.35,
+     "measured_peak_dbfs": -5.53,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -27.5,
+     "final_rms100_dbfs": -36.47,
+     "n_takes_top": 4
+    },
+    "loose-bow": {
+     "gain_db": -2.72,
+     "measured_peak_dbfs": -4.16,
+     "final_peak_dbfs": -15.5,
+     "rms100_dbfs": -27.09,
+     "final_rms100_dbfs": -38.43,
+     "n_takes_top": 4
+    },
+    "loose-edge": {
+     "gain_db": 1.75,
+     "measured_peak_dbfs": -8.13,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -22.88,
+     "final_rms100_dbfs": -29.75,
+     "n_takes_top": 4
+    },
+    "loose-bell": {
+     "gain_db": -1.49,
+     "measured_peak_dbfs": -4.39,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -25.23,
+     "final_rms100_dbfs": -35.34,
+     "n_takes_top": 4
+    },
+    "sizz-bow": {
+     "gain_db": -0.3,
+     "measured_peak_dbfs": -9.08,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -27.92,
+     "final_rms100_dbfs": -36.84,
+     "n_takes_top": 4
+    },
+    "sizz-edge": {
+     "gain_db": -0.46,
+     "measured_peak_dbfs": -5.92,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -20.95,
+     "final_rms100_dbfs": -30.03,
+     "n_takes_top": 4
+    },
+    "sizz-bell": {
+     "gain_db": -0.76,
+     "measured_peak_dbfs": -5.12,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -26.23,
+     "final_rms100_dbfs": -35.61,
+     "n_takes_top": 4
+    },
+    "open-bow": {
+     "gain_db": 5.44,
+     "measured_peak_dbfs": -11.82,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -31.91,
+     "final_rms100_dbfs": -35.09,
+     "n_takes_top": 4
+    },
+    "open-edge": {
+     "gain_db": 5.46,
+     "measured_peak_dbfs": -11.84,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -25.05,
+     "final_rms100_dbfs": -28.21,
+     "n_takes_top": 4
+    },
+    "open-bell": {
+     "gain_db": -0.4,
+     "measured_peak_dbfs": -5.48,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -24.26,
+     "final_rms100_dbfs": -33.28,
+     "n_takes_top": 4
+    },
+    "chik": {
+     "gain_db": 4.87,
+     "measured_peak_dbfs": -15.75,
+     "final_peak_dbfs": -19.5,
+     "rms100_dbfs": -30.16,
+     "final_rms100_dbfs": -33.91,
+     "n_takes_top": 4
+    },
+    "splash": {
+     "gain_db": 12.7,
+     "measured_peak_dbfs": -22.08,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -38.26,
+     "final_rms100_dbfs": -34.18,
+     "n_takes_top": 4
+    },
+    "clutch-drop": {
+     "gain_db": -0.41,
+     "measured_peak_dbfs": -12.97,
+     "final_peak_dbfs": -22.0,
+     "rms100_dbfs": -32.82,
+     "final_rms100_dbfs": -41.85,
+     "n_takes_top": 4
+    },
+    "clutch-raise": {
+     "gain_db": 16.0,
+     "measured_peak_dbfs": -35.94,
+     "final_peak_dbfs": -28.56,
+     "rms100_dbfs": -55.92,
+     "final_rms100_dbfs": -48.54,
+     "n_takes_top": 4
+    },
+    "pedal-return": {
+     "gain_db": 16.0,
+     "measured_peak_dbfs": -36.34,
+     "final_peak_dbfs": -28.96,
+     "rms100_dbfs": -50.78,
+     "final_rms100_dbfs": -43.4,
+     "n_takes_top": 4
+    }
+   }
+  },
+  "hihat-20-down": {
+   "gain_db": -7.96,
+   "main_articulation": "closed-bow",
+   "target_peak_dbfs": -16.0,
+   "measured_peak_dbfs": -8.04,
+   "rms100_dbfs": -27.8,
+   "articulations": {
+    "squash-bow": {
+     "gain_db": -2.98,
+     "measured_peak_dbfs": -7.06,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -26.66,
+     "final_rms100_dbfs": -37.6,
+     "n_takes_top": 4
+    },
+    "squash-edge": {
+     "gain_db": -0.5,
+     "measured_peak_dbfs": -6.54,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -20.7,
+     "final_rms100_dbfs": -29.16,
+     "n_takes_top": 4
+    },
+    "squash-bell": {
+     "gain_db": -2.39,
+     "measured_peak_dbfs": -4.15,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -24.12,
+     "final_rms100_dbfs": -34.47,
+     "n_takes_top": 4
+    },
+    "xtight-bow": {
+     "gain_db": -3.35,
+     "measured_peak_dbfs": -6.69,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -25.73,
+     "final_rms100_dbfs": -37.04,
+     "n_takes_top": 4
+    },
+    "xtight-edge": {
+     "gain_db": -0.92,
+     "measured_peak_dbfs": -6.12,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -20.2,
+     "final_rms100_dbfs": -29.08,
+     "n_takes_top": 4
+    },
+    "xtight-bell": {
+     "gain_db": -1.85,
+     "measured_peak_dbfs": -4.69,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -24.61,
+     "final_rms100_dbfs": -34.42,
+     "n_takes_top": 4
+    },
+    "closed-bow": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -8.04,
+     "final_peak_dbfs": -16.0,
+     "rms100_dbfs": -27.8,
+     "final_rms100_dbfs": -35.76,
+     "n_takes_top": 4
+    },
+    "closed-edge": {
+     "gain_db": 1.73,
+     "measured_peak_dbfs": -8.77,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -23.45,
+     "final_rms100_dbfs": -29.68,
+     "n_takes_top": 4
+    },
+    "closed-bell": {
+     "gain_db": 0.16,
+     "measured_peak_dbfs": -6.7,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -25.54,
+     "final_rms100_dbfs": -33.34,
+     "n_takes_top": 4
+    },
+    "loose-bow": {
+     "gain_db": -2.02,
+     "measured_peak_dbfs": -5.52,
+     "final_peak_dbfs": -15.5,
+     "rms100_dbfs": -25.53,
+     "final_rms100_dbfs": -35.51,
+     "n_takes_top": 4
+    },
+    "loose-edge": {
+     "gain_db": 0.94,
+     "measured_peak_dbfs": -7.98,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -22.68,
+     "final_rms100_dbfs": -29.7,
+     "n_takes_top": 4
+    },
+    "loose-bell": {
+     "gain_db": -1.29,
+     "measured_peak_dbfs": -5.25,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -23.71,
+     "final_rms100_dbfs": -32.96,
+     "n_takes_top": 4
+    },
+    "sizz-bow": {
+     "gain_db": -0.63,
+     "measured_peak_dbfs": -9.41,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -26.29,
+     "final_rms100_dbfs": -34.88,
+     "n_takes_top": 4
+    },
+    "sizz-edge": {
+     "gain_db": -0.98,
+     "measured_peak_dbfs": -6.06,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -20.61,
+     "final_rms100_dbfs": -29.55,
+     "n_takes_top": 4
+    },
+    "sizz-bell": {
+     "gain_db": -0.18,
+     "measured_peak_dbfs": -6.36,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -25.05,
+     "final_rms100_dbfs": -33.19,
+     "n_takes_top": 4
+    },
+    "open-bow": {
+     "gain_db": 5.31,
+     "measured_peak_dbfs": -12.35,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -30.19,
+     "final_rms100_dbfs": -32.84,
+     "n_takes_top": 4
+    },
+    "open-edge": {
+     "gain_db": 4.53,
+     "measured_peak_dbfs": -11.57,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -24.82,
+     "final_rms100_dbfs": -28.25,
+     "n_takes_top": 4
+    },
+    "open-bell": {
+     "gain_db": -0.37,
+     "measured_peak_dbfs": -6.17,
+     "final_peak_dbfs": -14.5,
+     "rms100_dbfs": -22.82,
+     "final_rms100_dbfs": -31.15,
+     "n_takes_top": 4
+    },
+    "chik": {
+     "gain_db": 3.9,
+     "measured_peak_dbfs": -15.44,
+     "final_peak_dbfs": -19.5,
+     "rms100_dbfs": -32.14,
+     "final_rms100_dbfs": -36.2,
+     "n_takes_top": 4
+    },
+    "splash": {
+     "gain_db": 12.51,
+     "measured_peak_dbfs": -22.55,
+     "final_peak_dbfs": -18.0,
+     "rms100_dbfs": -41.12,
+     "final_rms100_dbfs": -36.57,
+     "n_takes_top": 4
+    },
+    "clutch-drop": {
+     "gain_db": 2.19,
+     "measured_peak_dbfs": -16.23,
+     "final_peak_dbfs": -22.0,
+     "rms100_dbfs": -49.89,
+     "final_rms100_dbfs": -55.66,
+     "n_takes_top": 4
+    },
+    "clutch-raise": {
+     "gain_db": 16.0,
+     "measured_peak_dbfs": -37.5,
+     "final_peak_dbfs": -29.46,
+     "rms100_dbfs": -56.28,
+     "final_rms100_dbfs": -48.24,
+     "n_takes_top": 4
+    },
+    "pedal-return": {
+     "gain_db": 16.0,
+     "measured_peak_dbfs": -37.41,
+     "final_peak_dbfs": -29.37,
+     "rms100_dbfs": -50.72,
+     "final_rms100_dbfs": -42.68,
+     "n_takes_top": 4
+    }
+   }
+  }
+ },
+ "worst_case": {
+  "unity": {
+   "peak_dbfs": -6.03,
+   "pieces": [
+    "hihat-20/closed-bow"
+   ]
+  },
+  "pack": {
+   "peak_dbfs": -14.65,
+   "pieces": [
+    "hihat-20/closed-bow"
+   ]
+  }
+ }
+}

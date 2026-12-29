@@ -1,0 +1,1467 @@
+{
+ "commit": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+ "summary": [
+  {
+   "piece": "kick",
+   "articulation": "hit",
+   "layers": 14,
+   "takes": 56,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "hit-open",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "rim-click",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "tomholder-click",
+   "layers": 3,
+   "takes": 12,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "pedal-hit",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "kick",
+   "articulation": "pedal-return",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "center",
+   "layers": 10,
+   "takes": 40,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "edge",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "rimshot",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "sidestick",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "rim-click",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "tall-center",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "tall-sidestick",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "tall-rimshot",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "prep-center",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "prep-rimshot",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-center",
+   "layers": 8,
+   "takes": 32,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-dig",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-release",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-stir-long",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-stir-long-top",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-stir-short",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-stir-short-top",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "brush-flutter",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "mallet-center",
+   "layers": 8,
+   "takes": 32,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:snare-top",
+    "close:snare-bottom",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom14",
+   "articulation": "hit",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom14",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom14",
+   "articulation": "brush",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom14",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom14",
+   "articulation": "mallet",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom14",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom14",
+   "articulation": "rim-click",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom14",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom14",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom14",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom15",
+   "articulation": "hit",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom15",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom15",
+   "articulation": "brush",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom15",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom15",
+   "articulation": "mallet",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom15",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom15",
+   "articulation": "rim-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom15",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom15",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom15",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "hit",
+   "layers": 8,
+   "takes": 32,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "mallet",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "rim-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-dig",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-release",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-stir-long",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-stir-long-top",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-stir-short",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-stir-short-top",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom18",
+   "articulation": "brush-flutter",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom22",
+   "articulation": "hit",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom22",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom22",
+   "articulation": "brush",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom22",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom22",
+   "articulation": "mallet",
+   "layers": 7,
+   "takes": 28,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom22",
+    "overhead:overhead",
+    "bleed:snare"
+   ]
+  },
+  {
+   "piece": "tom22",
+   "articulation": "rim-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "tom22",
+   "articulation": "shell-click",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:tom22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "tightly-closed",
+   "layers": 8,
+   "takes": 32,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "closed",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "loosely-closed",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "quarter-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "half-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "open",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "shank-tightly-closed",
+   "layers": 9,
+   "takes": 36,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "shank-closed",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "shank-loosely-closed",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "shank-quarter-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-tightly-closed",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-closed",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-loosely-closed",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-quarter-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-half-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "brush-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal-splash",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal-hit",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal-return",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "return",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "shaft-hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:hihat",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash17",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash17",
+   "articulation": "brush",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash17",
+   "articulation": "mallet",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash17",
+   "articulation": "choke",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "hit",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "bow",
+   "layers": 7,
+   "takes": 21,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "bell",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "brush",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "mallet",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "crash-sizzle17",
+   "articulation": "choke",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:crash-sizzle17",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "bow",
+   "layers": 10,
+   "takes": 30,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "bell",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "edge",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "brush",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "mallet",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride22",
+   "articulation": "choke",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride22",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "bow",
+   "layers": 10,
+   "takes": 30,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "bell",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "edge",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "brush",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "mallet",
+   "layers": 4,
+   "takes": 12,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "ride-sizzle19",
+   "articulation": "choke",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:ride-sizzle19",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "china18",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:china18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "china18",
+   "articulation": "brush",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:china18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "china18",
+   "articulation": "mallet",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:china18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "china18",
+   "articulation": "choke",
+   "layers": 1,
+   "takes": 4,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:china18",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "stack",
+   "articulation": "middle",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:stack",
+    "overhead:overhead"
+   ]
+  },
+  {
+   "piece": "stack",
+   "articulation": "edge",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:stack",
+    "overhead:overhead"
+   ]
+  }
+ ],
+ "unused_samples": [],
+ "report": {
+  "kit": "rusty-kit",
+  "source_commit": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "pack_bytes": 660114338,
+  "pack_bytes_por_role": {
+   "close": 233547297,
+   "overhead": 402569096,
+   "bleed": 20593890
+  },
+  "pack_bytes_sem_bleed": 639520448,
+  "ram_float32_bytes": 4974320712,
+  "ram_float32_sem_bleed_bytes": 4816792328,
+  "ram_int16_bytes": 2487160356,
+  "ram_int16_sem_bleed_bytes": 2408396164,
+  "sample_rate": 44100,
+  "bit_depth": [
+   16
+  ],
+  "counts": {
+   "pieces": 13,
+   "articulations": 104,
+   "layers": 469,
+   "takes": 1845,
+   "stems": 4466
+  },
+  "empty_slots": [
+   "splash",
+   "cowbell",
+   "tambourine"
+  ],
+  "stems_padded_silence": 0,
+  "padded_detail": [],
+  "empty_stems": [],
+  "tempo_conversao_s": 67.7,
+  "includes_bleed": true
+ },
+ "report_sem_bleed": {
+  "kit": "rusty-kit-sem-bleed",
+  "source_commit": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "pack_bytes": 639251882,
+  "pack_bytes_por_role": {
+   "close": 233547297,
+   "overhead": 402569096,
+   "bleed": 20593890
+  },
+  "pack_bytes_sem_bleed": 639526837,
+  "ram_float32_bytes": 4816792328,
+  "ram_float32_sem_bleed_bytes": 4816792328,
+  "ram_int16_bytes": 2408396164,
+  "ram_int16_sem_bleed_bytes": 2408396164,
+  "sample_rate": 44100,
+  "bit_depth": [
+   16
+  ],
+  "counts": {
+   "pieces": 13,
+   "articulations": 104,
+   "layers": 469,
+   "takes": 1845,
+   "stems": 4066
+  },
+  "empty_slots": [
+   "splash",
+   "cowbell",
+   "tambourine"
+  ],
+  "stems_padded_silence": 0,
+  "padded_detail": [],
+  "empty_stems": [],
+  "tempo_conversao_s": 67.7,
+  "includes_bleed": false,
+  "hardlinks_locais_audio": true,
+  "nota": "audio/ sao hardlinks locais p/ o pack principal; materializar ao empacotar"
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "kit": "garage-kit",
+ "zip": "ShittyKit1_2.zip",
+ "zip_md5": "cbab008a3a4413c6e85b1439d36fe63f",
+ "zip_bytes": 369655148,
+ "sample_rate": 44100,
+ "bit_depth": [
+  24
+ ],
+ "counts": {
+  "pieces": 8,
+  "articulations": 16,
+  "layers": 111,
+  "takes": 139,
+  "stems": 834
+ },
+ "layer_diag": {
+  "kick": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "snare-Dyn-RH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "snare-Dyn-LH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "snare-Hrd-LH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "snare-RmClk": {
+   "samples": 4,
+   "layers": 4,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Tom-RH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Tom-LH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Floor-RH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Floor-LH": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "HH-closed": {
+   "samples": 16,
+   "layers": 8,
+   "rr_por_camada": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "HH-open": {
+   "samples": 16,
+   "layers": 8,
+   "rr_por_camada": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "HH-pdl": {
+   "samples": 3,
+   "layers": 3,
+   "rr_por_camada": [
+    1,
+    1,
+    1
+   ]
+  },
+  "Crash1": {
+   "samples": 8,
+   "layers": 8,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "Crash2": {
+   "samples": 4,
+   "layers": 4,
+   "rr_por_camada": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "ride": {
+   "samples": 16,
+   "layers": 8,
+   "rr_por_camada": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  },
+  "ride-bell": {
+   "samples": 8,
+   "layers": 4,
+   "rr_por_camada": [
+    2,
+    2,
+    2,
+    2
+   ]
+  }
+ },
+ "pack_audio_bytes": 216841415,
+ "pack_bytes_por_role": {
+  "close": 9503095,
+  "bleed": 96383584,
+  "overhead": 52539351,
+  "room": 58415385
+ },
+ "pack_audio_bytes_sem_bleed": 120457831,
+ "ram_float32_bytes": 723456832,
+ "ram_int16_bytes": 361728416,
+ "ram_float32_sem_bleed_bytes": 395182716,
+ "ram_int16_sem_bleed_bytes": 197591358,
+ "calibration": {
+  "kick": {
+   "gain_db": -6.52,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -4.48,
+     "final_peak_dbfs": -11.0,
+     "rms100_dbfs": -19.34,
+     "final_rms100_dbfs": -25.86,
+     "unity_peak_dbfs": -4.34,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "snare": {
+   "gain_db": -5.12,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -10.5,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -5.38,
+     "final_peak_dbfs": -10.5,
+     "rms100_dbfs": -19.09,
+     "final_rms100_dbfs": -24.21,
+     "unity_peak_dbfs": -1.99,
+     "n_takes_topo": 1
+    },
+    "hit-left": {
+     "gain_db": -1.69,
+     "measured_peak_dbfs": -3.69,
+     "final_peak_dbfs": -10.5,
+     "rms100_dbfs": -20.63,
+     "final_rms100_dbfs": -27.44,
+     "unity_peak_dbfs": -1.08,
+     "n_takes_topo": 1
+    },
+    "hard-left": {
+     "gain_db": 4.33,
+     "measured_peak_dbfs": -9.71,
+     "final_peak_dbfs": -10.5,
+     "rms100_dbfs": -25.39,
+     "final_rms100_dbfs": -26.18,
+     "unity_peak_dbfs": -5.03,
+     "n_takes_topo": 1
+    },
+    "sidestick": {
+     "gain_db": 15.87,
+     "measured_peak_dbfs": -27.25,
+     "final_peak_dbfs": -16.5,
+     "rms100_dbfs": -42.52,
+     "final_rms100_dbfs": -31.77,
+     "unity_peak_dbfs": -23.45,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "tom1": {
+   "gain_db": -7.93,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.0,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -4.07,
+     "final_peak_dbfs": -12.0,
+     "rms100_dbfs": -15.73,
+     "final_rms100_dbfs": -23.66,
+     "unity_peak_dbfs": -2.14,
+     "n_takes_topo": 1
+    },
+    "left": {
+     "gain_db": -3.7,
+     "measured_peak_dbfs": -0.37,
+     "final_peak_dbfs": -12.0,
+     "rms100_dbfs": -13.06,
+     "final_rms100_dbfs": -24.69,
+     "unity_peak_dbfs": 1.37,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "floor2": {
+   "gain_db": -7.1,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -11.0,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -3.9,
+     "final_peak_dbfs": -11.0,
+     "rms100_dbfs": -15.74,
+     "final_rms100_dbfs": -22.84,
+     "unity_peak_dbfs": -1.69,
+     "n_takes_topo": 1
+    },
+    "left": {
+     "gain_db": -0.12,
+     "measured_peak_dbfs": -3.78,
+     "final_peak_dbfs": -11.0,
+     "rms100_dbfs": -16.01,
+     "final_rms100_dbfs": -23.23,
+     "unity_peak_dbfs": -3.66,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "hihat": {
+   "gain_db": 6.42,
+   "main_articulation": "closed",
+   "target_peak_dbfs": -16.0,
+   "articulations": {
+    "closed": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -22.42,
+     "final_peak_dbfs": -16.0,
+     "rms100_dbfs": -36.56,
+     "final_rms100_dbfs": -30.14,
+     "unity_peak_dbfs": -16.4,
+     "n_takes_topo": 2
+    },
+    "open": {
+     "gain_db": -1.51,
+     "measured_peak_dbfs": -19.91,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -33.14,
+     "final_rms100_dbfs": -28.23,
+     "unity_peak_dbfs": -15.34,
+     "n_takes_topo": 2
+    },
+    "pedal": {
+     "gain_db": 7.62,
+     "measured_peak_dbfs": -33.54,
+     "final_peak_dbfs": -19.5,
+     "rms100_dbfs": -46.44,
+     "final_rms100_dbfs": -32.4,
+     "unity_peak_dbfs": -26.73,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "crash1": {
+   "gain_db": 3.54,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -12.5,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -16.04,
+     "final_peak_dbfs": -12.5,
+     "rms100_dbfs": -29.82,
+     "final_rms100_dbfs": -26.28,
+     "unity_peak_dbfs": -12.62,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "crash2": {
+   "gain_db": 1.72,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -13.5,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -15.22,
+     "final_peak_dbfs": -13.5,
+     "rms100_dbfs": -30.27,
+     "final_rms100_dbfs": -28.55,
+     "unity_peak_dbfs": -9.25,
+     "n_takes_topo": 1
+    }
+   }
+  },
+  "ride": {
+   "gain_db": 0.33,
+   "main_articulation": "hit",
+   "target_peak_dbfs": -15.0,
+   "articulations": {
+    "hit": {
+     "gain_db": 0.0,
+     "measured_peak_dbfs": -15.33,
+     "final_peak_dbfs": -15.0,
+     "rms100_dbfs": -39.06,
+     "final_rms100_dbfs": -38.73,
+     "unity_peak_dbfs": -14.8,
+     "n_takes_topo": 2
+    },
+    "bell": {
+     "gain_db": 5.55,
+     "measured_peak_dbfs": -19.38,
+     "final_peak_dbfs": -13.5,
+     "rms100_dbfs": -36.08,
+     "final_rms100_dbfs": -30.2,
+     "unity_peak_dbfs": -13.64,
+     "n_takes_topo": 2
+    }
+   }
+  }
+ },
+ "worst_case_peak_dbfs": -6.47,
+ "worst_case_unity_peak_dbfs": 1.96,
+ "worst_case_peak_dbfs_upper_bound": 1.99,
+ "tempo_conversao_s": 123.6,
+ "includes_bleed": true,
+ "manifest_files": 837,
+ "sem_bleed": {
+  "dir": "/home/hatch/workspace/opendrums/packs/garage-kit-sem-bleed",
+  "hardlinks_locais": true,
+  "counts": {
+   "pieces": 8,
+   "articulations": 16,
+   "layers": 111,
+   "takes": 139,
+   "stems": 346
+  }
+ },
+ "relatorio_md": "conversao/relatorios/garage-kit.md",
+ "fonte": {
+  "wiki": "https://drumgizmo.org/wiki/doku.php?id=kits:shittykit",
+  "zip_url": "https://drumgizmo.org/kits/ShittyKit/ShittyKit1_2.zip",
+  "md5_confere_wiki": true,
+  "licenca": "CC-BY-4.0 (wiki + licence.html no zip)",
+  "atribuicao": "Herr Doktor Sardonicus",
+  "pedidos_autor": "readmefirst.txt literal no NOTICE/relatorio; redistribuicao pendente de decisao de Gabriel (originais x link)"
+ },
+ "validacao": {
+  "garage-kit": "OK",
+  "garage-kit-sem-bleed": "OK (hardlinks locais)"
+ },
+ "lossless_amostra": "12/12 stems PCM exatos; MS erro max 0,5 LSB24"
+}

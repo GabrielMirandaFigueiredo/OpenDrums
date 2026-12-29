@@ -1,0 +1,542 @@
+{
+ "kit": "vintage-kit",
+ "source": "Gogodze Phu Vol II (Karoryfer Samples)",
+ "source_url": "https://github.com/sfzinstruments/karoryfer.gogodze-phu-vol-ii",
+ "commit": "69a0274cdc39c99c3098cde1bc3789690de86d62",
+ "license_spdx": "CC0-1.0",
+ "license_reconfirmed_in_download": true,
+ "authorization": "Fonte sinalizada na verificacao de risco de execucao; Gabriel autorizou explicitamente em 28/12/2026 18:30 -03 ('Sim, autorizo Jazz e Vintage tambem') apos ser informado do sinal.",
+ "pack": "packs/vintage-kit",
+ "pack_sem_bleed": "packs/vintage-kit-sem-bleed",
+ "hardlinks_locais_sem_bleed": true,
+ "counts": {
+  "pieces": 6,
+  "articulations": 13,
+  "layers": 62,
+  "takes": 243,
+  "stems": 1458
+ },
+ "counts_sem_bleed": {
+  "pieces": 6,
+  "articulations": 13,
+  "layers": 62,
+  "takes": 243,
+  "stems": 1056
+ },
+ "pack_bytes": 80667373,
+ "pack_bytes_sem_bleed": 62063422,
+ "pack_bytes_por_role": {
+  "close": 28025797,
+  "bleed": 18335661,
+  "overhead": 21531839,
+  "room": 11675036
+ },
+ "ram_float32_bytes": 732129384,
+ "ram_float32_sem_bleed_bytes": 547981592,
+ "ram_int16_bytes": 366064692,
+ "ram_int16_sem_bleed_bytes": 273990796,
+ "sample_rate": 44100,
+ "bit_depth": [
+  16,
+  24
+ ],
+ "empty_slots": [
+  "tom3",
+  "crash1",
+  "crash2",
+  "ride",
+  "splash",
+  "china",
+  "cowbell",
+  "tambourine"
+ ],
+ "stems_padded_silence": 3,
+ "padded_detail": [
+  {
+   "file": "audio/hihat-loosely-closed-v032-063-t04-close-retro.flac",
+   "from_frames": 48705,
+   "to_frames": 51125
+  },
+  {
+   "file": "audio/hihat-half-open-v032-063-t01-overhead-overhead.flac",
+   "from_frames": 82874,
+   "to_frames": 88633
+  },
+  {
+   "file": "audio/hihat-half-open-v064-095-t02-overhead-overhead.flac",
+   "from_frames": 99049,
+   "to_frames": 104101
+  }
+ ],
+ "unused_source_samples": [],
+ "articulations": [
+  {
+   "piece": "kick",
+   "articulation": "hit",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "close:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "center",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "edge",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "snare",
+   "articulation": "sidestick",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "close:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-high",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-mid",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "tom-low",
+   "articulation": "hit",
+   "layers": 5,
+   "takes": 20,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "tightly-closed",
+   "layers": 6,
+   "takes": 24,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "closed",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "loosely-closed",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "half-open",
+   "layers": 4,
+   "takes": 16,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "open",
+   "layers": 5,
+   "takes": 15,
+   "rr_per_layer": [
+    3
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  },
+  {
+   "piece": "hihat",
+   "articulation": "pedal",
+   "layers": 3,
+   "takes": 12,
+   "rr_per_layer": [
+    4
+   ],
+   "stems": [
+    "bleed:kick",
+    "bleed:snare",
+    "overhead:overhead",
+    "room:front",
+    "close:window",
+    "close:retro"
+   ]
+  }
+ ],
+ "calibration": {
+  "kit": "vintage-kit",
+  "date": "2026-12-28",
+  "method": "Studio (CALIBRACAO-GANHOS.md)",
+  "reference": "vel127 camada do topo, pan padrao, faders/master unity, stems default",
+  "stem_gain_db": {
+   "close": 0.0,
+   "overhead": -5.0,
+   "room": -5.0,
+   "bleed": -18.0
+  },
+  "pans": {
+   "kick": 0.0,
+   "snare": -0.08,
+   "tom-high": -0.25,
+   "tom-mid": 0.0,
+   "tom-low": 0.25,
+   "hihat": -0.35
+  },
+  "pieces": {
+   "kick": {
+    "gain_db": -10.18,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "peak_antes_unity_dbfs": 2.23,
+    "peak_proposta_dbfs": -0.82,
+    "rms100_antes_unity_dbfs": -10.29,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": 2.23,
+      "peak_final_dbfs": -11.0,
+      "rms100_final_dbfs": -23.37,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -11.0,
+      "rms100_depois_medido_dbfs": -23.37
+     }
+    }
+   },
+   "snare": {
+    "gain_db": -5.33,
+    "main_articulation": "center",
+    "target_peak_dbfs": -10.5,
+    "peak_antes_unity_dbfs": -3.37,
+    "peak_proposta_dbfs": -5.17,
+    "rms100_antes_unity_dbfs": -17.59,
+    "articulations": {
+     "center": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": -3.37,
+      "peak_final_dbfs": -10.5,
+      "rms100_final_dbfs": -25.48,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -10.5,
+      "rms100_depois_medido_dbfs": -25.48
+     },
+     "edge": {
+      "gain_db": -0.79,
+      "offset_target_db": -3.0,
+      "peak_antes_unity_dbfs": -5.32,
+      "peak_final_dbfs": -13.5,
+      "rms100_final_dbfs": -28.71,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -13.5,
+      "rms100_depois_medido_dbfs": -28.71
+     },
+     "sidestick": {
+      "gain_db": 11.74,
+      "offset_target_db": -6.0,
+      "peak_antes_unity_dbfs": -19.97,
+      "peak_final_dbfs": -16.5,
+      "rms100_final_dbfs": -31.72,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -16.51,
+      "rms100_depois_medido_dbfs": -31.73
+     }
+    }
+   },
+   "tom-high": {
+    "gain_db": -2.14,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -12.0,
+    "peak_antes_unity_dbfs": -4.52,
+    "peak_proposta_dbfs": -9.86,
+    "rms100_antes_unity_dbfs": -24.1,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": -4.52,
+      "peak_final_dbfs": -12.0,
+      "rms100_final_dbfs": -31.51,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -11.99,
+      "rms100_depois_medido_dbfs": -31.51
+     }
+    }
+   },
+   "tom-mid": {
+    "gain_db": -1.52,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -12.0,
+    "peak_antes_unity_dbfs": -5.29,
+    "peak_proposta_dbfs": -10.48,
+    "rms100_antes_unity_dbfs": -22.23,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": -5.29,
+      "peak_final_dbfs": -12.0,
+      "rms100_final_dbfs": -29.47,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -12.0,
+      "rms100_depois_medido_dbfs": -29.48
+     }
+    }
+   },
+   "tom-low": {
+    "gain_db": -1.32,
+    "main_articulation": "hit",
+    "target_peak_dbfs": -11.0,
+    "peak_antes_unity_dbfs": -4.78,
+    "peak_proposta_dbfs": -9.68,
+    "rms100_antes_unity_dbfs": -18.46,
+    "articulations": {
+     "hit": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": -4.78,
+      "peak_final_dbfs": -11.0,
+      "rms100_final_dbfs": -24.18,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -11.0,
+      "rms100_depois_medido_dbfs": -24.18
+     }
+    }
+   },
+   "hihat": {
+    "gain_db": 9.02,
+    "main_articulation": "closed",
+    "target_peak_dbfs": -16.0,
+    "peak_antes_unity_dbfs": -20.05,
+    "peak_proposta_dbfs": -25.02,
+    "rms100_antes_unity_dbfs": -38.11,
+    "articulations": {
+     "tightly-closed": {
+      "gain_db": -5.84,
+      "offset_target_db": -2.0,
+      "peak_antes_unity_dbfs": -16.14,
+      "peak_final_dbfs": -18.0,
+      "rms100_final_dbfs": -41.32,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -18.0,
+      "rms100_depois_medido_dbfs": -41.31
+     },
+     "closed": {
+      "gain_db": 0.0,
+      "offset_target_db": 0.0,
+      "peak_antes_unity_dbfs": -20.05,
+      "peak_final_dbfs": -16.0,
+      "rms100_final_dbfs": -34.29,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -16.0,
+      "rms100_depois_medido_dbfs": -34.3
+     },
+     "loosely-closed": {
+      "gain_db": -0.03,
+      "offset_target_db": 0.5,
+      "peak_antes_unity_dbfs": -19.27,
+      "peak_final_dbfs": -15.5,
+      "rms100_final_dbfs": -30.02,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -15.5,
+      "rms100_depois_medido_dbfs": -30.02
+     },
+     "half-open": {
+      "gain_db": 2.19,
+      "offset_target_db": 1.5,
+      "peak_antes_unity_dbfs": -20.55,
+      "peak_final_dbfs": -14.5,
+      "rms100_final_dbfs": -28.6,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -14.5,
+      "rms100_depois_medido_dbfs": -28.61
+     },
+     "open": {
+      "gain_db": -4.13,
+      "offset_target_db": 2.0,
+      "peak_antes_unity_dbfs": -14.12,
+      "peak_final_dbfs": -14.0,
+      "rms100_final_dbfs": -28.51,
+      "n_takes_top": 3,
+      "peak_depois_medido_dbfs": -14.0,
+      "rms100_depois_medido_dbfs": -28.51
+     },
+     "pedal": {
+      "gain_db": 3.68,
+      "offset_target_db": -3.5,
+      "peak_antes_unity_dbfs": -26.88,
+      "peak_final_dbfs": -19.5,
+      "rms100_final_dbfs": -37.06,
+      "n_takes_top": 4,
+      "peak_depois_medido_dbfs": -19.49,
+      "rms100_depois_medido_dbfs": -37.06
+     }
+    }
+   }
+  },
+  "worst_case_antes_unity": {
+   "peak_dbfs": 6.02,
+   "rms100_dbfs": -9.06,
+   "rms300_dbfs": -13.64,
+   "rms_dbfs": -30.57,
+   "true_peak_dbtp_approx4x": 6.02,
+   "pieces": [
+    "kick/hit",
+    "snare/center",
+    "hihat/open",
+    "tom-low/hit"
+   ]
+  },
+  "worst_case_depois": {
+   "peak_dbfs": -3.75,
+   "rms100_dbfs": -19.19,
+   "rms300_dbfs": -23.36,
+   "rms_dbfs": -39.98,
+   "true_peak_dbtp_approx4x": -3.66,
+   "pieces": [
+    "kick/hit",
+    "snare/center",
+    "hihat/open",
+    "tom-low/hit"
+   ]
+  }
+ },
+ "crash_ride_proposal": {
+  "principal": "crash 16in + ride 20in do Unruly Kit (CC0)",
+  "alternativas": [
+   "sizzle crash 17in + sizzle ride 19in do Rusty Kit",
+   "crash/ride de vassourinha do Swirly/Brushes Kit"
+  ],
+  "embedded": false
+ },
+ "validation": "validar_pack_dora.py OK nos dois packs"
+}

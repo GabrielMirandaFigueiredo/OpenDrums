@@ -1,0 +1,1666 @@
+{
+ "placeholders": [
+  {
+   "nome": "studio · kick (kick)",
+   "arquivoEsperado": "assets/kits/studio/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · snare (snare)",
+   "arquivoEsperado": "assets/kits/studio/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/studio/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · floor1 (tom3)",
+   "arquivoEsperado": "assets/kits/studio/tom3-floor1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · floor2 (floor)",
+   "arquivoEsperado": "assets/kits/studio/floor-floor2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/studio/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/studio/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/studio/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "studio · ride (ride)",
+   "arquivoEsperado": "assets/kits/studio/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · kick-r (kick)",
+   "arquivoEsperado": "assets/kits/arena/kick-kick-r@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · kick-l (kick2)",
+   "arquivoEsperado": "assets/kits/arena/kick2-kick-l@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · snare (snare)",
+   "arquivoEsperado": "assets/kits/arena/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/arena/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · tom2 (tom2)",
+   "arquivoEsperado": "assets/kits/arena/tom2-tom2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · tom3 (tom3)",
+   "arquivoEsperado": "assets/kits/arena/tom3-tom3@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · floor (floor)",
+   "arquivoEsperado": "assets/kits/arena/floor-floor@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/arena/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/arena/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/arena/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · ride-r (ride)",
+   "arquivoEsperado": "assets/kits/arena/ride-ride-r@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · ride-l (ride2)",
+   "arquivoEsperado": "assets/kits/arena/ride2-ride-l@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "arena · china (china)",
+   "arquivoEsperado": "assets/kits/arena/china-china@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · kick (kick)",
+   "arquivoEsperado": "assets/kits/rusty/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · snare (snare)",
+   "arquivoEsperado": "assets/kits/rusty/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · tom14 (tom1)",
+   "arquivoEsperado": "assets/kits/rusty/tom1-tom14@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · tom15 (tom2)",
+   "arquivoEsperado": "assets/kits/rusty/tom2-tom15@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · tom18 (tom3)",
+   "arquivoEsperado": "assets/kits/rusty/tom3-tom18@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · tom22 (floor)",
+   "arquivoEsperado": "assets/kits/rusty/floor-tom22@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/rusty/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · crash17 (crash1)",
+   "arquivoEsperado": "assets/kits/rusty/crash1-crash17@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · crash-sizzle17 (crash2)",
+   "arquivoEsperado": "assets/kits/rusty/crash2-crash-sizzle17@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · ride22 (ride)",
+   "arquivoEsperado": "assets/kits/rusty/ride-ride22@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · ride-sizzle19 (ride2)",
+   "arquivoEsperado": "assets/kits/rusty/ride2-ride-sizzle19@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · china18 (china)",
+   "arquivoEsperado": "assets/kits/rusty/china-china18@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "rusty · stack (ride2)",
+   "arquivoEsperado": "assets/kits/rusty/ride2-stack@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · kick (kick)",
+   "arquivoEsperado": "assets/kits/unruly/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · snare (snare)",
+   "arquivoEsperado": "assets/kits/unruly/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · tom-high (tom1)",
+   "arquivoEsperado": "assets/kits/unruly/tom1-tom-high@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · floor (floor)",
+   "arquivoEsperado": "assets/kits/unruly/floor-floor@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/unruly/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/unruly/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · ride (ride)",
+   "arquivoEsperado": "assets/kits/unruly/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "unruly · woodblock (cowbell)",
+   "arquivoEsperado": "assets/kits/unruly/cowbell-woodblock@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · kick (kick)",
+   "arquivoEsperado": "assets/kits/jazz/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · snare (snare)",
+   "arquivoEsperado": "assets/kits/jazz/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/jazz/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · floor (floor)",
+   "arquivoEsperado": "assets/kits/jazz/floor-floor@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/jazz/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/jazz/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · ride (ride)",
+   "arquivoEsperado": "assets/kits/jazz/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "jazz · flat-ride (ride2)",
+   "arquivoEsperado": "assets/kits/jazz/ride2-flat-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · kick (kick)",
+   "arquivoEsperado": "assets/kits/brushes/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · kick-cajon (kick2)",
+   "arquivoEsperado": "assets/kits/brushes/kick2-kick-cajon@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · snare (snare)",
+   "arquivoEsperado": "assets/kits/brushes/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · tom8 (tom4)",
+   "arquivoEsperado": "assets/kits/brushes/tom4-tom8@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · tom10 (tom1)",
+   "arquivoEsperado": "assets/kits/brushes/tom1-tom10@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · tom12 (tom2)",
+   "arquivoEsperado": "assets/kits/brushes/tom2-tom12@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · tom13 (tom3)",
+   "arquivoEsperado": "assets/kits/brushes/tom3-tom13@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · tom16 (floor)",
+   "arquivoEsperado": "assets/kits/brushes/floor-tom16@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/brushes/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · crash (crash1)",
+   "arquivoEsperado": "assets/kits/brushes/crash1-crash@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · crash-broken (crash2)",
+   "arquivoEsperado": "assets/kits/brushes/crash2-crash-broken@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · ride (ride)",
+   "arquivoEsperado": "assets/kits/brushes/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · splash (splash)",
+   "arquivoEsperado": "assets/kits/brushes/splash-splash@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · splash-broken (splash2)",
+   "arquivoEsperado": "assets/kits/brushes/splash2-splash-broken@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "brushes · china (china)",
+   "arquivoEsperado": "assets/kits/brushes/china-china@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · kick (kick)",
+   "arquivoEsperado": "assets/kits/metal/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · snare (snare)",
+   "arquivoEsperado": "assets/kits/metal/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/metal/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · tom2 (tom2)",
+   "arquivoEsperado": "assets/kits/metal/tom2-tom2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · floor1 (tom3)",
+   "arquivoEsperado": "assets/kits/metal/tom3-floor1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · floor2 (floor)",
+   "arquivoEsperado": "assets/kits/metal/floor-floor2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/metal/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/metal/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/metal/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · ride (ride)",
+   "arquivoEsperado": "assets/kits/metal/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · splash1 (splash)",
+   "arquivoEsperado": "assets/kits/metal/splash-splash1@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · china1 (china)",
+   "arquivoEsperado": "assets/kits/metal/china-china1@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · crash3 (crash3)",
+   "arquivoEsperado": "assets/kits/metal/crash3-crash3@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · china2 (china2)",
+   "arquivoEsperado": "assets/kits/metal/china2-china2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "metal · splash2 (splash2)",
+   "arquivoEsperado": "assets/kits/metal/splash2-splash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · kick-r (kick)",
+   "arquivoEsperado": "assets/kits/extreme/kick-kick-r@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · snare (snare)",
+   "arquivoEsperado": "assets/kits/extreme/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/extreme/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · tom2 (tom2)",
+   "arquivoEsperado": "assets/kits/extreme/tom2-tom2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · tom3 (tom3)",
+   "arquivoEsperado": "assets/kits/extreme/tom3-tom3@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · floor (floor)",
+   "arquivoEsperado": "assets/kits/extreme/floor-floor@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/extreme/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/extreme/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/extreme/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · ride (ride)",
+   "arquivoEsperado": "assets/kits/extreme/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · china-18 (china)",
+   "arquivoEsperado": "assets/kits/extreme/china-china-18@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · kick-l (kick2)",
+   "arquivoEsperado": "assets/kits/extreme/kick2-kick-l@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · china-10 (china2)",
+   "arquivoEsperado": "assets/kits/extreme/china2-china-10@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · china-8 (china2)",
+   "arquivoEsperado": "assets/kits/extreme/china2-china-8@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "extreme · zilbel (china2)",
+   "arquivoEsperado": "assets/kits/extreme/china2-zilbel@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · kick (kick)",
+   "arquivoEsperado": "assets/kits/naked/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · snare1 (snare)",
+   "arquivoEsperado": "assets/kits/naked/snare-snare1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · snare2 (snare)",
+   "arquivoEsperado": "assets/kits/naked/snare-snare2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · tom10 (tom1)",
+   "arquivoEsperado": "assets/kits/naked/tom1-tom10@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · tom12 (tom2)",
+   "arquivoEsperado": "assets/kits/naked/tom2-tom12@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · tom13 (tom3)",
+   "arquivoEsperado": "assets/kits/naked/tom3-tom13@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · tom14 (tom4)",
+   "arquivoEsperado": "assets/kits/naked/tom4-tom14@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · tom16 (floor)",
+   "arquivoEsperado": "assets/kits/naked/floor-tom16@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/naked/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · ride (ride)",
+   "arquivoEsperado": "assets/kits/naked/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/naked/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/naked/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · splash1 (splash)",
+   "arquivoEsperado": "assets/kits/naked/splash-splash1@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · splash2 (splash2)",
+   "arquivoEsperado": "assets/kits/naked/splash2-splash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · china1 (china)",
+   "arquivoEsperado": "assets/kits/naked/china-china1@2x.png",
+   "motivo": "sem posicao canonica na cena v1 (splash/china/cowbell/tambourine)",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "naked · china2 (china2)",
+   "arquivoEsperado": "assets/kits/naked/china2-china2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · kick (kick)",
+   "arquivoEsperado": "assets/kits/vintage/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · snare (snare)",
+   "arquivoEsperado": "assets/kits/vintage/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · tom-high (tom1)",
+   "arquivoEsperado": "assets/kits/vintage/tom1-tom-high@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · tom-mid (tom2)",
+   "arquivoEsperado": "assets/kits/vintage/tom2-tom-mid@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · tom-low (floor)",
+   "arquivoEsperado": "assets/kits/vintage/floor-tom-low@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "vintage · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/vintage/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · kick (kick)",
+   "arquivoEsperado": "assets/kits/garage/kick-kick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · snare (snare)",
+   "arquivoEsperado": "assets/kits/garage/snare-snare@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · tom1 (tom1)",
+   "arquivoEsperado": "assets/kits/garage/tom1-tom1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · floor2 (floor)",
+   "arquivoEsperado": "assets/kits/garage/floor-floor2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · hihat (hihat)",
+   "arquivoEsperado": "assets/kits/garage/hihat-hihat-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · crash1 (crash1)",
+   "arquivoEsperado": "assets/kits/garage/crash1-crash1@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · crash2 (crash2)",
+   "arquivoEsperado": "assets/kits/garage/crash2-crash2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "garage · ride (ride)",
+   "arquivoEsperado": "assets/kits/garage/ride-ride@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · ash-10x6 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/ash-10x6@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · steel-12x5 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/steel-12x5@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · maple-14x5 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/maple-14x5@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · maple-14x65 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/maple-14x65@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · aluminum-14x8 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/aluminum-14x8@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · birch-14x8 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/birch-14x8@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · birch-prep-18x16 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/birch-prep-18x16@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · poplar-20x6 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/poplar-20x6@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · sympathy-80s (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/sympathy-80s@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · sympathy-60s (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/sympathy-60s@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · birch-13x9 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/birch-13x9@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · mystery-14x5 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/mystery-14x5@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · sapele-16x7 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/sapele-16x7@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · alder-20x12 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/alder-20x12@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · mahogany-22x5 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/mahogany-22x5@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · birch-prep-22x14 (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/birch-prep-22x14@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · ziggurat (snare)",
+   "arquivoEsperado": "assets/biblioteca/frankensnare/ziggurat@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · claps (percussao)",
+   "arquivoEsperado": "assets/percussao/claps@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · guitar-chiks (percussao)",
+   "arquivoEsperado": "assets/percussao/guitar-chiks@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "frankensnare · tambourine (percussao)",
+   "arquivoEsperado": "assets/percussao/tambourine@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "hat-with-the-phat · hihat-20 (hihat)",
+   "arquivoEsperado": "assets/biblioteca/hat-phat/hihat-20-{topo,baixo}@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · cajon (percussao)",
+   "arquivoEsperado": "assets/percussao/cajon@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · quinto (percussao)",
+   "arquivoEsperado": "assets/percussao/quinto@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · conga (percussao)",
+   "arquivoEsperado": "assets/percussao/conga@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · tumba (percussao)",
+   "arquivoEsperado": "assets/percussao/tumba@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · bongo-macho (percussao)",
+   "arquivoEsperado": "assets/percussao/bongo-macho@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · bongo-hembra (percussao)",
+   "arquivoEsperado": "assets/percussao/bongo-hembra@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · cowbell (percussao)",
+   "arquivoEsperado": "assets/percussao/cowbell@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · cowbell-2 (percussao)",
+   "arquivoEsperado": "assets/percussao/cowbell-2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · agogo (percussao)",
+   "arquivoEsperado": "assets/percussao/agogo@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · maracas (percussao)",
+   "arquivoEsperado": "assets/percussao/maracas@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · claves (percussao)",
+   "arquivoEsperado": "assets/percussao/claves@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · claves-2 (percussao)",
+   "arquivoEsperado": "assets/percussao/claves-2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · woodblock-grave (percussao)",
+   "arquivoEsperado": "assets/percussao/woodblock-grave@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · woodblock-agudo (percussao)",
+   "arquivoEsperado": "assets/percussao/woodblock-agudo@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · cabasa (percussao)",
+   "arquivoEsperado": "assets/percussao/cabasa@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · guiro-curto (percussao)",
+   "arquivoEsperado": "assets/percussao/guiro-curto@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · guiro-medio (percussao)",
+   "arquivoEsperado": "assets/percussao/guiro-medio@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · guiro-longo (percussao)",
+   "arquivoEsperado": "assets/percussao/guiro-longo@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · guiro-hit (percussao)",
+   "arquivoEsperado": "assets/percussao/guiro-hit@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · shaker (percussao)",
+   "arquivoEsperado": "assets/percussao/shaker@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · shaker-pequeno (percussao)",
+   "arquivoEsperado": "assets/percussao/shaker-pequeno@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · tambourine-meia-lua (percussao)",
+   "arquivoEsperado": "assets/percussao/tambourine-meia-lua@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · tambourine-2 (percussao)",
+   "arquivoEsperado": "assets/percussao/tambourine-2@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · triangulo (percussao)",
+   "arquivoEsperado": "assets/percussao/triangulo@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · castanholas (percussao)",
+   "arquivoEsperado": "assets/percussao/castanholas@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · darbuka (percussao)",
+   "arquivoEsperado": "assets/percussao/darbuka@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · darbuka-freepats (percussao)",
+   "arquivoEsperado": "assets/percussao/darbuka-freepats@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · frame-drum (percussao)",
+   "arquivoEsperado": "assets/percussao/frame-drum@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · frame-drum-pequeno (percussao)",
+   "arquivoEsperado": "assets/percussao/frame-drum-pequeno@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · ocean-drum (percussao)",
+   "arquivoEsperado": "assets/percussao/ocean-drum@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · brake-drum (percussao)",
+   "arquivoEsperado": "assets/percussao/brake-drum@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · mark-tree (percussao)",
+   "arquivoEsperado": "assets/percussao/mark-tree@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · bell-tree (percussao)",
+   "arquivoEsperado": "assets/percussao/bell-tree@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · finger-cymbals (percussao)",
+   "arquivoEsperado": "assets/percussao/finger-cymbals@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · vibraslap (percussao)",
+   "arquivoEsperado": "assets/percussao/vibraslap@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · flexatone (percussao)",
+   "arquivoEsperado": "assets/percussao/flexatone@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · ratchet (percussao)",
+   "arquivoEsperado": "assets/percussao/ratchet@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · slapstick (percussao)",
+   "arquivoEsperado": "assets/percussao/slapstick@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · sleigh-bells (percussao)",
+   "arquivoEsperado": "assets/percussao/sleigh-bells@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · palmas (percussao)",
+   "arquivoEsperado": "assets/percussao/palmas@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · cajon-flamenco (percussao)",
+   "arquivoEsperado": "assets/percussao/cajon-flamenco@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · egg-shaker (percussao)",
+   "arquivoEsperado": "assets/percussao/egg-shaker@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · hand-clap (percussao)",
+   "arquivoEsperado": "assets/percussao/hand-clap@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "percussao · tambourine-freepats (percussao)",
+   "arquivoEsperado": "assets/percussao/tambourine-freepats@2x.png",
+   "motivo": "aguardando render holdout no padrao visual novo",
+   "dependeDe": "frente visual aprovar iluminacao/pratos/cenarios + fila de render"
+  },
+  {
+   "nome": "fundo · Seco",
+   "arquivoEsperado": "assets/bg/sala-seco@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Seco",
+   "arquivoEsperado": "assets/fg/sala-seco@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Garagem",
+   "arquivoEsperado": "assets/bg/sala-garagem@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Garagem",
+   "arquivoEsperado": "assets/fg/sala-garagem@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Estudio Pequeno",
+   "arquivoEsperado": "assets/bg/sala-estudio-pequeno@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Estudio Pequeno",
+   "arquivoEsperado": "assets/fg/sala-estudio-pequeno@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Estudio Principal",
+   "arquivoEsperado": "assets/bg/sala-estudio-principal@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Estudio Principal",
+   "arquivoEsperado": "assets/fg/sala-estudio-principal@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Clube",
+   "arquivoEsperado": "assets/bg/sala-clube@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Clube",
+   "arquivoEsperado": "assets/fg/sala-clube@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Sala Grande",
+   "arquivoEsperado": "assets/bg/sala-sala-grande@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Sala Grande",
+   "arquivoEsperado": "assets/fg/sala-sala-grande@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Igreja",
+   "arquivoEsperado": "assets/bg/sala-igreja@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Igreja",
+   "arquivoEsperado": "assets/fg/sala-igreja@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "fundo · Estadio",
+   "arquivoEsperado": "assets/bg/sala-estadio@2x.jpg",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "foreground · Estadio",
+   "arquivoEsperado": "assets/fg/sala-estadio@2x.png",
+   "motivo": "sem render de sala sem kit / hardware frontal no padrao novo",
+   "dependeDe": "frente visual (cenarios) aprovar + fila de render"
+  },
+  {
+   "nome": "arena x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "arena x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites arena + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "rusty x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites rusty + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "unruly x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites unruly + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "jazz x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites jazz + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "brushes x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites brushes + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "metal x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites metal + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "extreme x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites extreme + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "naked x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites naked + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "vintage x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites vintage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x seco",
+   "arquivoEsperado": "composicao bg/fg sala-seco + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x garagem",
+   "arquivoEsperado": "composicao bg/fg sala-garagem + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x estudio-pequeno",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-pequeno + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x estudio-principal",
+   "arquivoEsperado": "composicao bg/fg sala-estudio-principal + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x clube",
+   "arquivoEsperado": "composicao bg/fg sala-clube + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x igreja",
+   "arquivoEsperado": "composicao bg/fg sala-igreja + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  },
+  {
+   "nome": "garage x estadio",
+   "arquivoEsperado": "composicao bg/fg sala-estadio + sprites garage + grade",
+   "motivo": "cruzamento sem render; resolve com bg+fg+grade, nao com 70 renders",
+   "dependeDe": "bg/fg da sala + sprites do kit no padrao novo"
+  }
+ ]
+}

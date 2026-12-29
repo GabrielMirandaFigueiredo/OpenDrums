@@ -1,0 +1,589 @@
+{
+ "schema": 2,
+ "atualizado": "2026-12-28 23:07 -03 (melhorias aprovadas por Gabriel; frente visual em paralelo)",
+ "canvas1x": [
+  1280,
+  720
+ ],
+ "masterScale": 2,
+ "nota": "Posicoes/pivos em fracao do canvas da cena (1280x720 @1x), a medir na cena v2 aprovada. z = ordem de desenho (maior = mais a frente) e prioridade de hit-test.",
+ "padraoVisual": {
+  "status": "AGUARDANDO frente visual aprovar iluminacao/pratos/cenarios — nao renderizar lote final antes",
+  "referenciasAprovadas": [
+   "aprovado/cena-sala-grande-v1-2026-12-28.png",
+   "aprovado/kits-pratos-v1-lancamento-2026-12-28.png",
+   "aprovado/mics-c414-sm57-2026-12-28.png",
+   "aprovado/logo-bumbo-2026-12-28.png"
+  ],
+  "regra": "sprite final = holdout na cena nova aprovada, master 2x; recorte geometrico atual e placeholder nomeado, nunca asset final",
+  "filaRender": "unica e da frente visual; este pipeline so entra com --lock livre (export_sprites.py recusa se ocupado)"
+ },
+ "limiares": {
+  "alfaHit": 0.35,
+  "alfaRecorte": 90,
+  "pisoRuidoAlfa": 16,
+  "alfaMaximoMinimo": 200,
+  "coberturaAlfaMin": 0.02,
+  "coberturaAlfaMax": 0.98,
+  "semiTransparenteAvisoPct": 35,
+  "escalaTamanhoRealAviso": [
+   0.5,
+   1.6
+  ],
+  "orcamentoAssetsMB": 45
+ },
+ "convencaoNomes": {
+  "peca": "assets/kits/<kit>/<slot>-<peca>@2x.png  ex.: assets/kits/rusty/floor-tom22@2x.png",
+  "hihat": "assets/kits/<kit>/hihat-<peca>-topo@2x.png e -baixo@2x.png (sprites separados, abertura CC)",
+  "frankensnare": "assets/biblioteca/frankensnare/<peca>@2x.png (17 trocaveis; extras claps/guitar-chiks/tambourine vao p/ percussao)",
+  "hat": "assets/biblioteca/hat-phat/hihat-20-topo@2x.png e hihat-20-baixo@2x.png (20 pol; variacao down reusa o mesmo sprite)",
+  "fundo": "assets/bg/sala-<sala>@2x.jpg (sem kit, sem hardware do kit)",
+  "foreground": "assets/fg/sala-<sala>@2x.png (alfa; estantes/mics/banquinho/pedais na frente das pecas)",
+  "percussao": "assets/percussao/<instrumento>@2x.png",
+  "placeholder": "sem render final = entrada nomeada em placeholders.json (validate.py --inventario); nunca imagem inventada nem sprite de outra peca disfarcado"
+ },
+ "camadas": {
+  "foreground": "hardware que fica na frente das pecas: estantes/mics que cruzam pratos, banquinho, pedal do bumbo, pedal do chimbal, baquetas/toalha",
+  "fundo": "sala + palco + plateia/cenario, SEM kit e sem hardware do kit",
+  "pecas": "sprites recortados por slot, ordenados por z",
+  "sombra": "blob de contato gerado do alfa do sprite (multiply), sob cada peca"
+ },
+ "slots": [
+  {
+   "animacao": "batedor",
+   "diametroCanonicoPol": 22,
+   "familia": "kick",
+   "id": "kick",
+   "objetosV1": [
+    "Bumbo",
+    "BatedorFeltro",
+    "BatedorHaste"
+   ],
+   "strip": 0,
+   "z": 30,
+   "objetosV2": [],
+   "zonasRaioNormalizado": [],
+   "zonas": []
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 14,
+   "familia": "snare",
+   "id": "snare",
+   "objetosV1": [
+    "Caixa"
+   ],
+   "strip": 1,
+   "z": 60,
+   "zonas": [
+    "centro",
+    "borda",
+    "aro"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.62,
+    0.88
+   ]
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 10,
+   "familia": "tom",
+   "id": "tom1",
+   "objetosV1": [
+    "Tom1"
+   ],
+   "strip": 2,
+   "z": 40,
+   "zonas": [
+    "centro",
+    "aro"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": []
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 12,
+   "familia": "tom",
+   "id": "tom2",
+   "objetosV1": [
+    "Tom2"
+   ],
+   "strip": 3,
+   "z": 40,
+   "zonas": [
+    "centro",
+    "aro"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": []
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 13,
+   "familia": "tom",
+   "id": "tom3",
+   "nota": "Na cena v1 (Studio) nao ha tom3 suspenso: Surdo1 ocupa esta posicao visual; confirmar mapeamento na v2.",
+   "objetosV1": [
+    "Surdo1"
+   ],
+   "strip": 4,
+   "z": 45,
+   "zonas": [
+    "centro",
+    "aro"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": []
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 16,
+   "familia": "tom",
+   "id": "floor",
+   "objetosV1": [
+    "Surdo2"
+   ],
+   "strip": 5,
+   "z": 50,
+   "zonas": [
+    "centro",
+    "aro"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": []
+  },
+  {
+   "animacao": "abertura-cc",
+   "diametroCanonicoPol": 14,
+   "familia": "hihat",
+   "id": "hihat",
+   "nota": "Topo e baixo sao sprites separados; abertura = translacao vertical do topo (CC continuo), pedal no foreground.",
+   "objetosV1": [
+    "ChimbalTopo",
+    "ChimbalBaixo"
+   ],
+   "sprites": [
+    "topo",
+    "baixo"
+   ],
+   "strip": 6,
+   "z": 55,
+   "zonas": [
+    "cupula",
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 16,
+   "familia": "cymbal",
+   "id": "crash1",
+   "objetosV1": [
+    "CrashEsq"
+   ],
+   "strip": 7,
+   "z": 20,
+   "zonas": [
+    "cupula",
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 18,
+   "familia": "cymbal",
+   "id": "crash2",
+   "objetosV1": [
+    "CrashDir"
+   ],
+   "strip": 8,
+   "z": 20,
+   "zonas": [
+    "cupula",
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 20,
+   "familia": "cymbal",
+   "id": "ride",
+   "objetosV1": [
+    "Ride"
+   ],
+   "strip": 9,
+   "z": 35,
+   "zonas": [
+    "cupula",
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 10,
+   "familia": "cymbal",
+   "id": "splash",
+   "nota": "Sem posicao na cena v1; posicao canonica a modelar na v2 (centro, entre tons e crash2) ou slot so aparece em kits com splash.",
+   "objetosV1": [],
+   "strip": 10,
+   "z": 25,
+   "zonas": [
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.85
+   ]
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 18,
+   "familia": "cymbal",
+   "id": "china",
+   "nota": "Sem posicao na cena v1; posicao canonica a modelar na v2 (extrema direita, atras do ride).",
+   "objetosV1": [],
+   "strip": 11,
+   "z": 15,
+   "zonas": [
+    "corpo",
+    "borda"
+   ],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.85
+   ]
+  },
+  {
+   "animacao": "pulso",
+   "diametroCanonicoPol": 6,
+   "familia": "perc",
+   "id": "cowbell",
+   "nota": "Montado sobre o bumbo/entre tons na v2; kits sem cowbell nao mostram a peca (strip apagada no mixer).",
+   "objetosV1": [],
+   "strip": 12,
+   "z": 48,
+   "objetosV2": [],
+   "zonasRaioNormalizado": [],
+   "zonas": []
+  },
+  {
+   "animacao": "balanco",
+   "diametroCanonicoPol": 10,
+   "familia": "perc",
+   "id": "tambourine",
+   "nota": "Montado junto ao chimbal na v2; idem cowbell.",
+   "objetosV1": [],
+   "strip": 13,
+   "z": 52,
+   "objetosV2": [],
+   "zonasRaioNormalizado": [],
+   "zonas": []
+  }
+ ],
+ "posicoesExtra": [
+  {
+   "id": "kick2",
+   "nota": "Arena/Extreme: segundo bumbo a esquerda; mesma strip, choke proprio.",
+   "stripCompartilhada": "kick",
+   "z": 28,
+   "strip": 0,
+   "familia": "kick",
+   "diametroCanonicoPol": 22,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": []
+  },
+  {
+   "id": "tom4",
+   "nota": "Rusty/Brushes/Naked: tom/surdo adicional a direita.",
+   "stripCompartilhada": "floor",
+   "z": 46,
+   "strip": 5,
+   "familia": "tom",
+   "diametroCanonicoPol": 14,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.75
+   ]
+  },
+  {
+   "id": "crash3",
+   "nota": "Metal: terceiro crash.",
+   "stripCompartilhada": "crash2",
+   "z": 19,
+   "strip": 8,
+   "familia": "cymbal",
+   "diametroCanonicoPol": 18,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "id": "china2",
+   "nota": "Metal/Naked/Extreme: segunda china (incl. 8\"/10\" e zilbel como peca de efeito).",
+   "stripCompartilhada": "china",
+   "z": 14,
+   "strip": 11,
+   "familia": "cymbal",
+   "diametroCanonicoPol": 18,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "id": "splash2",
+   "nota": "Naked/Extreme/Metal: segundo splash/efeito.",
+   "stripCompartilhada": "splash",
+   "z": 24,
+   "strip": 10,
+   "familia": "cymbal",
+   "diametroCanonicoPol": 10,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  },
+  {
+   "id": "ride2",
+   "nota": "Arena: segundo ride; Rusty: sizzle ride/stack entram aqui ou como troca no ride.",
+   "stripCompartilhada": "ride",
+   "z": 34,
+   "strip": 9,
+   "familia": "cymbal",
+   "diametroCanonicoPol": 20,
+   "objetosV1": [],
+   "objetosV2": [],
+   "zonasRaioNormalizado": [
+    0.28,
+    0.85
+   ]
+  }
+ ],
+ "kits": [
+  {
+   "id": "studio",
+   "pack": "packs/studio-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-studio.jpg",
+   "previewBlender": "blender/preview-sala-grande-v2.png"
+  },
+  {
+   "id": "arena",
+   "pack": "packs/arena-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-arena.jpg",
+   "previewBlender": "blender/kits/preview-kit-arena.png"
+  },
+  {
+   "id": "rusty",
+   "pack": "packs/rusty-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-rusty.jpg",
+   "previewBlender": "blender/kits/preview-kit-rusty.png"
+  },
+  {
+   "id": "unruly",
+   "pack": "packs/unruly-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-unruly.jpg",
+   "previewBlender": "blender/kits/preview-kit-unruly.png"
+  },
+  {
+   "id": "jazz",
+   "pack": "packs/jazz-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-jazz.jpg",
+   "previewBlender": "blender/kits/preview-kit-jazz.png"
+  },
+  {
+   "id": "brushes",
+   "pack": "packs/brushes-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-brushes.jpg",
+   "previewBlender": "blender/kits/preview-kit-brushes.png"
+  },
+  {
+   "id": "metal",
+   "pack": "packs/metal-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-metal.jpg",
+   "previewBlender": "blender/kits/preview-kit-metal.png"
+  },
+  {
+   "id": "extreme",
+   "pack": "packs/extreme-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-extreme.jpg",
+   "previewBlender": "blender/kits/preview-kit-extreme.png"
+  },
+  {
+   "id": "naked",
+   "pack": "packs/naked-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-naked.jpg",
+   "previewBlender": "blender/kits/preview-kit-naked.png"
+  },
+  {
+   "id": "vintage",
+   "pack": "packs/vintage-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-vintage.jpg",
+   "previewBlender": "blender/kits/preview-kit-vintage.png"
+  },
+  {
+   "id": "garage",
+   "pack": "packs/garage-kit/kit.json",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/kit-garage.jpg",
+   "previewBlender": "blender/kits/preview-kit-garage.png"
+  }
+ ],
+ "bibliotecas": [
+  {
+   "id": "frankensnare",
+   "pack": "packs/frankensnare/kit.json",
+   "slot": "snare",
+   "pecasTrocaveis": 17,
+   "extrasPercussao": [
+    "claps",
+    "guitar-chiks",
+    "tambourine"
+   ]
+  },
+  {
+   "id": "hat-with-the-phat",
+   "pack": "packs/hat-with-the-phat/kit.json",
+   "slot": "hihat",
+   "diametroPol": 20,
+   "sprites": [
+    "hihat-20-topo",
+    "hihat-20-baixo"
+   ],
+   "reusaSprite": [
+    "hihat-20-down"
+   ]
+  }
+ ],
+ "salas": [
+  {
+   "id": "seco",
+   "nome": "Seco",
+   "fundo": "assets/bg/sala-seco@2x.jpg",
+   "foreground": "assets/fg/sala-seco@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-seco.jpg",
+   "previewBlender": "blender/salas/preview-sala-seco.png",
+   "familiaLuz": "estudio-neutro"
+  },
+  {
+   "id": "garagem",
+   "nome": "Garagem",
+   "fundo": "assets/bg/sala-garagem@2x.jpg",
+   "foreground": "assets/fg/sala-garagem@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-garagem.jpg",
+   "previewBlender": "blender/salas/preview-sala-garagem.png",
+   "familiaLuz": "palco-quente"
+  },
+  {
+   "id": "estudio-pequeno",
+   "nome": "Estudio Pequeno",
+   "fundo": "assets/bg/sala-estudio-pequeno@2x.jpg",
+   "foreground": "assets/fg/sala-estudio-pequeno@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-estudio-pequeno.jpg",
+   "previewBlender": "blender/salas/preview-sala-estudio-pequeno.png",
+   "familiaLuz": "estudio-neutro"
+  },
+  {
+   "id": "estudio-principal",
+   "nome": "Estudio Principal",
+   "fundo": "assets/bg/sala-estudio-principal@2x.jpg",
+   "foreground": "assets/fg/sala-estudio-principal@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-estudio-principal.jpg",
+   "previewBlender": "blender/salas/preview-sala-estudio-principal.png",
+   "familiaLuz": "palco-quente"
+  },
+  {
+   "id": "clube",
+   "nome": "Clube",
+   "fundo": "assets/bg/sala-clube@2x.jpg",
+   "foreground": "assets/fg/sala-clube@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-clube.jpg",
+   "previewBlender": "blender/salas/preview-sala-clube.png",
+   "familiaLuz": "palco-quente"
+  },
+  {
+   "id": "sala-grande",
+   "nome": "Sala Grande",
+   "fundo": "assets/bg/sala-sala-grande@2x.jpg",
+   "foreground": "assets/fg/sala-sala-grande@2x.png",
+   "cenaInterface1x": null,
+   "previewBlender": "blender/preview-sala-grande-v2.png",
+   "familiaLuz": "palco-quente"
+  },
+  {
+   "id": "igreja",
+   "nome": "Igreja",
+   "fundo": "assets/bg/sala-igreja@2x.jpg",
+   "foreground": "assets/fg/sala-igreja@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-igreja.jpg",
+   "previewBlender": "blender/salas/preview-sala-igreja.png",
+   "familiaLuz": "palco-quente"
+  },
+  {
+   "id": "estadio",
+   "nome": "Estadio",
+   "fundo": "assets/bg/sala-estadio@2x.jpg",
+   "foreground": "assets/fg/sala-estadio@2x.png",
+   "cenaInterface1x": "interface/assets/kit-real/cenas/sala-estadio.jpg",
+   "previewBlender": "blender/salas/preview-sala-estadio.png",
+   "familiaLuz": "noite-fria"
+  }
+ ],
+ "notaSalas": "Peca renderizada 1x sob a luz da Sala Grande + grade de cor por sala em codigo (familiaLuz so vira 3 renders se Gabriel decidir vendo; SPRITES-HITTEST.md §1). Kit x sala NAO sao 88 renders: 8 bg + 8 fg + sprites compoem as 88 combinacoes.",
+ "doadoras": {
+  "regra": "troca de peca so dentro da familia do slot; toda peca de kit e doadora potencial p/ o mesmo slot em outro kit (pool contado no inventario)",
+  "vintageCrashRide": {
+   "estado": "PROPOSTA nao aprovada/embutida",
+   "principal": "Unruly crash1 16pol + ride 20pol",
+   "alternativas": [
+    "Rusty crash-sizzle17 + ride-sizzle19",
+    "Brushes crash/ride"
+   ],
+   "sprite": "reusa sprite da peca doadora com grade do Vintage; nao renderizar copia sem decisao de Gabriel"
+  },
+  "interfaceSnareVariantes": [
+   "arena",
+   "vintage",
+   "garage",
+   "naked",
+   "metal",
+   "jazz"
+  ],
+  "notaInterface": "variantes de caixa atuais sao recorte geometrico placeholder; Frankensnare e Hat ainda sem sprite"
+ }
+}

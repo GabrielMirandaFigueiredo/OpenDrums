@@ -1,0 +1,738 @@
+// OpenDrums — tela Mixer: console aprovado por Gabriel (v5, 28/12/2026)
+// usando os SPRITES FOTORREALISTAS renderizados em Blender
+// (mixer/sprites-v4, seeds 1-3 = desgaste não padronizado) como
+// faceplate de cada strip — nada de visual vetorial genérico.
+// Placa chumbo escura quente, knobs bege altos com disco colorido e
+// traço radial alinhado, silkscreen densa com escalas, fita crepe
+// rasgada com nome à mão (Caveat, caneta azul) embaixo de cada strip,
+// sem lateral de madeira, logo Yaguareté na barra superior (editor).
+// Função mantida: 18 knobs/strip (TRIM menor; DYNAMICS 2x2 + ON/FAST;
+// EQ 4 bandas concêntrico anel=Hz centro=dB, Q nos médios, BELL HF/LF;
+// SENDS REV/COMP em seção separada do PAN; MUTE/SOLO; caixa OUT com
+// popup checklist das 25 rotas; fader longo com taper de console e
+// medidores LEVEL/GR ao lado). 16 canais + buses Comp/Reverb/Master
+// fixos à direita, estes como strips completas iguais às aprovadas,
+// com contorno dourado. Sem marca de terceiros.
+//
+// Como funciona: o sprite aprovado é o fundo; por cima, só o que é
+// dinâmico é redesenhado na mesma linguagem do render — disco do knob
+// + traço na posição real do parâmetro, LED dos botões, texto da caixa
+// OUT, cap do fader, segmentos dos medidores e a fita crepe. Os
+// controles JUCE invisíveis ficam mapeados nas coordenadas do render
+// (mundo Blender: placa 0,96 x 9,6, origem no centro).
+#pragma once
+
+#include "PluginProcessor.h"
+#include "BinaryData.h"
+
+namespace odproc {
+namespace mixerdetail {
+
+inline juce::String U(const char* s) { return juce::String::fromUTF8(s); }
+
+// ---- assets embutidos (sprites aprovados + fonte da fita) ----
+inline const void* assetData(const char* filename, int& size) {
+    for (int i = 0; i < BinaryData::namedResourceListSize; ++i)
+        if (juce::String(BinaryData::originalFilenames[i]) == filename)
+            return BinaryData::getNamedResource(
+                BinaryData::namedResourceList[i], size);
+    size = 0;
+    return nullptr;
+}
+inline juce::Image stripSprite(int seed) {
+    static juce::Image cache[3];
+    const int idx = ((seed % 3) + 3) % 3;
+    if (!cache[idx].isValid()) {
+        int size = 0;
+        const auto name =
+            "strip-v5-seed" + juce::String(idx + 1) + ".png";
+        if (auto* data = assetData(name.toRawUTF8(), size))
+            cache[idx] = juce::ImageCache::getFromMemory(data, size_t(size));
+    }
+    return cache[idx];
+}
+inline juce::Font tapeFont(float height) {
+    static juce::Typeface::Ptr face;
+    if (face == nullptr) {
+        int size = 0;
+        if (auto* data = assetData("Caveat-Bold.ttf", size))
+            face = juce::Typeface::createSystemTypefaceFor(data, size_t(size));
+    }
+    if (face != nullptr)
+        return juce::Font(juce::FontOptions(face).withHeight(height));
+    return juce::Font(juce::FontOptions(height).withStyle("Bold Italic"));
+}
+
+// Coordenadas do render aprovado (strip_ssl_v4.py) -> retângulo local.
+inline juce::Rectangle<int> worldRect(juce::Rectangle<int> strip, float cx,
+                                      float cy, float w, float h) {
+    const float sx = float(strip.getWidth()) / 0.96f;
+    const float sy = float(strip.getHeight()) / 9.6f;
+    return {strip.getX() + int((cx - w / 2.0f + 0.48f) * sx),
+            strip.getY() + int((4.8f - (cy + h / 2.0f)) * sy),
+            juce::jmax(2, int(w * sx)), juce::jmax(2, int(h * sy))};
+}
+
+// Taper de console do fader (escala impressa no sprite):
+// +6 / 0 / -5 / -10 / -20 / -40 / -inf em sextos do curso.
+inline float faderDbToFrac(float db) { // 0 = topo, 1 = fundo
+    static constexpr float pts[][2] = {{6, 0}, {0, 1.0f / 6}, {-5, 2.0f / 6},
+                                       {-10, 3.0f / 6}, {-20, 4.0f / 6},
+                                       {-40, 5.0f / 6}, {-60, 1}};
+    if (db >= 6.0f) return 0.0f;
+    for (int i = 1; i < 7; ++i)
+        if (db >= pts[i][0]) {
+            const float t = (db - pts[i][0]) / (pts[i - 1][0] - pts[i][0]);
+            return pts[i][1] + t * (pts[i - 1][1] - pts[i][1]);
+        }
+    return 1.0f;
+}
+inline float faderFracToDb(float frac) {
+    static constexpr float pts[][2] = {{0, 6}, {1.0f / 6, 0}, {2.0f / 6, -5},
+                                       {3.0f / 6, -10}, {4.0f / 6, -20},
+                                       {5.0f / 6, -40}, {1, -60}};
+    frac = juce::jlimit(0.0f, 1.0f, frac);
+    for (int i = 1; i < 7; ++i)
+        if (frac <= pts[i][0]) {
+            const float t = (frac - pts[i - 1][0]) / (pts[i][0] - pts[i - 1][0]);
+            return pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1]);
+        }
+    return -60.0f;
+}
+
+// LookAndFeel invisível: desenha só o dinâmico sobre o sprite.
+class SpriteLookAndFeel : public juce::LookAndFeel_V4 {
+public:
+    enum class KnobMode { cap, ring, none };
+    KnobMode mode = KnobMode::cap;
+    juce::Colour capColour{0xffa9a093};
+    juce::Colour ledColour{0xff20e050};
+
+    void drawRotarySlider(juce::Graphics& g, int x, int y, int w, int h,
+                          float pos, float, float, juce::Slider&) override {
+        if (mode == KnobMode::none) return;
+        const float side = float(juce::jmin(w, h));
+        auto bounds = juce::Rectangle<float>(side, side)
+                          .withCentre({x + w / 2.0f, y + h / 2.0f});
+        const auto centre = bounds.getCentre();
+        const float radius = side / 2.0f;
+        const float angle =
+            juce::degreesToRadians(-135.0f + 270.0f * pos);
+        const juce::Point<float> dir{std::sin(angle), -std::cos(angle)};
+        if (mode == KnobMode::ring) {
+            // Anel Hz: repinta o anel bege (apaga o traço do render) e
+            // desenha o traço radial na posição real.
+            juce::Path annulus;
+            annulus.setUsingNonZeroWinding(false);
+            annulus.addEllipse(bounds);
+            annulus.addEllipse(bounds.reduced(radius * 0.30f));
+            juce::ColourGradient grad(juce::Colour(0xffc4bba9),
+                                      bounds.getTopLeft(),
+                                      juce::Colour(0xff8d8474),
+                                      bounds.getBottomRight(), false);
+            g.setGradientFill(grad);
+            g.fillPath(annulus);
+            g.setColour(juce::Colour(0xfff6f2e8));
+            g.drawLine({centre + dir * (radius * 0.72f),
+                        centre + dir * (radius * 0.97f)},
+                       juce::jmax(1.4f, radius * 0.09f));
+            return;
+        }
+        // Disco colorido do topo (cor amostrada do render aprovado)
+        // + traço branco radial reto, centro -> borda, alinhado.
+        auto cap = bounds.reduced(radius * 0.06f);
+        juce::ColourGradient grad(capColour.brighter(0.28f),
+                                  cap.getTopLeft(),
+                                  capColour.darker(0.30f),
+                                  cap.getBottomRight(), false);
+        g.setGradientFill(grad);
+        g.fillEllipse(cap);
+        g.setColour(juce::Colour(0x44000000));
+        g.drawEllipse(cap, 0.8f);
+        g.setColour(juce::Colour(0xfff6f2e8));
+        g.drawLine({centre + dir * (radius * 0.10f),
+                    centre + dir * (radius * 0.88f)},
+                   juce::jmax(1.4f, radius * 0.11f));
+    }
+    void drawLinearSlider(juce::Graphics&, int, int, int, int, float,
+                          float, float, juce::Slider::SliderStyle,
+                          juce::Slider&) override {} // cap pintado na strip
+    void drawButtonBackground(juce::Graphics& g, juce::Button& b,
+                              const juce::Colour&, bool, bool) override {
+        // Só o LED: aceso na cor, apagado escuro sobre o LED do render.
+        auto r = b.getLocalBounds().toFloat();
+        const float d = juce::jmax(3.0f, r.getHeight() * 0.30f);
+        auto led = juce::Rectangle<float>(d, d)
+                       .withCentre({r.getX() + r.getWidth() * 0.16f,
+                                    r.getY() + r.getHeight() * 0.30f});
+        if (b.getToggleState()) {
+            g.setColour(ledColour.withAlpha(0.35f));
+            g.fillEllipse(led.expanded(d * 0.55f));
+            g.setColour(ledColour);
+        } else {
+            g.setColour(juce::Colour(0xff23261f));
+        }
+        g.fillEllipse(led);
+    }
+    void drawButtonText(juce::Graphics&, juce::TextButton&, bool,
+                        bool) override {} // rótulo já está no sprite
+};
+
+// Slider do fader com taper de console (mouse casa com o cap pintado).
+class FaderSlider : public juce::Slider {
+public:
+    FaderSlider() {
+        setSliderStyle(juce::Slider::LinearVertical);
+        setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+    }
+    void mouseDown(const juce::MouseEvent& e) override { dragTo(e); }
+    void mouseDrag(const juce::MouseEvent& e) override { dragTo(e); }
+
+private:
+    void dragTo(const juce::MouseEvent& e) {
+        const float frac =
+            float(e.position.y) / float(juce::jmax(1, getHeight()));
+        setValue(faderFracToDb(frac), juce::sendNotificationSync);
+    }
+};
+
+struct KnobCtl {
+    SpriteLookAndFeel lnf;
+    juce::Slider slider;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> att;
+    float cx, cy, diameter;
+    KnobCtl(juce::Component& parent,
+            juce::AudioProcessorValueTreeState& apvts,
+            const std::string& paramId, const juce::String& tooltip,
+            float centreX, float centreY, float diam, juce::Colour cap,
+            SpriteLookAndFeel::KnobMode mode = SpriteLookAndFeel::KnobMode::cap)
+        : cx(centreX), cy(centreY), diameter(diam) {
+        lnf.capColour = cap;
+        lnf.mode = mode;
+        slider.setLookAndFeel(&lnf);
+        slider.setSliderStyle(juce::Slider::RotaryVerticalDrag);
+        slider.setTextBoxStyle(juce::Slider::NoTextBox, false, 0, 0);
+        slider.setTooltip(tooltip);
+        parent.addAndMakeVisible(slider);
+        att = std::make_unique<
+            juce::AudioProcessorValueTreeState::SliderAttachment>(
+            apvts, paramId, slider);
+    }
+    ~KnobCtl() { slider.setLookAndFeel(nullptr); }
+};
+
+struct ToggleCtl {
+    SpriteLookAndFeel lnf;
+    juce::TextButton button;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::ButtonAttachment> att;
+    float cx, cy, w, h;
+    ToggleCtl(juce::Component& parent,
+              juce::AudioProcessorValueTreeState& apvts,
+              const std::string& paramId, const juce::String& tooltip,
+              float centreX, float centreY, float width, float height,
+              juce::Colour led)
+        : cx(centreX), cy(centreY), w(width), h(height) {
+        lnf.ledColour = led;
+        button.setLookAndFeel(&lnf);
+        button.setClickingTogglesState(true);
+        button.setTooltip(tooltip);
+        parent.addAndMakeVisible(button);
+        att = std::make_unique<
+            juce::AudioProcessorValueTreeState::ButtonAttachment>(
+            apvts, paramId, button);
+    }
+    ~ToggleCtl() { button.setLookAndFeel(nullptr); }
+};
+
+// Caixa OUT: popup checklist das 25 rotas (Master + 8 pares + 16 mono).
+class RouteButton : public juce::TextButton {
+public:
+    RouteButton(juce::AudioProcessorValueTreeState& apvts, std::string paramId)
+        : apvts_(apvts), paramId_(std::move(paramId)) {
+        lnf_.mode = SpriteLookAndFeel::KnobMode::none;
+        setLookAndFeel(&lnf_);
+        refreshText();
+        onClick = [this] { showPopup(); };
+    }
+    ~RouteButton() override { setLookAndFeel(nullptr); }
+    void refreshText() {
+        const int mask = maskValue();
+        juce::StringArray parts;
+        if (mask & 1) parts.add("Master");
+        for (int p = 0; p < 8; ++p)
+            if (mask & (1 << (1 + p)))
+                parts.add(juce::String(2 * p + 1) + "/" + juce::String(2 * p + 2));
+        for (int m = 0; m < 16; ++m)
+            if (mask & (1 << (9 + m))) parts.add("m" + juce::String(m + 1));
+        setButtonText("OUT: " + (parts.isEmpty() ? juce::String::fromUTF8("—")
+                                                 : parts.joinIntoString(" + ")));
+        setTooltip(U("Saídas do plugin p/ tracks da DAW (clique p/ escolher)"));
+    }
+
+private:
+    int maskValue() const {
+        if (auto* v = apvts_.getRawParameterValue(paramId_))
+            return int(v->load());
+        return 1;
+    }
+    void showPopup() {
+        juce::PopupMenu menu;
+        const int mask = maskValue();
+        menu.addItem(1, "Master", true, (mask & 1) != 0);
+        menu.addSeparator();
+        for (int p = 0; p < 8; ++p)
+            menu.addItem(2 + p, U("Estéreo ") + juce::String(2 * p + 1) + "/" +
+                                    juce::String(2 * p + 2),
+                         true, (mask & (1 << (1 + p))) != 0);
+        menu.addSeparator();
+        for (int m = 0; m < 16; ++m)
+            menu.addItem(10 + m, "Mono " + juce::String(m + 1), true,
+                         (mask & (1 << (9 + m))) != 0);
+        menu.showMenuAsync(
+            juce::PopupMenu::Options().withTargetComponent(this),
+            [this](int result) {
+                if (result <= 0) return;
+                const int bit = result - 1;
+                const int mask = maskValue() ^ (1 << bit);
+                if (auto* param = apvts_.getParameter(paramId_))
+                    param->setValueNotifyingHost(
+                        param->convertTo0to1(float(mask)));
+                refreshText();
+                if (auto* parent = getParentComponent()) parent->repaint();
+            });
+    }
+    SpriteLookAndFeel lnf_;
+    juce::AudioProcessorValueTreeState& apvts_;
+    std::string paramId_;
+};
+} // namespace mixerdetail
+
+// Uma strip sobre o sprite aprovado (canal ou bus).
+class SpriteStrip : public juce::Component {
+public:
+    enum class Meter { channel, parallel, reverb, master };
+    SpriteStrip(OpenDrumsProcessor& proc, juce::String tapeName, int seed,
+                bool bus, Meter meter, int channel)
+        : processor_(proc), tapeName_(std::move(tapeName)), seed_(seed),
+          bus_(bus), meter_(meter), channel_(channel) {}
+    ~SpriteStrip() override { fader_.setLookAndFeel(nullptr); }
+
+    void addKnob(const std::string& paramId, const juce::String& tooltip,
+                 float cx, float cy, float diameter, juce::Colour cap,
+                 mixerdetail::SpriteLookAndFeel::KnobMode mode =
+                     mixerdetail::SpriteLookAndFeel::KnobMode::cap) {
+        knobs_.push_back(std::make_unique<mixerdetail::KnobCtl>(
+            *this, processor_.apvts, paramId, tooltip, cx, cy, diameter, cap,
+            mode));
+    }
+    void addToggle(const std::string& paramId, const juce::String& tooltip,
+                   float cx, float cy, float w, float h, juce::Colour led) {
+        toggles_.push_back(std::make_unique<mixerdetail::ToggleCtl>(
+            *this, processor_.apvts, paramId, tooltip, cx, cy, w, h, led));
+    }
+    void setRoute(const std::string& paramId) {
+        route_ = std::make_unique<mixerdetail::RouteButton>(processor_.apvts,
+                                                            paramId);
+        addAndMakeVisible(*route_);
+    }
+    void setFader(const std::string& paramId, const juce::String& tooltip) {
+        fader_.setLookAndFeel(&faderLnf_);
+        fader_.setTooltip(tooltip);
+        addAndMakeVisible(fader_);
+        faderAtt_ = std::make_unique<
+            juce::AudioProcessorValueTreeState::SliderAttachment>(
+            processor_.apvts, paramId, fader_);
+        fader_.onValueChange = [this] { repaint(faderArea_); };
+    }
+
+    void refreshMeters() {
+        float peak = 0.0f;
+        switch (meter_) {
+            case Meter::channel:
+                peak = processor_.mixer().takeStripPeak(channel_);
+                grDb_ = processor_.mixer().stripGainReductionDb(channel_);
+                break;
+            case Meter::parallel:
+                peak = processor_.mixer().takeParallelPeak();
+                grDb_ = processor_.mixer().parallelGainReductionDb();
+                break;
+            case Meter::reverb:
+                peak = processor_.mixer().takeReverbPeak();
+                grDb_ = 0.0f;
+                break;
+            case Meter::master:
+                peak = juce::jmax(processor_.mixer().takeMasterPeak(0),
+                                  processor_.mixer().takeMasterPeak(1));
+                grDb_ = 0.0f;
+                break;
+        }
+        level_ = juce::jmax(peak, level_ * 0.82f);
+        repaint(meterArea_);
+        if (route_) {
+            const auto before = route_->getButtonText();
+            route_->refreshText();
+            if (route_->getButtonText() != before) repaint(routeArea_);
+        }
+    }
+
+    void paint(juce::Graphics& g) override {
+        const auto bounds = getLocalBounds();
+        // Sprite aprovado (cacheado já no tamanho da strip).
+        if (!scaledSprite_.isValid() ||
+            scaledSprite_.getWidth() != bounds.getWidth() ||
+            scaledSprite_.getHeight() != bounds.getHeight()) {
+            auto src = mixerdetail::stripSprite(seed_);
+            scaledSprite_ = src.isValid()
+                                ? src.rescaled(bounds.getWidth(),
+                                               bounds.getHeight(),
+                                               juce::Graphics::highResamplingQuality)
+                                : juce::Image();
+        }
+        if (scaledSprite_.isValid())
+            g.drawImageAt(scaledSprite_, bounds.getX(), bounds.getY());
+        else
+            g.fillAll(juce::Colour(0xff2b2825));
+
+        paintFader(g, bounds);
+        paintMeters(g, bounds);
+        paintRoute(g, bounds);
+        paintTape(g, bounds);
+        if (bus_) { // contorno dourado dos buses, como no aprovado
+            g.setColour(juce::Colour(0xffc9a24e));
+            g.drawRect(bounds, 2);
+        }
+    }
+
+    void resized() override {
+        const auto b = getLocalBounds();
+        scaledSprite_ = {};
+        for (auto& k : knobs_)
+            k->slider.setBounds(mixerdetail::worldRect(b, k->cx, k->cy,
+                                                       k->diameter,
+                                                       k->diameter));
+        for (auto& t : toggles_)
+            t->button.setBounds(mixerdetail::worldRect(b, t->cx, t->cy, t->w,
+                                                       t->h));
+        routeArea_ = mixerdetail::worldRect(b, 0.0f, -2.30f, 0.84f, 0.20f);
+        if (route_) route_->setBounds(routeArea_);
+        faderArea_ = mixerdetail::worldRect(b, -0.20f, -3.69f, 0.40f, 2.10f);
+        fader_.setBounds(faderArea_);
+        meterArea_ = mixerdetail::worldRect(b, 0.26f, -3.69f, 0.36f, 2.14f);
+    }
+
+private:
+    void paintFader(juce::Graphics& g, juce::Rectangle<int> b) {
+        // Apaga o cap do render com a placa (gradiente quente amostrado),
+        // redesenha slot + ticks e o cap na posição real (taper console).
+        auto column = mixerdetail::worldRect(b, -0.20f, -3.69f, 0.38f, 2.12f);
+        juce::ColourGradient plate(juce::Colour(0xff38332f),
+                                   column.getTopLeft().toFloat(),
+                                   juce::Colour(0xff242322),
+                                   column.getBottomLeft().toFloat(), false);
+        g.setGradientFill(plate);
+        g.fillRect(column);
+        const auto slot = mixerdetail::worldRect(b, -0.20f, -3.69f, 0.035f,
+                                                 2.06f);
+        g.setColour(juce::Colour(0xff100f0e));
+        g.fillRoundedRectangle(slot.toFloat(), 2.0f);
+        g.setColour(juce::Colour(0xffe8e2d4));
+        for (int i = 0; i <= 6; ++i) {
+            const float y = slot.getY() + slot.getHeight() * i / 6.0f;
+            g.fillRect(float(slot.getCentreX()) - 7.0f, y, 4.0f, 1.0f);
+            g.fillRect(float(slot.getCentreX()) + 3.0f, y, 4.0f, 1.0f);
+        }
+        const float frac =
+            mixerdetail::faderDbToFrac(float(fader_.getValue()));
+        const float capY = slot.getY() + frac * float(slot.getHeight());
+        auto cap = juce::Rectangle<float>(float(column.getWidth()) * 0.92f,
+                                          juce::jmax(9.0f, column.getHeight() * 0.055f))
+                       .withCentre({float(slot.getCentreX()), capY});
+        g.setColour(juce::Colour(0x77000000));
+        g.fillRoundedRectangle(cap.translated(0.0f, 2.0f), 2.0f);
+        juce::ColourGradient capGrad(juce::Colour(0xffe6d9bc),
+                                     cap.getTopLeft(),
+                                     juce::Colour(0xffb3a284),
+                                     cap.getBottomLeft(), false);
+        g.setGradientFill(capGrad);
+        g.fillRoundedRectangle(cap, 2.0f);
+        g.setColour(juce::Colour(0xff8e1f24));
+        g.fillRect(cap.getX() + 2.0f, cap.getCentreY() - 1.0f,
+                   cap.getWidth() - 4.0f, 2.0f);
+    }
+    void paintMeters(juce::Graphics& g, juce::Rectangle<int> b) {
+        // LEVEL + GR ao lado do fader, 24 segmentos como no render.
+        const struct { float x; float frac; bool gr; } cols[2] = {
+            {0.17f, juce::jlimit(0.0f, 1.0f, level_), false},
+            {0.35f, juce::jlimit(0.0f, 1.0f, -grDb_ / 20.0f), true}};
+        for (const auto& col : cols) {
+            auto area = mixerdetail::worldRect(b, col.x, -3.69f, 0.135f, 2.12f);
+            g.setColour(juce::Colour(0xff100f0e));
+            g.fillRoundedRectangle(area.toFloat(), 2.0f);
+            const int n = 24;
+            const float segH = float(area.getHeight()) / n;
+            for (int i = 0; i < n; ++i) { // i = 0 embaixo
+                const float t = float(i) / n;
+                const bool lit = col.gr ? (t >= 1.0f - col.frac)
+                                        : (t <= col.frac);
+                juce::Colour c = col.gr ? juce::Colour(0xffffc020)
+                                 : i > 20 ? juce::Colour(0xffff2010)
+                                 : i > 16 ? juce::Colour(0xffffc020)
+                                          : juce::Colour(0xff20e050);
+                auto seg = juce::Rectangle<float>(
+                    float(area.getX()) + 1.5f,
+                    float(area.getBottom()) - (i + 1) * segH + 1.0f,
+                    float(area.getWidth()) - 3.0f, segH - 2.0f);
+                g.setColour(lit ? c : c.withAlpha(0.13f));
+                g.fillRect(seg);
+            }
+        }
+    }
+    void paintRoute(juce::Graphics& g, juce::Rectangle<int> b) {
+        auto area = mixerdetail::worldRect(b, 0.0f, -2.30f, 0.84f, 0.20f);
+        g.setColour(juce::Colour(0xff141416));
+        g.fillRoundedRectangle(area.toFloat(), 2.0f);
+        g.setColour(juce::Colour(0xfff6f2e8));
+        g.setFont(juce::Font(juce::FontOptions(
+            juce::jmax(7.0f, area.getHeight() * 0.62f))));
+        g.drawText(route_ ? route_->getButtonText()
+                          : juce::String("OUT: Master"),
+                   area, juce::Justification::centred);
+    }
+    void paintTape(juce::Graphics& g, juce::Rectangle<int> b) {
+        // Fita crepe rasgada + nome à mão em caneta azul (como no v5).
+        auto r = juce::Rectangle<float>(float(b.getWidth()) - 4.0f,
+                                        juce::jmax(22.0f, b.getHeight() * 0.045f))
+                     .withCentre({b.getCentreX(),
+                                  b.getBottom() - juce::jmax(22.0f, b.getHeight() * 0.045f) / 2.0f - 2.0f});
+        juce::Random rng(seed_ * 7919 + tapeName_.length() * 131);
+        juce::Path tape;
+        const int steps = 8;
+        for (int i = 0; i <= steps; ++i) {
+            const float x = r.getX() + r.getWidth() * i / steps;
+            const float y = r.getY() + rng.nextFloat() * 3.0f;
+            if (i == 0) tape.startNewSubPath(x, y); else tape.lineTo(x, y);
+        }
+        for (int i = steps; i >= 0; --i) {
+            const float x = r.getX() + r.getWidth() * i / steps;
+            tape.lineTo(x, r.getBottom() - rng.nextFloat() * 3.0f);
+        }
+        tape.closeSubPath();
+        g.setColour(juce::Colour(0x55000000));
+        g.fillPath(tape, juce::AffineTransform::translation(0.0f, 2.0f));
+        juce::ColourGradient tapeGrad(juce::Colour(0xffe2d2ac),
+                                      r.getTopLeft(),
+                                      juce::Colour(0xffc9b489),
+                                      r.getBottomRight(), false);
+        g.setGradientFill(tapeGrad);
+        g.fillPath(tape);
+        g.setColour(juce::Colour(0x2a785c38));
+        for (int i = 0; i < 26; ++i) { // fibras da fita
+            const float x = r.getX() + rng.nextFloat() * r.getWidth();
+            const float y = r.getY() + rng.nextFloat() * r.getHeight();
+            g.drawLine(x, y, x + 2.0f + rng.nextFloat() * 4.0f,
+                       y + rng.nextFloat() - 0.5f, 0.6f);
+        }
+        float fontH = r.getHeight() * 0.92f;
+        auto font = mixerdetail::tapeFont(fontH);
+        const float textW =
+            font.getStringWidthFloat(tapeName_);
+        if (textW > r.getWidth() - 4.0f && textW > 0.0f)
+            font = mixerdetail::tapeFont(fontH * (r.getWidth() - 4.0f) / textW);
+        g.setFont(font);
+        g.setColour(juce::Colour(0xff1c204a)); // caneta esferográfica azul
+        juce::Graphics::ScopedSaveState save(g);
+        g.addTransform(juce::AffineTransform::rotation(
+            (seed_ % 3 - 1) * 0.022f, r.getCentreX(), r.getCentreY()));
+        g.drawText(tapeName_, r.toNearestInt(), juce::Justification::centred);
+    }
+
+    OpenDrumsProcessor& processor_;
+    juce::String tapeName_;
+    int seed_;
+    bool bus_;
+    Meter meter_;
+    int channel_;
+    std::vector<std::unique_ptr<mixerdetail::KnobCtl>> knobs_;
+    std::vector<std::unique_ptr<mixerdetail::ToggleCtl>> toggles_;
+    std::unique_ptr<mixerdetail::RouteButton> route_;
+    mixerdetail::SpriteLookAndFeel faderLnf_;
+    mixerdetail::FaderSlider fader_;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment>
+        faderAtt_;
+    juce::Image scaledSprite_;
+    juce::Rectangle<int> routeArea_, faderArea_, meterArea_;
+    float level_ = 0.0f, grDb_ = 0.0f;
+};
+
+namespace mixerdetail {
+// Cores dos discos amostradas do render aprovado.
+inline const juce::Colour kCapGrey{0xffa9a093}, kCapRed{0xfff29c8a},
+    kCapGreen{0xff96b98d}, kCapBlue{0xff98b2cc}, kCapBrown{0xffba957a},
+    kCapLightBlue{0xffadbdc8}, kCapOrange{0xffd99f7a};
+inline const juce::Colour kLedGreen{0xff20e050}, kLedYellow{0xffffc020};
+
+inline std::unique_ptr<SpriteStrip> makeChannelStrip(
+    OpenDrumsProcessor& proc, int channel) {
+    static const char* tapeNames[kNumChannels] = {
+        "Kick", "Snare", "Tom 1", "Tom 2", "Tom 3", "Floor", "HiHat",
+        "Crash 1", "Crash 2", "Ride", "Splash", "China", "Cowbell",
+        "Tambourine", "Overhead", "Room"};
+    auto strip = std::make_unique<SpriteStrip>(
+        proc, tapeNames[channel], channel, false,
+        SpriteStrip::Meter::channel, channel);
+    auto id = [&](const char* n) { return stripParamId(channel, n); };
+    const juce::String label = channelLabels()[std::size_t(channel)];
+    strip->addKnob(id("trim_db"), label + " TRIM", 0.10f, 4.50f, 0.19f,
+                   kCapGrey);
+    strip->addKnob(id("comp_threshold_db"), label + " THR", -0.23f, 3.82f,
+                   0.29f, kCapGrey);
+    strip->addKnob(id("comp_ratio"), label + " RATIO", 0.23f, 3.82f, 0.29f,
+                   kCapGrey);
+    strip->addKnob(id("comp_makeup_db"), label + " MKUP", -0.23f, 3.28f,
+                   0.29f, kCapGrey);
+    strip->addKnob(id("comp_release_ms"), label + " REL", 0.23f, 3.28f,
+                   0.29f, kCapGrey);
+    strip->addToggle(id("comp_on"), label + " Dynamics ON", -0.23f, 2.86f,
+                     0.30f, 0.16f, kLedGreen);
+    strip->addToggle(id("comp_fast"), label + " FAST", 0.23f, 2.86f, 0.30f,
+                     0.16f, kLedYellow);
+    struct Band { const char* key; const char* name; float y;
+                  juce::Colour cap; bool bell; };
+    const Band bands[4] = {{"hf", "HF", 2.20f, kCapRed, true},
+                           {"hmf", "HMF", 1.56f, kCapGreen, false},
+                           {"lmf", "LMF", 0.92f, kCapBlue, false},
+                           {"lf", "LF", 0.28f, kCapBrown, true}};
+    for (const auto& band : bands) {
+        const std::string base = "eq_" + std::string(band.key) + "_";
+        const juce::String bl = label + " EQ " + band.name;
+        // concêntrico: anel Hz atrás, centro dB na frente
+        strip->addKnob(id((base + "freq").c_str()), bl + " Hz", -0.14f,
+                       band.y, 0.44f, band.cap,
+                       SpriteLookAndFeel::KnobMode::ring);
+        strip->addKnob(id((base + "gain").c_str()), bl + " dB", -0.14f,
+                       band.y, 0.26f, band.cap);
+        if (band.bell)
+            strip->addToggle(id((base + "bell").c_str()), bl + " BELL",
+                             0.31f, band.y, 0.25f, 0.15f, kLedYellow);
+        else
+            strip->addKnob(id((base + "q").c_str()), bl + " Q", 0.31f,
+                           band.y, 0.20f, band.cap);
+    }
+    strip->addToggle(id("eq_on"), label + " EQ ON", 0.31f, -0.12f, 0.25f,
+                     0.15f, kLedGreen);
+    strip->addKnob(id("send_rev"), label + " Send REV", -0.23f, -0.72f,
+                   0.26f, kCapLightBlue);
+    strip->addKnob(id("send_comp"), label + " Send COMP", 0.23f, -0.72f,
+                   0.26f, kCapOrange);
+    strip->addKnob(id("pan"), label + " PAN", -0.14f, -1.50f, 0.28f,
+                   kCapGrey);
+    strip->addToggle(id("phase"), label + U(" Fase Ø"), 0.28f, -1.50f,
+                     0.24f, 0.15f, kLedYellow);
+    strip->addToggle(id("mute"), label + " MUTE", -0.23f, -2.02f, 0.38f,
+                     0.18f, juce::Colour(0xffff2010));
+    strip->addToggle(id("solo"), label + " SOLO", 0.23f, -2.02f, 0.38f,
+                     0.18f, kLedYellow);
+    strip->setRoute(id("route_mask"));
+    strip->setFader(id("fader_db"), label + " Fader");
+    return strip;
+}
+
+inline std::unique_ptr<SpriteStrip> makeBusStrip(OpenDrumsProcessor& proc,
+                                                 int which) {
+    // 0 = Comp (paralelo), 1 = Reverb, 2 = Master — strips completas
+    // iguais às aprovadas; controles do bus nas posições correspondentes.
+    const char* names[3] = {"Comp", "Reverb", "Master"};
+    const SpriteStrip::Meter meters[3] = {SpriteStrip::Meter::parallel,
+                                          SpriteStrip::Meter::reverb,
+                                          SpriteStrip::Meter::master};
+    auto strip = std::make_unique<SpriteStrip>(proc, names[which],
+                                               16 + which, true,
+                                               meters[which], -1);
+    if (which == 0) {
+        strip->addKnob("par_threshold_db", "Comp THR", -0.23f, 3.82f, 0.29f,
+                       kCapGrey);
+        strip->addKnob("par_ratio", "Comp RATIO", 0.23f, 3.82f, 0.29f,
+                       kCapGrey);
+        strip->addKnob("par_makeup_db", "Comp MKUP", -0.23f, 3.28f, 0.29f,
+                       kCapGrey);
+        strip->addKnob("par_release_ms", "Comp REL", 0.23f, 3.28f, 0.29f,
+                       kCapGrey);
+        strip->addToggle("par_fast", "Comp FAST", 0.23f, 2.86f, 0.30f,
+                         0.16f, kLedYellow);
+        strip->addToggle("par_mute", "Comp MUTE", -0.23f, -2.02f, 0.38f,
+                         0.18f, juce::Colour(0xffff2010));
+        strip->setRoute("par_route_mask");
+        strip->setFader("par_return_db", "Comp Fader");
+    } else if (which == 1) {
+        strip->addKnob("rev_size", "Reverb SIZE", -0.23f, 3.82f, 0.29f,
+                       kCapLightBlue);
+        strip->addKnob("rev_predelay_ms", "Reverb PRE-DLY", 0.23f, 3.82f,
+                       0.29f, kCapLightBlue);
+        strip->addKnob("rev_damping", "Reverb DAMP", -0.23f, 3.28f, 0.29f,
+                       kCapLightBlue);
+        strip->addKnob("rev_width", "Reverb WIDTH", 0.23f, 3.28f, 0.29f,
+                       kCapLightBlue);
+        strip->addToggle("rev_mute", "Reverb MUTE", -0.23f, -2.02f, 0.38f,
+                         0.18f, juce::Colour(0xffff2010));
+        strip->setRoute("rev_route_mask");
+        strip->setFader("rev_return_db",
+                        U("Reverb Fader (mesmo mix da tela Kit)"));
+    } else {
+        strip->addToggle("master_dim", "Master DIM", -0.23f, -2.02f, 0.38f,
+                         0.18f, kLedYellow);
+        strip->addToggle("master_mono", "Master MONO", 0.23f, -2.02f,
+                         0.38f, 0.18f, kLedYellow);
+        strip->setFader("master_fader_db", "Master Fader");
+    }
+    return strip;
+}
+} // namespace mixerdetail
+
+class MixerPage : public juce::Component, private juce::Timer {
+public:
+    explicit MixerPage(OpenDrumsProcessor& proc) : processor_(proc) {
+        for (int ch = 0; ch < kNumChannels; ++ch) {
+            auto* strip = strips_.add(
+                mixerdetail::makeChannelStrip(processor_, ch).release());
+            addAndMakeVisible(strip);
+        }
+        for (int which = 0; which < 3; ++which) {
+            auto* bus = buses_.add(
+                mixerdetail::makeBusStrip(processor_, which).release());
+            addAndMakeVisible(bus);
+        }
+        startTimerHz(24);
+    }
+    void paint(juce::Graphics& g) override {
+        g.fillAll(juce::Colour(0xff141312));
+    }
+    void resized() override {
+        auto b = getLocalBounds();
+        const int total = strips_.size() + buses_.size();
+        const int stripW = b.getWidth() / total;
+        int x = b.getX();
+        for (auto* strip : strips_) {
+            strip->setBounds(x, b.getY(), stripW, b.getHeight());
+            x += stripW;
+        }
+        for (int i = 0; i < buses_.size(); ++i) {
+            auto* bus = buses_[i];
+            bus->setBounds(x, b.getY(),
+                           (b.getRight() - x) / (buses_.size() - i),
+                           b.getHeight());
+            x = bus->getRight();
+        }
+    }
+
+private:
+    void timerCallback() override {
+        if (!isVisible()) return;
+        for (auto* strip : strips_) strip->refreshMeters();
+        for (auto* bus : buses_) bus->refreshMeters();
+    }
+    OpenDrumsProcessor& processor_;
+    juce::OwnedArray<SpriteStrip> strips_;
+    juce::OwnedArray<SpriteStrip> buses_;
+};
+
+} // namespace odproc

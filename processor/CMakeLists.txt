@@ -1,0 +1,218 @@
+cmake_minimum_required(VERSION 3.22)
+project(OpenDrums VERSION 0.1.0 LANGUAGES C CXX)
+
+# Processor JUCE do OpenDrums (Yaguareté Audio), stack do Mr. M:
+# C++17 + JUCE 8.0.9, VST3 + Standalone (+AU no macOS). Nada publicado.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+if(MSVC)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
+# TRIM (18º knob): Gabriel ainda não decidiu 17 x 18. Ligado = DSP e
+# tela usam o trim; desligado = parâmetro existe mas fica dormente
+# (preset/automação não quebram nos dois sentidos).
+option(OPENDRUMS_ENABLE_TRIM "TRIM de entrada por strip (18 knobs)" ON)
+
+# JUCE: baixa como no Mr. M, ou reaproveita uma cópia local (offline):
+#   -DOPENDRUMS_JUCE_DIR=/caminho/para/JUCE
+# Xrandr (multi-monitor Linux): sem o header de desenvolvimento nesta
+# máquina, compila sem ele em vez de quebrar (runtime não precisa).
+include(CheckIncludeFileCXX)
+check_include_file_cxx("X11/extensions/Xrandr.h" OPENDRUMS_HAVE_XRANDR)
+if(NOT OPENDRUMS_HAVE_XRANDR)
+    message(STATUS "Xrandr.h ausente: JUCE_USE_XRANDR=0 nos alvos OpenDrums")
+endif()
+
+include(FetchContent)
+if(OPENDRUMS_JUCE_DIR)
+    FetchContent_Declare(JUCE SOURCE_DIR "${OPENDRUMS_JUCE_DIR}")
+else()
+    FetchContent_Declare(JUCE
+        URL https://github.com/juce-framework/JUCE/archive/refs/tags/8.0.9.tar.gz)
+endif()
+FetchContent_MakeAvailable(JUCE)
+
+if(APPLE)
+    set(OD_FORMATS VST3 AU Standalone)
+else()
+    set(OD_FORMATS VST3 Standalone)
+endif()
+
+juce_add_plugin(OpenDrums
+    COMPANY_NAME "Yaguareté Audio"
+    PLUGIN_MANUFACTURER_CODE Gabr
+    PLUGIN_CODE Odrm
+    BUNDLE_ID "com.YaguareteAudio.OpenDrums"
+    FORMATS ${OD_FORMATS}
+    PRODUCT_NAME "OpenDrums"
+    IS_SYNTH TRUE
+    NEEDS_MIDI_INPUT TRUE
+    NEEDS_MIDI_OUTPUT FALSE
+    IS_MIDI_EFFECT FALSE
+    VST3_CATEGORIES "Instrument|Drum"
+    COPY_PLUGIN_AFTER_BUILD FALSE)
+
+juce_generate_juce_header(OpenDrums)
+
+# Assets .b64 -> <build>/decoded (padrao Mr. M; ver tools/decode_assets.py).
+include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OpenDrumsAssets.cmake)
+
+# Interface final hospedada (../interface): Kit/Grooves/Settings +
+# Mixer v5 (Source/MixerPage.h). Assets da cena/logo embutidos.
+file(GLOB OPENDRUMS_UI_ASSETS CONFIGURE_DEPENDS
+    ${OD_DECODED_DIR}/interface/assets/kit-real/cenas/*.jpg
+    ${OD_DECODED_DIR}/interface/assets/kit-real/sprites/*.png
+    ${OD_DECODED_DIR}/interface/assets/kit-real/manifesto.json
+    ${OD_DECODED_DIR}/interface/assets/mixer-v5/*.png
+    ${OD_DECODED_DIR}/interface/assets/mixer-v5/*.ttf
+    ${OD_DECODED_DIR}/interface/assets/logo-yaguarete.png)
+juce_add_binary_data(OpenDrumsAssets SOURCES ${OPENDRUMS_UI_ASSETS})
+
+set(OPENDRUMS_BIBLIOTECA_DIR "${OD_DECODED_DIR}/grooves/biblioteca"
+    CACHE PATH "Pasta da biblioteca de grooves (index.json)")
+set(OPENDRUMS_DEV_PACKS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../packs"
+    CACHE PATH "Packs convertidos em dev (release: passar vazio)")
+set(OPENDRUMS_DEV_PRESETS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../presets"
+    CACHE PATH "Presets de fabrica em dev (release: passar vazio; instalador entrega presets/ irma de packs/)")
+
+target_sources(OpenDrums PRIVATE
+    Source/PluginProcessor.cpp
+    Source/PluginProcessor.h
+    Source/PluginEditor.h
+    Source/FactoryPreset.h
+    Source/GrooveSync.h
+    Source/Loudness.h
+    Source/MixerPage.h
+    Source/KitCatalog.h
+    Source/Params.h
+    Source/Preset.h
+    Source/ImportedKit.h
+    Source/MixerCore.h
+    Source/SfzImporter.cpp
+    Source/SfzImporter.h
+    ../interface/Source/OpenDrumsEditor.cpp
+    ../interface/Source/SfzImport.cpp
+    ../interface/Source/RealSfzImportService.cpp
+    ../interface/Source/ImportWizard.cpp
+    ../interface/Source/KitScene.cpp
+    ../interface/Source/AuditionPlayer.cpp
+    ../interface/Source/UpdateService.cpp)
+
+target_include_directories(OpenDrums PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
+
+target_compile_definitions(OpenDrums PUBLIC
+    OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0
+    JUCE_MODAL_LOOPS_PERMITTED=1
+    OPENDRUMS_ENABLE_TRIM=$<BOOL:${OPENDRUMS_ENABLE_TRIM}>
+    OPENDRUMS_GROOVES_DIR="${OD_DECODED_DIR}/grooves/humanizados"
+    OPENDRUMS_BIBLIOTECA_DIR="${OPENDRUMS_BIBLIOTECA_DIR}"
+    OPENDRUMS_PACK_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../packs/studio-kit"
+    OPENDRUMS_DEV_PACKS_DIR="${OPENDRUMS_DEV_PACKS_DIR}"
+    OPENDRUMS_DEV_PRESETS_DIR="${OPENDRUMS_DEV_PRESETS_DIR}"
+    $<$<NOT:$<BOOL:${OPENDRUMS_HAVE_XRANDR}>>:JUCE_USE_XRANDR=0;JUCE_USE_XINERAMA=0;JUCE_USE_XCURSOR=0;JUCE_USE_XRENDER=0;JUCE_USE_XSHM=0>)
+
+target_link_libraries(OpenDrums
+    PRIVATE OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+            juce::juce_audio_devices juce::juce_dsp
+    PUBLIC
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_warning_flags)
+
+# Teste do processor (sem display): instancia, carrega o pack sintético
+# do motor, renderiza MIDI, confere mute/solo/sends/rota/preset/estado/
+# troca de Rig. Não usa sample nenhum do clone antigo.
+option(OPENDRUMS_BUILD_TESTS "Build processor tests" ON)
+if(OPENDRUMS_BUILD_TESTS)
+    enable_testing()
+    # PluginProcessor.cpp referencia o editor hospedado: o teste linka
+    # as mesmas fontes da interface que o plugin/test_hosted_editor.
+    add_executable(test_processor tests/test_processor.cpp
+        Source/PluginProcessor.cpp Source/SfzImporter.cpp
+        ../interface/Source/OpenDrumsEditor.cpp
+        ../interface/Source/SfzImport.cpp
+        ../interface/Source/RealSfzImportService.cpp
+        ../interface/Source/ImportWizard.cpp
+        ../interface/Source/KitScene.cpp
+        ../interface/Source/AuditionPlayer.cpp
+    ../interface/Source/UpdateService.cpp)
+    target_include_directories(test_processor PRIVATE
+        Source ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
+    target_compile_definitions(test_processor PRIVATE
+        OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+        JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1
+        OPENDRUMS_ENABLE_TRIM=$<BOOL:${OPENDRUMS_ENABLE_TRIM}>
+        OPENDRUMS_GROOVES_DIR="${OD_DECODED_DIR}/grooves/humanizados"
+        OPENDRUMS_BIBLIOTECA_DIR="${OPENDRUMS_BIBLIOTECA_DIR}"
+        OPENDRUMS_PACK_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../packs/studio-kit"
+        OPENDRUMS_DEV_PACKS_DIR="${OPENDRUMS_DEV_PACKS_DIR}"
+    OPENDRUMS_DEV_PRESETS_DIR="${OPENDRUMS_DEV_PRESETS_DIR}"
+        OD_SYNTHETIC_KIT="${CMAKE_CURRENT_SOURCE_DIR}/../motor/testdata/synthetic-kit"
+        OPENDRUMS_PRESETS_DIR_TEST="${CMAKE_CURRENT_SOURCE_DIR}/../presets")
+    target_link_libraries(test_processor PRIVATE
+        OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+        juce::juce_audio_devices juce::juce_dsp
+        juce::juce_recommended_config_flags)
+    add_test(NAME test_processor COMMAND test_processor)
+
+    # Teste do importador SFZ (v1): kit sintético gerado no teste,
+    # inspect/import/validação/loadPack, sandbox, cancelamento, job.
+    add_executable(test_sfz_importer tests/test_sfz_importer.cpp
+        Source/SfzImporter.cpp)
+    target_include_directories(test_sfz_importer PRIVATE
+        Source ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
+    target_compile_definitions(test_sfz_importer PRIVATE
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+        JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1)
+    target_link_libraries(test_sfz_importer PRIVATE
+        juce::juce_audio_formats
+        juce::juce_recommended_config_flags)
+    add_test(NAME test_sfz_importer COMMAND test_sfz_importer)
+
+    # Teste puro do Check for Updates/Donate (UpdateChecker.h):
+    # versoes, parse de release fake, URL permitida/proibida, escolha
+    # de asset por sistema. Sem JUCE e sem rede.
+    add_executable(test_update_checker tests/test_update_checker.cpp)
+    add_test(NAME test_update_checker COMMAND test_update_checker)
+
+    # Selftest/screenshot da interface HOSPEDADA no processor: instancia
+    # processor+editor reais, carrega packs convertidos (sem bleed,
+    # Bleed C) um a um liberando o anterior, troca de peça, audition por
+    # zona, groove, MIDI Learn e screenshots rotuladas das 4 telas.
+    # Precisa de display (xvfb-run) p/ o editor JUCE.
+    add_executable(test_hosted_editor tests/test_hosted_editor.cpp
+        Source/PluginProcessor.cpp Source/SfzImporter.cpp
+        ../interface/Source/OpenDrumsEditor.cpp
+        ../interface/Source/SfzImport.cpp
+        ../interface/Source/RealSfzImportService.cpp
+        ../interface/Source/ImportWizard.cpp
+        ../interface/Source/KitScene.cpp
+        ../interface/Source/AuditionPlayer.cpp
+    ../interface/Source/UpdateService.cpp)
+    target_include_directories(test_hosted_editor PRIVATE
+        Source ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
+    target_compile_definitions(test_hosted_editor PRIVATE
+        OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+        JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+        JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1
+        OPENDRUMS_ENABLE_TRIM=$<BOOL:${OPENDRUMS_ENABLE_TRIM}>
+        OPENDRUMS_GROOVES_DIR="${OD_DECODED_DIR}/grooves/humanizados"
+        OPENDRUMS_BIBLIOTECA_DIR="${OPENDRUMS_BIBLIOTECA_DIR}"
+        OPENDRUMS_PACK_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../packs/studio-kit"
+        OPENDRUMS_DEV_PACKS_DIR="${OPENDRUMS_DEV_PACKS_DIR}"
+    OPENDRUMS_DEV_PRESETS_DIR="${OPENDRUMS_DEV_PRESETS_DIR}"
+        $<$<NOT:$<BOOL:${OPENDRUMS_HAVE_XRANDR}>>:JUCE_USE_XRANDR=0;JUCE_USE_XINERAMA=0;JUCE_USE_XCURSOR=0;JUCE_USE_XRENDER=0;JUCE_USE_XSHM=0>)
+    target_link_libraries(test_hosted_editor PRIVATE
+        OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+        juce::juce_audio_devices juce::juce_dsp
+        juce::juce_recommended_config_flags)
+endif()

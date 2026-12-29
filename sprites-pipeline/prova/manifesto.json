@@ -1,0 +1,26 @@
+{
+ "schema": 1,
+ "canvas1x": [
+  1280,
+  720
+ ],
+ "sprites": {
+  "snare": {
+   "arquivo": "snare.png",
+   "tamanhoPx": [
+    142,
+    110
+   ],
+   "offsetFracaoCanvas": [
+    0.31666,
+    0.69388
+   ],
+   "tamanhoFracaoCanvas": [
+    0.11124,
+    0.15227
+   ],
+   "coberturaAlfaRegiao": 0.337,
+   "bytesPng": 46951
+  }
+ }
+}

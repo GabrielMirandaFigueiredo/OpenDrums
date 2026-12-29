@@ -1,0 +1,370 @@
+{
+ "schemaVersion": 1,
+ "status": "APROVADO-por-Gabriel-2026-12-29",
+ "id": "percussao-objetos-sommerhack",
+ "name": "Objetos Sommerhack",
+ "kit": "percussao",
+ "archetype": "percussao",
+ "intent": "tronco/cadeira/palma/vidro: foley ritmico seco",
+ "layoutStrips": [
+  "tronco",
+  "cadeira",
+  "palma",
+  "estalo",
+  "obturador",
+  "vidro-colher",
+  "xicara",
+  "caneca-metal",
+  "claves",
+  "woodblock-grave",
+  "woodblock-agudo",
+  "tambourine",
+  "ratchet",
+  "slapstick"
+ ],
+ "mixer": {
+  "strips": [
+   {
+    "strip": 1,
+    "label": "tronco",
+    "faderDb": 1.5,
+    "pan": -0.6,
+    "eq": {
+     "on": true,
+     "lfGainDb": 2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 2,
+    "label": "cadeira",
+    "faderDb": 1.2,
+    "pan": -0.51,
+    "eq": {
+     "on": true,
+     "lfGainDb": 2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 3,
+    "label": "palma",
+    "faderDb": 1.0,
+    "pan": -0.42,
+    "eq": {
+     "on": true,
+     "lfGainDb": 2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 4,
+    "label": "estalo",
+    "faderDb": 0.8,
+    "pan": -0.32,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 5,
+    "label": "obturador",
+    "faderDb": 0.5,
+    "pan": -0.23,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 6,
+    "label": "vidro-colher",
+    "faderDb": 0.2,
+    "pan": -0.14,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 7,
+    "label": "xicara",
+    "faderDb": 0.0,
+    "pan": -0.05,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 8,
+    "label": "caneca-metal",
+    "faderDb": -0.2,
+    "pan": 0.05,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 9,
+    "label": "claves",
+    "faderDb": -0.5,
+    "pan": 0.14,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 10,
+    "label": "woodblock-grave",
+    "faderDb": -0.8,
+    "pan": 0.23,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 11,
+    "label": "woodblock-agudo",
+    "faderDb": -1.0,
+    "pan": 0.32,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 12,
+    "label": "tambourine",
+    "faderDb": -1.2,
+    "pan": 0.42,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 13,
+    "label": "ratchet",
+    "faderDb": -1.5,
+    "pan": 0.51,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   },
+   {
+    "strip": 14,
+    "label": "slapstick",
+    "faderDb": -1.8,
+    "pan": 0.6,
+    "eq": {
+     "on": true,
+     "lfGainDb": -2,
+     "hfGainDb": 1.5
+    },
+    "comp": {
+     "on": true,
+     "thresholdDb": -18,
+     "ratio": 2.5,
+     "attackMs": 15,
+     "releaseMs": 200,
+     "makeupDb": 2
+    },
+    "sendReverb": 0,
+    "sendParallel": 0.05,
+    "mute": false
+   }
+  ],
+  "buses": {
+   "parallel": {
+    "returnDb": -22
+   },
+   "reverb": {
+    "returnDb": -18,
+    "type": "seco"
+   },
+   "master": {
+    "faderDb": -5.5
+   }
+  }
+ },
+ "room": {
+  "id": "seco",
+  "name": "Seco",
+  "rt60TargetS": null,
+  "preDelayMs": 0,
+  "mixKnob": 0
+ },
+ "humanization": {
+  "velocityPct": 13,
+  "timingMs": 8
+ },
+ "fontes": "36 hibridos VCSL/FreePats CC0 + sintese propria + Gogodze Vol I + Sommerhack CC-BY (excluir truncados/clipados)",
+ "caveats": [
+  "djembe Swirly e brush, nao bass/tone/slap de mao (pendente Gabriel)",
+  "strips remapeadas = proposta pendente"
+ ],
+ "gate": {
+  "renderRequired": true,
+  "truePeakMaxDbTP": -1.0,
+  "status": "MEDIDO-28/12/2026 pack real (pecas ausentes silenciosas) gateTP -1.10 dBTP estresseTP -1.21 dBTP (RELATORIO-RENDER-TODOS.md)"
+ }
+}

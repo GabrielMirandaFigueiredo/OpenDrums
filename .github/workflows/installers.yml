@@ -38,7 +38,7 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.0"
+  OD_VERSION: "0.1.1"
   BLEED: ${{ inputs.bleed || 'both' }}
   MODE: ${{ inputs.mode || 'per-kit' }}
 jobs:

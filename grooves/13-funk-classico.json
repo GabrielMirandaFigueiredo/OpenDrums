@@ -1,0 +1,1412 @@
+{
+ "name": "Funk Classico",
+ "style": "Funk",
+ "bpm": 98,
+ "meter": "4/4",
+ "swing": 0.1,
+ "feel": {
+  "snare_ms": 3,
+  "jitter_ms": 4
+ },
+ "note": "Chimbal em semicolcheias com ghosts, bumbo sincopado, abertura de chimbal no fim da frase.",
+ "sections": {
+  "intro": [
+   1,
+   2
+  ],
+  "verse": [
+   3,
+   4
+  ],
+  "chorus": [
+   5,
+   6
+  ],
+  "fill": [
+   7,
+   7
+  ],
+  "resolve": [
+   8,
+   8
+  ]
+ },
+ "section_order": [
+  "intro",
+  "verse",
+  "chorus",
+  "fill",
+  "resolve"
+ ],
+ "demo_structure": "intro 2 compassos, verso 2, refrao 2, virada 1, resolucao 1 (verso com crash no 1 quando o estilo pede)",
+ "events": [
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 0.2506
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.947,
+   "time_sec": 0.2507
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 1,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.322,
+   "time_sec": 0.4064
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 2,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.309,
+   "time_sec": 0.5726
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 3,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.728,
+   "time_sec": 0.7097
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 0.8625
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 0.8642
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 5,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.327,
+   "time_sec": 1.0164
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 6,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.303,
+   "time_sec": 1.1827
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 7,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.767,
+   "time_sec": 1.3212
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 1.4731
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 9,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.328,
+   "time_sec": 1.6271
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 10,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.308,
+   "time_sec": 1.7924
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 11,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.745,
+   "time_sec": 1.9312
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.944,
+   "time_sec": 2.0882
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.946,
+   "time_sec": 2.089
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 13,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.328,
+   "time_sec": 2.2386
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 14,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.327,
+   "time_sec": 2.4091
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 15,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.715,
+   "time_sec": 2.5451
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.98,
+   "time_sec": 2.699
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 2.6992
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 1,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.31,
+   "time_sec": 2.8528
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 2,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.32,
+   "time_sec": 3.0198
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 3,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.765,
+   "time_sec": 3.1545
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.96,
+   "time_sec": 3.3115
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.961,
+   "time_sec": 3.3149
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 5,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.329,
+   "time_sec": 3.4654
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 6,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.303,
+   "time_sec": 3.63
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 7,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.758,
+   "time_sec": 3.7679
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 7,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.727,
+   "time_sec": 3.7695
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.989,
+   "time_sec": 3.9224
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 9,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.305,
+   "time_sec": 4.0739
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 10,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.306,
+   "time_sec": 4.242
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 11,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.739,
+   "time_sec": 4.3813
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 4.5357
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 4.5402
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 13,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.305,
+   "time_sec": 4.6886
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 14,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.313,
+   "time_sec": 4.8544
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 14,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.322,
+   "time_sec": 4.8619
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 15,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.771,
+   "time_sec": 4.9936
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.994,
+   "time_sec": 5.1472
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.985,
+   "time_sec": 5.1491
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 1,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.305,
+   "time_sec": 5.2981
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 2,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.321,
+   "time_sec": 5.4672
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 3,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.765,
+   "time_sec": 5.6079
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.965,
+   "time_sec": 5.7592
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.992,
+   "time_sec": 5.7641
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 5,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.327,
+   "time_sec": 5.9144
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 6,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.301,
+   "time_sec": 6.0856
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 7,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.728,
+   "time_sec": 6.2194
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 7,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.75,
+   "time_sec": 6.2229
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 7,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.319,
+   "time_sec": 6.2229
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.975,
+   "time_sec": 6.3725
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 9,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.303,
+   "time_sec": 6.5284
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 10,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.314,
+   "time_sec": 6.6919
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 10,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.727,
+   "time_sec": 6.6948
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 11,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.729,
+   "time_sec": 6.8314
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.971,
+   "time_sec": 6.9855
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.994,
+   "time_sec": 6.987
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 13,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.314,
+   "time_sec": 7.1392
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 14,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.324,
+   "time_sec": 7.3035
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 14,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.317,
+   "time_sec": 7.3057
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 15,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.766,
+   "time_sec": 7.4455
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.964,
+   "time_sec": 7.5965
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 7.5972
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 1,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.323,
+   "time_sec": 7.749
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 2,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.329,
+   "time_sec": 7.9207
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 3,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.71,
+   "time_sec": 8.0549
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.948,
+   "time_sec": 8.2082
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 8.2137
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 5,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.305,
+   "time_sec": 8.3652
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 6,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.308,
+   "time_sec": 8.533
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 7,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.707,
+   "time_sec": 8.6684
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 7,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.323,
+   "time_sec": 8.6703
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 7,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.736,
+   "time_sec": 8.6714
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.985,
+   "time_sec": 8.8201
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 9,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.307,
+   "time_sec": 8.9715
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 10,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.309,
+   "time_sec": 9.1414
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 10,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.761,
+   "time_sec": 9.1416
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 10,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.317,
+   "time_sec": 9.1494
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 11,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.771,
+   "time_sec": 9.2777
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 9.4335
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 9.4381
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 13,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.319,
+   "time_sec": 9.5844
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.709,
+   "time_sec": 9.7521
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.725,
+   "time_sec": 9.7527
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.325,
+   "time_sec": 9.7574
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 15,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.761,
+   "time_sec": 9.8897
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "crash",
+   "midi_note": 49,
+   "velocity": 1.0,
+   "time_sec": 10.0445
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.997,
+   "time_sec": 10.0445
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.998,
+   "time_sec": 10.0466
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 3,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.722,
+   "time_sec": 10.5036
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.735,
+   "time_sec": 10.6566
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.95,
+   "time_sec": 10.6608
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.976,
+   "time_sec": 11.2703
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 1.0,
+   "time_sec": 11.2704
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 11,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.752,
+   "time_sec": 11.7279
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.751,
+   "time_sec": 11.8834
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.956,
+   "time_sec": 11.8857
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.963,
+   "time_sec": 12.4934
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.964,
+   "time_sec": 12.4942
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 3,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.755,
+   "time_sec": 12.9535
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.733,
+   "time_sec": 13.1086
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 13.111
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 7,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.319,
+   "time_sec": 13.5692
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.99,
+   "time_sec": 13.7202
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.953,
+   "time_sec": 13.7202
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 11,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.713,
+   "time_sec": 14.1781
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "hatopen",
+   "midi_note": 46,
+   "velocity": 0.727,
+   "time_sec": 14.3327
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.957,
+   "time_sec": 14.3339
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.303,
+   "time_sec": 14.6522
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.771,
+   "time_sec": 14.654
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.947,
+   "time_sec": 14.9427
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.733,
+   "time_sec": 14.9452
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.986,
+   "time_sec": 14.9453
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 2,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.317,
+   "time_sec": 15.2676
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.742,
+   "time_sec": 15.557
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.978,
+   "time_sec": 15.5579
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 6,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.319,
+   "time_sec": 15.8839
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 16.1675
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.759,
+   "time_sec": 16.1685
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.539,
+   "time_sec": 16.1723
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 10,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.559,
+   "time_sec": 16.4931
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.727,
+   "time_sec": 16.78
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 16.7845
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 13,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.959,
+   "time_sec": 16.9367
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 14,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.985,
+   "time_sec": 17.1074
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 15,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.949,
+   "time_sec": 17.2447
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 0,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 17.3914
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 0,
+   "piece": "crash",
+   "midi_note": 49,
+   "velocity": 0.957,
+   "time_sec": 17.3915
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 0,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 17.394
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 1,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.321,
+   "time_sec": 17.5423
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 2,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.319,
+   "time_sec": 17.7149
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 3,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.72,
+   "time_sec": 17.8548
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 4,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.994,
+   "time_sec": 18.0057
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 4,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 18.0085
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 5,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.308,
+   "time_sec": 18.1553
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 6,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.326,
+   "time_sec": 18.3241
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 7,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.77,
+   "time_sec": 18.4619
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 7,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.325,
+   "time_sec": 18.4641
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 7,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.763,
+   "time_sec": 18.466
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 8,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 1.0,
+   "time_sec": 18.6169
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 9,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.32,
+   "time_sec": 18.7715
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 10,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.306,
+   "time_sec": 18.9407
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 10,
+   "piece": "kick",
+   "midi_note": 36,
+   "velocity": 0.737,
+   "time_sec": 18.9416
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 11,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.748,
+   "time_sec": 19.0781
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 12,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.964,
+   "time_sec": 19.2289
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 12,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.992,
+   "time_sec": 19.2336
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 13,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.303,
+   "time_sec": 19.3832
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 14,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.326,
+   "time_sec": 19.5514
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 14,
+   "piece": "snare",
+   "midi_note": 38,
+   "velocity": 0.311,
+   "time_sec": 19.5546
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 15,
+   "piece": "hat",
+   "midi_note": 42,
+   "velocity": 0.741,
+   "time_sec": 19.6919
+  }
+ ]
+}

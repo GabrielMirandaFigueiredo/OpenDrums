@@ -1,0 +1,1097 @@
+{
+ "name": "Bobobo Ensemble",
+ "style": "Percussão",
+ "bpm": 88,
+ "meter": "4/4",
+ "swing": 0.08,
+ "feel": {
+  "snare_ms": 3,
+  "jitter_ms": 6
+ },
+ "note": "Tambores bobobo: grave marca, tenores conversam em contratempo.",
+ "sections": {
+  "intro": [
+   1,
+   2
+  ],
+  "verse": [
+   3,
+   4
+  ],
+  "chorus": [
+   5,
+   6
+  ],
+  "fill": [
+   7,
+   7
+  ],
+  "resolve": [
+   8,
+   8
+  ]
+ },
+ "section_order": [
+  "intro",
+  "verse",
+  "chorus",
+  "fill",
+  "resolve"
+ ],
+ "demo_structure": "intro 2 compassos, verso 2, refrao 2, virada 1, resolucao 1 (verso com crash no 1 quando o estilo pede)",
+ "events": [
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.985,
+   "time_sec": 0.2505
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.732,
+   "time_sec": 0.6022
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.757,
+   "time_sec": 1.2866
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.966,
+   "time_sec": 1.6129
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.764,
+   "time_sec": 1.9717
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.711,
+   "time_sec": 2.6521
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 2.9796
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.731,
+   "time_sec": 3.3267
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.763,
+   "time_sec": 3.66
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.724,
+   "time_sec": 4.0128
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.982,
+   "time_sec": 4.3391
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.727,
+   "time_sec": 4.6954
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.757,
+   "time_sec": 5.024
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.759,
+   "time_sec": 5.3792
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 5.7028
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.743,
+   "time_sec": 6.059
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.745,
+   "time_sec": 6.3865
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.713,
+   "time_sec": 6.7361
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 6,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.728,
+   "time_sec": 6.746
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 7.069
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.77,
+   "time_sec": 7.4177
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.762,
+   "time_sec": 7.7479
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.771,
+   "time_sec": 8.1024
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 14,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.736,
+   "time_sec": 8.1024
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.957,
+   "time_sec": 8.4341
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.741,
+   "time_sec": 8.7896
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.75,
+   "time_sec": 9.1114
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.728,
+   "time_sec": 9.4699
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 6,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.761,
+   "time_sec": 9.4735
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.982,
+   "time_sec": 9.7971
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.722,
+   "time_sec": 10.1513
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.754,
+   "time_sec": 10.4757
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.762,
+   "time_sec": 10.8263
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.742,
+   "time_sec": 10.8268
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.756,
+   "time_sec": 10.8307
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 11.1573
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.995,
+   "time_sec": 11.1581
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.709,
+   "time_sec": 11.1611
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 1,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.746,
+   "time_sec": 11.3331
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.708,
+   "time_sec": 11.508
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 2,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.973,
+   "time_sec": 11.5165
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 3,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.713,
+   "time_sec": 11.6647
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 3,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.731,
+   "time_sec": 11.6746
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 1.0,
+   "time_sec": 11.8395
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 11.8407
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.742,
+   "time_sec": 11.8413
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 5,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.709,
+   "time_sec": 12.0116
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.767,
+   "time_sec": 12.1975
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 6,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.948,
+   "time_sec": 12.1998
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 7,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.718,
+   "time_sec": 12.352
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.719,
+   "time_sec": 12.5227
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 12.523
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 12.5232
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 9,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.746,
+   "time_sec": 12.6903
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 10,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.997,
+   "time_sec": 12.8732
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.726,
+   "time_sec": 12.8786
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 11,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.755,
+   "time_sec": 13.0307
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 11,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.728,
+   "time_sec": 13.0355
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.991,
+   "time_sec": 13.2022
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 13.2043
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.73,
+   "time_sec": 13.205
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 13,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.768,
+   "time_sec": 13.3702
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.724,
+   "time_sec": 13.5562
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 14,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 13.5646
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 15,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.732,
+   "time_sec": 13.7111
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.976,
+   "time_sec": 13.8846
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.719,
+   "time_sec": 13.8865
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.986,
+   "time_sec": 13.8871
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 1,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.742,
+   "time_sec": 14.0523
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.713,
+   "time_sec": 14.2392
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 2,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.945,
+   "time_sec": 14.2457
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 3,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.748,
+   "time_sec": 14.3945
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 3,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.727,
+   "time_sec": 14.4027
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.966,
+   "time_sec": 14.5663
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.712,
+   "time_sec": 14.5667
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 14.5679
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 5,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.707,
+   "time_sec": 14.7385
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.771,
+   "time_sec": 14.9233
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 6,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.949,
+   "time_sec": 14.9236
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 7,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.763,
+   "time_sec": 15.0827
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 15.2485
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.733,
+   "time_sec": 15.2493
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 15.2516
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 9,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.742,
+   "time_sec": 15.4199
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 10,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 15.6017
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.745,
+   "time_sec": 15.61
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 11,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.77,
+   "time_sec": 15.7608
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 11,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.759,
+   "time_sec": 15.7632
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.715,
+   "time_sec": 15.9297
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.97,
+   "time_sec": 15.9315
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.962,
+   "time_sec": 15.9328
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 13,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.733,
+   "time_sec": 16.1071
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.728,
+   "time_sec": 16.2821
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.737,
+   "time_sec": 16.2827
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.714,
+   "time_sec": 16.2871
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.949,
+   "time_sec": 16.2902
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 15,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.734,
+   "time_sec": 16.4447
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.981,
+   "time_sec": 16.6139
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.712,
+   "time_sec": 16.6147
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.719,
+   "time_sec": 16.9627
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 4,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.715,
+   "time_sec": 17.2962
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.747,
+   "time_sec": 17.655
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.77,
+   "time_sec": 17.976
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 1.0,
+   "time_sec": 17.9791
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.732,
+   "time_sec": 18.3331
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.734,
+   "time_sec": 18.6577
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 14,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.712,
+   "time_sec": 19.0154
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 0,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.997,
+   "time_sec": 19.3424
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 2,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.748,
+   "time_sec": 19.6944
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 4,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.749,
+   "time_sec": 20.0244
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 6,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.756,
+   "time_sec": 20.3745
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 6,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.749,
+   "time_sec": 20.3824
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 8,
+   "piece": "bobobo_bass",
+   "midi_note": 41,
+   "velocity": 0.99,
+   "time_sec": 20.703
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 10,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.708,
+   "time_sec": 21.0628
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 12,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.705,
+   "time_sec": 21.3863
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 14,
+   "piece": "bobobo_tenor",
+   "midi_note": 45,
+   "velocity": 0.717,
+   "time_sec": 21.7367
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 14,
+   "piece": "bobobo_tenor2",
+   "midi_note": 47,
+   "velocity": 0.73,
+   "time_sec": 21.7431
+  }
+ ]
+}

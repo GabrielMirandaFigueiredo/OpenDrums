@@ -1,0 +1,971 @@
+{
+ "name": "Cajón Acústico",
+ "style": "Percussão",
+ "bpm": 96,
+ "meter": "4/4",
+ "swing": 0.06,
+ "feel": {
+  "snare_ms": 4,
+  "jitter_ms": 5
+ },
+ "note": "Cajon: grave no 1 e antecipacoes, slap em 2 e 4, dedos em ghost; shaker no refrao.",
+ "sections": {
+  "intro": [
+   1,
+   2
+  ],
+  "verse": [
+   3,
+   4
+  ],
+  "chorus": [
+   5,
+   6
+  ],
+  "fill": [
+   7,
+   7
+  ],
+  "resolve": [
+   8,
+   8
+  ]
+ },
+ "section_order": [
+  "intro",
+  "verse",
+  "chorus",
+  "fill",
+  "resolve"
+ ],
+ "demo_structure": "intro 2 compassos, verso 2, refrao 2, virada 1, resolucao 1 (verso com crash no 1 quando o estilo pede)",
+ "events": [
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.98,
+   "time_sec": 0.2485
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 2,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.325,
+   "time_sec": 0.568
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 6,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.314,
+   "time_sec": 1.198
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.712,
+   "time_sec": 1.5015
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 10,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.323,
+   "time_sec": 1.8232
+  },
+  {
+   "section": "intro",
+   "bar": 1,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.317,
+   "time_sec": 2.4461
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 2.7502
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 2,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.314,
+   "time_sec": 3.0756
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.948,
+   "time_sec": 3.3781
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 6,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.321,
+   "time_sec": 3.6931
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.729,
+   "time_sec": 4.0012
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 10,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.317,
+   "time_sec": 4.3264
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.962,
+   "time_sec": 4.6284
+  },
+  {
+   "section": "intro",
+   "bar": 2,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.309,
+   "time_sec": 4.9497
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.95,
+   "time_sec": 5.251
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 2,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.322,
+   "time_sec": 5.5717
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.988,
+   "time_sec": 5.8805
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 6,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.313,
+   "time_sec": 6.1993
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 6,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.752,
+   "time_sec": 6.1996
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.958,
+   "time_sec": 6.5009
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 10,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.32,
+   "time_sec": 6.8227
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 7.1293
+  },
+  {
+   "section": "verse",
+   "bar": 3,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.314,
+   "time_sec": 7.4484
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.97,
+   "time_sec": 7.7518
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 2,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.309,
+   "time_sec": 8.0696
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.963,
+   "time_sec": 8.3804
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 6,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.732,
+   "time_sec": 8.6972
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 6,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.315,
+   "time_sec": 8.701
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.991,
+   "time_sec": 9.0003
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 10,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.314,
+   "time_sec": 9.324
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.983,
+   "time_sec": 9.6308
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.734,
+   "time_sec": 9.9474
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.314,
+   "time_sec": 9.9501
+  },
+  {
+   "section": "verse",
+   "bar": 4,
+   "step": 15,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.327,
+   "time_sec": 10.096
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.991,
+   "time_sec": 10.2482
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 0,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.955,
+   "time_sec": 10.2482
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 1,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.767,
+   "time_sec": 10.4088
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 2,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 10.5723
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 3,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.727,
+   "time_sec": 10.7183
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 3,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.738,
+   "time_sec": 10.7211
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.998,
+   "time_sec": 10.876
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 10.8772
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 5,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.726,
+   "time_sec": 11.029
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 6,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.941,
+   "time_sec": 11.2013
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 7,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.733,
+   "time_sec": 11.3435
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 11.4993
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.952,
+   "time_sec": 11.4994
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 9,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.73,
+   "time_sec": 11.6576
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 10,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.99,
+   "time_sec": 11.8244
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 11,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.738,
+   "time_sec": 11.9704
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 11,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.742,
+   "time_sec": 11.9736
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.976,
+   "time_sec": 12.127
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.945,
+   "time_sec": 12.1295
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 13,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.741,
+   "time_sec": 12.277
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 14,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 12.442
+  },
+  {
+   "section": "chorus",
+   "bar": 5,
+   "step": 15,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.726,
+   "time_sec": 12.5898
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.951,
+   "time_sec": 12.7491
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 12.7507
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 1,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.766,
+   "time_sec": 12.9087
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 2,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 13.0692
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 3,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.712,
+   "time_sec": 13.218
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 3,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.711,
+   "time_sec": 13.2191
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.978,
+   "time_sec": 13.3731
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.976,
+   "time_sec": 13.3807
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 5,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.739,
+   "time_sec": 13.5263
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 6,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.968,
+   "time_sec": 13.6996
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 7,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.319,
+   "time_sec": 13.8459
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 7,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.762,
+   "time_sec": 13.8462
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.953,
+   "time_sec": 13.9994
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 8,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 14.0017
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 9,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.769,
+   "time_sec": 14.1536
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 10,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 1.0,
+   "time_sec": 14.3193
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 11,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.76,
+   "time_sec": 14.4647
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 11,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.758,
+   "time_sec": 14.4656
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.962,
+   "time_sec": 14.626
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.977,
+   "time_sec": 14.6275
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 13,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.75,
+   "time_sec": 14.7861
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.976,
+   "time_sec": 14.9513
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 14,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.731,
+   "time_sec": 14.9517
+  },
+  {
+   "section": "chorus",
+   "bar": 6,
+   "step": 15,
+   "piece": "shaker",
+   "midi_note": 70,
+   "velocity": 0.754,
+   "time_sec": 15.0896
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.996,
+   "time_sec": 15.252
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 0,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.564,
+   "time_sec": 15.2523
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 2,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.538,
+   "time_sec": 15.5754
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.706,
+   "time_sec": 15.8807
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 6,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.766,
+   "time_sec": 16.2026
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.97,
+   "time_sec": 16.5005
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 8,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.99,
+   "time_sec": 16.5044
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 9,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.98,
+   "time_sec": 16.6569
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 10,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.963,
+   "time_sec": 16.8252
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 11,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 0.972,
+   "time_sec": 16.9704
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 12,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.323,
+   "time_sec": 17.1234
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 13,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.309,
+   "time_sec": 17.2848
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.305,
+   "time_sec": 17.4453
+  },
+  {
+   "section": "fill",
+   "bar": 7,
+   "step": 15,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.326,
+   "time_sec": 17.5961
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 0,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 1.0,
+   "time_sec": 17.7509
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 2,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.321,
+   "time_sec": 18.0739
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 4,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 18.3793
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 6,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.302,
+   "time_sec": 18.693
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 6,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.707,
+   "time_sec": 18.6979
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 8,
+   "piece": "cajon_bass",
+   "midi_note": 36,
+   "velocity": 0.972,
+   "time_sec": 19.002
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 10,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.318,
+   "time_sec": 19.3207
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 12,
+   "piece": "cajon_slap",
+   "midi_note": 38,
+   "velocity": 1.0,
+   "time_sec": 19.6309
+  },
+  {
+   "section": "resolve",
+   "bar": 8,
+   "step": 14,
+   "piece": "cajon_tap",
+   "midi_note": 37,
+   "velocity": 0.302,
+   "time_sec": 19.9423
+  }
+ ]
+}

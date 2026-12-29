@@ -3,12 +3,10 @@ name: Página de download (GitHub Pages)
 # Publica docs/ (index.html trilíngue + assets) no GitHub Pages:
 # https://gabrielmirandafigueiredo.github.io/OpenDrums/
 # Pré-requisito único: Settings > Pages > Source = "GitHub Actions".
-# (Alternativa sem workflow: Source = branch main, pasta /docs.)
-# Demos MP3 dos kits NÃO estão no repositório (ver docs/assets/LEIA-ME.md):
-# os players da página só tocam depois que os .mp3 forem adicionados a
-# docs/assets/ por fora do conector de push (binário) ou virarem assets
-# de release com os links ajustados. Garage Kit: demo fora até a decisão
-# sobre os pedidos extras do autor do ShittyKit (NOTICE.md, seção 4).
+# Demos MP3 dos kits: versionados como docs/assets/*.mp3.b64 (o push do
+# conector só aceita UTF-8) e decodificados aqui antes do upload, para os
+# players de peças/levadas funcionarem. Garage incluído: Gabriel decidiu
+# download opcional separado com originais (29/12/2026).
 on:
   push:
     branches: [main]
@@ -32,6 +30,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Decodificar demos MP3 (.b64 -> .mp3)
+        run: |
+          shopt -s nullglob
+          for f in docs/assets/*.mp3.b64; do
+            base64 -d "$f" > "${f%.b64}"
+            echo "decodificado: ${f%.b64} ($(stat -c%s "${f%.b64}") bytes)"
+          done
+          ls -lh docs/assets/*.mp3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

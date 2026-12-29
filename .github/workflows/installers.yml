@@ -5,9 +5,14 @@ name: Instaladores do OpenDrums (Windows, Linux e Mac)
 # Padrao both+per-kit: principal (plugin+Studio sem bleed) + pacote
 # -sem-bleed por kit + pacote -com-bleed opt-in (kits com bleed na
 # fonte; Studio so com bleed, pois o sem ja vai incluso).
-# Os packs (GBs) NAO vivem no repo. O CI baixa o arquivo de packs de
-# vars.PACKS_ARCHIVE_URL (tar.zst com um diretorio por kit; pode ser
-# .partNN concatenado). Sem essa variavel, sai so o plugin, com aviso.
+# Os packs (GBs) NAO vivem no repo e NAO sao hospedados a mao (o
+# browser nao aceita upload das partes de 1,9 GB). O job `packs` baixa
+# cada fonte oficial pinada (conversao/ci_packs.py), converte no
+# Actions e publica opendrums-pack-<kit>.tar.zst[.partNN] numa
+# prerelease packs-v<versao>; o job `build` baixa esses assets.
+# Asset ja existente na prerelease = kit pulado (cache entre reruns;
+# apague o asset para reconverter). Push/PR nao convertem packs:
+# compilam so o plugin, como checagem.
 # Release: somente em tag v* -- e so com autorizacao de Gabriel.
 # Push/PR compilam o plugin (sem packs, sem release) como checagem.
 # Nomes dos instaladores principais (Check for Updates procura estes):
@@ -23,6 +28,7 @@ on:
     inputs:
       bleed: {type: choice, options: [both, none, full], default: both}
       mode:  {type: choice, options: [bundle, per-kit, plugin-only], default: per-kit}
+      packs: {type: choice, options: [convert, none], default: convert}
   push:
     branches: [main]
     tags: ["v*"]
@@ -36,7 +42,83 @@ env:
   BLEED: ${{ inputs.bleed || 'both' }}
   MODE: ${{ inputs.mode || 'per-kit' }}
 jobs:
+  packs:
+    # Um job por kit, em paralelo: baixa a fonte oficial pinada,
+    # converte com os conversores do repo e sobe o tar.zst do pack
+    # como asset da prerelease packs-v<versao>. So em tag/dispatch.
+    if: >-
+      (startsWith(github.ref, 'refs/tags/v') ||
+       github.event_name == 'workflow_dispatch') &&
+      inputs.packs != 'none' && inputs.mode != 'plugin-only'
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: [studio-kit, arena-kit, jazz-kit, rusty-kit, unruly-kit,
+              vintage-kit, brushes-kit, naked-kit, frankensnare,
+              hat-with-the-phat, metal-kit, garage-kit, extreme-kit,
+              percussao]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versao e tag dos packs
+        shell: bash
+        run: |
+          V="$OD_VERSION"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            V="${GITHUB_REF_NAME#v}"
+            echo "OD_VERSION=$V" >> "$GITHUB_ENV"
+          fi
+          echo "PACKS_TAG=packs-v$V" >> "$GITHUB_ENV"
+      - name: Kit ja convertido nesta versao?
+        id: cache
+        shell: bash
+        run: |
+          if gh release view "$PACKS_TAG" --json assets \
+               -q '.assets[].name' 2>/dev/null \
+             | grep -q "^opendrums-pack-${{ matrix.kit }}\.tar\.zst"; then
+            echo "asset ja existe em $PACKS_TAG; pulando conversao"
+            echo "hit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Liberar disco (Crocell extraido tem 8,4 GB)
+        if: steps.cache.outputs.hit != 'true'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android \
+            /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - name: Dependencias da conversao
+        if: steps.cache.outputs.hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libsndfile1 python3-numpy zstd unzip aria2
+      - name: Baixar fonte, converter e empacotar ${{ matrix.kit }}
+        if: steps.cache.outputs.hit != 'true'
+        shell: bash
+        run: |
+          # conversores usam ROOT = ~/workspace/opendrums
+          mkdir -p ~/workspace
+          ln -sfn "$GITHUB_WORKSPACE" ~/workspace/opendrums
+          python3 conversao/ci_packs.py all "${{ matrix.kit }}"
+          ls -lh dist-packs/
+      - name: Publicar pack na prerelease ${{ env.PACKS_TAG }}
+        if: steps.cache.outputs.hit != 'true'
+        shell: bash
+        run: |
+          gh release view "$PACKS_TAG" >/dev/null 2>&1 || \
+            gh release create "$PACKS_TAG" --prerelease \
+              --title "Packs convertidos $PACKS_TAG (CI)" \
+              --notes "Packs por kit convertidos no GitHub Actions a partir das fontes oficiais pinadas (conversao/ci_packs.py). Assets internos do instalador; nao e a release do plugin."
+          gh release upload "$PACKS_TAG" dist-packs/* --clobber
   build:
+    needs: packs
+    if: >-
+      always() &&
+      (needs.packs.result == 'success' || needs.packs.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
@@ -51,32 +133,48 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         run: echo "OD_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
-      # Packs sao opcionais: se packs-src/ ja existir no workspace (cache/
-      # runner proprio) usa; senao baixa de vars.PACKS_ARCHIVE_URL em
-      # tag/dispatch; sem packs o workflow NAO falha -- sai instalador so
-      # do plugin, com aviso (principal sem Studio incluso).
-      - name: Baixar packs (se configurado, so tag/dispatch)
+      # Packs convertidos pelo job `packs` (prerelease packs-v<versao>).
+      # Em push/PR o job packs e pulado e sai so o plugin, com aviso.
+      - name: zstd para extrair packs
         if: >-
-          vars.PACKS_ARCHIVE_URL != '' &&
           (startsWith(github.ref, 'refs/tags/v') ||
-           github.event_name == 'workflow_dispatch')
+           github.event_name == 'workflow_dispatch') &&
+          inputs.packs != 'none' && inputs.mode != 'plugin-only'
         shell: bash
         run: |
-          if [ -d packs-src ]; then echo "packs-src ja presente"; ls packs-src; exit 0; fi
-          mkdir -p packs-src
-          URL="${{ vars.PACKS_ARCHIVE_URL }}"
-          if [[ "$URL" == *.part00 ]]; then
-            # Archive em partes (asset GitHub < 2 GiB): .part00, .part01, ...
-            BASE="${URL%.part00}"; : > packs.tar.zst; i=0
-            while :; do printf -v PART "part%02d" "$i"
-              if curl -fL "$BASE.$PART" >> packs.tar.zst; then i=$((i+1));
-              elif [ "$i" -gt 0 ]; then break; else exit 1; fi; done
-            echo "partes baixadas: $i"
-          else
-            curl -fL "$URL" -o packs.tar.zst
-          fi
-          tar --zstd -xf packs.tar.zst -C packs-src
+          command -v zstd >/dev/null && exit 0
+          case "${{ matrix.name }}" in
+            linux) sudo apt-get update && sudo apt-get install -y zstd ;;
+            macos) brew install zstd ;;
+            windows) choco install zstandard -y --no-progress ;;
+          esac
+      - name: Baixar packs convertidos (so tag/dispatch)
+        if: >-
+          (startsWith(github.ref, 'refs/tags/v') ||
+           github.event_name == 'workflow_dispatch') &&
+          inputs.packs != 'none' && inputs.mode != 'plugin-only'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="$OD_VERSION"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; fi
+          mkdir -p packs-dl packs-src
+          gh release download "packs-v$V" --dir packs-dl \
+            --pattern 'opendrums-pack-*.tar.zst*'
+          # remonta partes > 1,9 GB (metal-kit)
+          for p in packs-dl/*.tar.zst.part00; do
+            [ -e "$p" ] || continue
+            base="${p%.part00}"
+            cat "$base".part* > "$base" && rm "$base".part*
+          done
+          for t in packs-dl/*.tar.zst; do
+            echo "extraindo $t"
+            tar --zstd -xf "$t" -C packs-src && rm "$t"
+          done
+          rmdir packs-dl
           ls packs-src
+          du -sh packs-src
       - name: Garage opcional separado (fora do principal/bundle)
         shell: bash
         run: |

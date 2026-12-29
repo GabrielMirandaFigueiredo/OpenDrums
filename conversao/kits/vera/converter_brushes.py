@@ -18,7 +18,7 @@ from sfz_parse import parse_sfz
 from pack_writer import write_pack, make_sem_bleed
 
 ROOT = Path.home() / "workspace/opendrums"
-SRC = ROOT / "fontes/swirly-drums"
+SRC = (ROOT / "fontes/swirly-drums").resolve()  # CI: ROOT e symlink
 OUT = ROOT / "packs/brushes-kit"
 OUT_SB = ROOT / "packs/brushes-kit-sem-bleed"
 

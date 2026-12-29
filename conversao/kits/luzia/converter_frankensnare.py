@@ -21,7 +21,7 @@ import packlib
 from sfz_reader import parse_sfz
 
 ROOT = Path.home() / "workspace/opendrums"
-SRC = ROOT / "fontes/frankensnare-src"
+SRC = (ROOT / "fontes/frankensnare-src").resolve()  # CI: ROOT e symlink
 COMMIT = "9151c2d79fcbb73c65d63f78918d4ba7abc91a81"
 
 # peça -> (label, diâmetro, profundidade, [(articulação, base_mapping)])

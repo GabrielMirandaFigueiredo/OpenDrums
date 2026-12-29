@@ -22,7 +22,7 @@ from converter_frankensnare import layers_from_mapping
 import converter_frankensnare as cf
 
 ROOT = Path.home() / "workspace/opendrums"
-SRC = ROOT / "fontes/hat-with-the-phat-src"
+SRC = (ROOT / "fontes/hat-with-the-phat-src").resolve()  # CI: ROOT e symlink
 COMMIT = "afa76f2c9c88e2e27d72a0c2216b1eae3c47b835"
 cf.SRC = SRC  # layers_from_mapping lê da fonte do Hat
 

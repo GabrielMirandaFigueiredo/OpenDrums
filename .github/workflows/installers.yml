@@ -38,10 +38,10 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.2"
-  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.2
-  # reaproveita packs-v0.1.1 (9 kits ja convertidos); so os 5 Karoryfer
-  # que falharam na validacao convertem e entram na mesma prerelease.
+  OD_VERSION: "0.1.3"
+  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.3
+  # reaproveita packs-v0.1.1 (11/14 kits ja convertidos); so brushes,
+  # frankensnare e hat convertem e entram na mesma prerelease.
   # Subir PACKS_VERSION so quando os packs precisarem reconverter.
   PACKS_VERSION: "0.1.1"
   BLEED: ${{ inputs.bleed || 'both' }}

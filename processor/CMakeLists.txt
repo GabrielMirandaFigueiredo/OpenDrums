@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(OpenDrums VERSION 0.1.5 LANGUAGES C CXX)
+project(OpenDrums VERSION 0.1.6 LANGUAGES C CXX)
 
 # Processor JUCE do OpenDrums (Yaguareté Audio), stack do Mr. M:
 # C++17 + JUCE 8.0.9, VST3 + Standalone (+AU no macOS). Nada publicado.

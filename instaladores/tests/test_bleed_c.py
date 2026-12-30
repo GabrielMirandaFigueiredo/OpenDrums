@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Testes Bleed C: padrao sem bleed, tamanhos reais, include Windows."""
-import json, subprocess, sys, tempfile
+import json, re, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent / "tools"))
 import estimate_sizes as es
@@ -50,6 +50,11 @@ with tempfile.TemporaryDirectory() as td:
         assert out.returncode == 0, out.stderr
         text = inc.read_text()
         assert expect in text, text
+        # Inno Setup: Name so letras/digitos/underscore (hifen = erro
+        # "Name invalido" no ISCC, v0.1.4); Components casa com o Name.
+        names = re.findall(r'^Name: "([^"]+)"', text, re.M)
+        assert names and all(re.fullmatch(r"[A-Za-z0-9_]+", n) for n in names), names
+        assert "kit_studio_kit" in names and "Components: kit_studio_kit;" in text, text
         if variant == "none":
             assert "Types: full compact custom; Flags: fixed" in text, text
 print("test_bleed_c OK")

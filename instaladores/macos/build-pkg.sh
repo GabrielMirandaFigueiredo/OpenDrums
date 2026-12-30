@@ -56,6 +56,9 @@ build_kit_pkg() {
   cp -R "$WORK/staged-$id-$variant/$id" "$KR/$LIB/"
   pkgbuild --root "$KR" --identifier "com.yaguareteaudio.opendrums.kit.$id.$suffix" \
     --version "$VERSION" --install-location / "$dest"
+  # Nao acumular staged+root de cada kit (2 copias por kit/variante):
+  # com 14 kits isso estoura o disco do runner (IO error na v0.1.4).
+  rm -rf "$WORK/staged-$id-$variant" "$KR"
 }
 
 # Principal: plugin + Studio sem bleed (Bleed C), sempre.
@@ -75,9 +78,10 @@ elif [ "$MODE" != bundle ]; then
 fi
 pkgbuild --root "$ROOT" --identifier com.yaguareteaudio.opendrums.plugin \
   --version "$VERSION" --install-location / "$WORK/plugin.pkg"
+rm -rf "$ROOT" "$WORK/staged-studio-incluso"
 
 if [ "$MODE" = per-kit ]; then
-  cp "$WORK/plugin.pkg" "$OUT/OpenDrums-macOS.pkg"
+  cp "$WORK/plugin.pkg" "$OUT/OpenDrums-macOS.pkg"; rm -f "$WORK/plugin.pkg"
   for id in $(kit_ids); do
     VARIANTS=""
     [ "$BLEED" != full ] && [ "$id" != studio-kit ] && VARIANTS="none"
@@ -91,7 +95,7 @@ if [ "$MODE" = per-kit ]; then
     done
   done
 elif [ "$MODE" = plugin-only ]; then
-  cp "$WORK/plugin.pkg" "$OUT/OpenDrums-macOS.pkg"
+  cp "$WORK/plugin.pkg" "$OUT/OpenDrums-macOS.pkg"; rm -f "$WORK/plugin.pkg"
 else
   # bundle: variante unica (both = sem bleed, leve); escolha por kit
   # na instalacao personalizada. Studio entra como kit desmarcavel aqui.
@@ -122,11 +126,14 @@ else
   productbuild --distribution "$DIST_XML" --package-path "$WORK" "$OUT/OpenDrums-macOS.pkg"
 fi
 
-DMG_DIR="$WORK/dmg"; mkdir -p "$DMG_DIR"; cp "$OUT"/*.pkg "$DMG_DIR/"
+# DMG so com o principal: copiar TODOS os .pkg de kits duplicava GBs
+# e estourou o disco/IO do runner na v0.1.4. Kits sao assets separados.
+DMG_DIR="$WORK/dmg"; mkdir -p "$DMG_DIR"; cp "$OUT/OpenDrums-macOS.pkg" "$DMG_DIR/"
+df -h "$OUT" || true
 cat > "$DMG_DIR/LEIA-ME.txt" <<'EOF'
 OpenDrums para macOS
-1. Abra o .pkg principal (plugin + Studio sem bleed) e os .pkg dos
-   kits opcionais que baixou (-sem-bleed e o padrao; -com-bleed e
+1. Abra o .pkg principal neste DMG (plugin + Studio sem bleed) e
+   os .pkg dos kits opcionais baixados separadamente (-sem-bleed e o padrao; -com-bleed e
    opt-in, com vazamento entre microfones e download maior).
    VST3/AU em /Library/Audio/Plug-Ins, standalone em /Applications,
    kits em /Library/Application Support/Yaguarete Audio/OpenDrums/packs.

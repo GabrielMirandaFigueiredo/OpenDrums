@@ -502,8 +502,11 @@ private:
         // Fita crepe rasgada + nome à mão em caneta azul (como no v5).
         auto r = juce::Rectangle<float>(float(b.getWidth()) - 4.0f,
                                         juce::jmax(22.0f, b.getHeight() * 0.045f))
-                     .withCentre({b.getCentreX(),
-                                  b.getBottom() - juce::jmax(22.0f, b.getHeight() * 0.045f) / 2.0f - 2.0f});
+                     .withCentre(juce::Point<float>(
+                         float(b.getCentreX()),
+                         float(b.getBottom())
+                             - juce::jmax(22.0f, float(b.getHeight()) * 0.045f) / 2.0f
+                             - 2.0f));
         juce::Random rng(seed_ * 7919 + tapeName_.length() * 131);
         juce::Path tape;
         const int steps = 8;

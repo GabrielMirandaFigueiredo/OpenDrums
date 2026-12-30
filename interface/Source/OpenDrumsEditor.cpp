@@ -5,8 +5,16 @@
 #include "AuditionPlayer.h"
 #include "UpdateService.h"
 
+#ifndef OPENDRUMS_VERSION_STRING
+#define OPENDRUMS_VERSION_STRING "0.1.7"
+#endif
+
 namespace od
 {
+// Tempos (seminimas) por compasso p/ loop/regua do groove:
+// 6/8 e 3/4 duram 3 seminimas; o resto da biblioteca e 4/4.
+inline double beatsPerBarFor(const juce::String& meter)
+{ return (meter == "6/8" || meter == "3/4") ? 3.0 : 4.0; }
 // ---------------------------------------------------------------- páginas
 class KitPage : public juce::Component
 {
@@ -88,6 +96,8 @@ public:
     void setAuditionEnabled(bool e) { player.setEnabled(e); }
     // Biblioteca mudou (importou/removeu): reconstrói "Meus kits".
     void refreshImportedKits() { rebuildBrowser(); sync(); resized(); }
+    const std::vector<int>& installedKitIndices() const
+    { return installedKits; }
 
     void audition(int piece, int zone, int velocity)
     {
@@ -121,8 +131,8 @@ public:
     {
         bool imported = st.importedKitId.isNotEmpty();
         for (int i = 0; i < numKits; ++i)
-            if (factoryRows[i] != nullptr)
-                factoryRows[i]->setToggleState(! imported && i == st.kit,
+            if (factoryRowByKit[i] != nullptr)
+                factoryRowByKit[i]->setToggleState(! imported && i == st.kit,
                                                juce::dontSendNotification);
         for (size_t i = 0; i < importedKits.size(); ++i)
             if (importedRows[(int) i] != nullptr)
@@ -156,10 +166,10 @@ public:
     void ensureSelectedKitVisible()
     {
         if (st.importedKitId.isNotEmpty()
-            || factoryRows[st.kit] == nullptr
+            || factoryRowByKit[st.kit] == nullptr
             || kitViewport.getHeight() <= 0)
             return;
-        const int rowY = factoryRows[st.kit]->getY();
+        const int rowY = factoryRowByKit[st.kit]->getY();
         const int viewY = kitViewport.getViewPositionY();
         const int viewH = kitViewport.getHeight();
         if (rowY < viewY)
@@ -224,6 +234,8 @@ private:
         kitContent.removeAllChildren();
         factoryRows.clear(); importedRows.clear(); browserHeaders.clear();
         browserItems.clear();
+        for (auto*& row : factoryRowByKit) row = nullptr;
+        installedKits.clear();
         auto header = [this](const char* text)
         {
             auto* l = browserHeaders.add(new juce::Label());
@@ -265,17 +277,32 @@ private:
         importRow->onClick = [this] { if (onImportRequested) onImportRequested(); };
         kitContent.addAndMakeVisible(importRow);
         browserItems.push_back({ importRow, 44 });
-        auto* downloadRow = importedRows.add(new GlassRow(
-            U("⬇ Baixar kits…"), U("Sem bleed padrão · com bleed opt-in")));
-        downloadRow->onClick = [this] {
-            if (onDownloadRequested) onDownloadRequested(); };
-        kitContent.addAndMakeVisible(downloadRow);
-        browserItems.push_back({ downloadRow, 44 });
-        header("KITS DE FÁBRICA");
+        // Só kits baixados/instalados (pedido Gabriel, teste v0.1.6):
+        // o resto mora na tela "Baixar kits", entrada separada abaixo.
+        // Studio entra sempre: vem incluso no instalador.
+        header("KITS INSTALADOS");
         for (int i = 0; i < numKits; ++i)
         {
-            auto* row = factoryRows.add(
-                new GlassRow(U(kits[i].name), U(kits[i].character)));
+            const auto* entry = kitdl::catalogEntryForId(kits[i].id);
+            const auto installed = entry != nullptr
+                ? kitdl::detectInstalled(*entry)
+                : kitdl::InstalledState {};
+            const bool included = entry != nullptr && entry->includedNoBleed;
+            if (! installed.any() && ! included) continue;
+            installedKits.push_back(i);
+            juce::String variant;
+            if (installed.noBleed && installed.bleed)
+                variant = U(" · sem + com bleed");
+            else if (installed.bleed)
+                variant = U(" · com bleed");
+            else if (installed.noBleed)
+                variant = included ? U(" · incluso, sem bleed")
+                                   : U(" · sem bleed");
+            else
+                variant = U(" · incluso no instalador");
+            auto* row = factoryRows.add(new GlassRow(
+                U(kits[i].name), U(kits[i].character) + variant));
+            factoryRowByKit[i] = row;
             row->setRadioGroupId(1);
             row->setClickingTogglesState(true);
             row->onClick = [this, i] {
@@ -287,6 +314,13 @@ private:
             kitContent.addAndMakeVisible(row);
             browserItems.push_back({ row, 44 });
         }
+        auto* downloadRow = importedRows.add(new GlassRow(
+            U("⬇ Baixar kits…"),
+            U("Kits opcionais da release oficial · sem bleed padrão")));
+        downloadRow->onClick = [this] {
+            if (onDownloadRequested) onDownloadRequested(); };
+        kitContent.addAndMakeVisible(downloadRow);
+        browserItems.push_back({ downloadRow, 44 });
         layoutBrowser();
     }
     void layoutBrowser()
@@ -308,7 +342,7 @@ private:
         {
             swapBox.addItem(U("Peça do kit importado"), 1);
             swapBox.setSelectedId(1, juce::dontSendNotification);
-            swapNote.setText(U("Acabamento genérico. Troca por peça avulsa: na integração."),
+            swapNote.setText(U("Kit importado: acabamento genérico na cena."),
                              juce::dontSendNotification);
         }
         else if (st.piece == 1)
@@ -324,9 +358,7 @@ private:
                                       ? 100 + st.frankenSnare
                                       : st.snareVariant + 1,
                                   juce::dontSendNotification);
-            swapNote.setText(host.hosted
-                                 ? U("Troca sonora no motor; sprite só p/ caixa de kit.")
-                                 : U("Troca visível por sprite; som entra no plugin."),
+            swapNote.setText(U("A troca vale p/ o som e p/ a cena."),
                              juce::dontSendNotification);
         }
         else if (st.piece == 6)
@@ -336,7 +368,7 @@ private:
             swapBox.addItem(U("Hat With The Phat 20\" down"), 3);
             swapBox.setSelectedId(st.hihat20 ? (st.hihat20Down ? 3 : 2) : 1,
                                   juce::dontSendNotification);
-            swapNote.setText(U("20\" = escala 20/14 do sprite (spec §5); render próprio pendente."),
+            swapNote.setText(U("Chimbal de dois rides de 20\" no lugar do 14\"."),
                              juce::dontSendNotification);
         }
         else
@@ -376,6 +408,8 @@ private:
     AuditionPlayer player;
     juce::Viewport kitViewport; juce::Component kitContent;
     juce::OwnedArray<GlassRow> factoryRows, importedRows;
+    GlassRow* factoryRowByKit[numKits] = {};
+    std::vector<int> installedKits;   // índices visíveis no menu
     juce::OwnedArray<juce::Label> browserHeaders;
     std::vector<std::pair<juce::Component*, int>> browserItems;
     std::vector<sfz::ImportedKitInfo> importedKits;
@@ -794,7 +828,8 @@ public:
         // régua do transporte com playhead
         auto ruler = rulerArea.toFloat();
         g.setColour(juce::Colour(0x33ffffff));
-        int beats = selectedVariant().bars * 4;
+        int beats = (int) (selectedVariant().bars
+                           * beatsPerBarFor(selectedVariant().meter));
         for (int i = 0; i <= beats; ++i)
         {
             float x = ruler.getX() + ruler.getWidth() * (float) i / (float) beats;
@@ -869,8 +904,14 @@ private:
     {
         if (libraryData.fromIndex && v.midiRel.isNotEmpty())
             return libraryData.bibliotecaDir.getChildFile(v.midiRel);
-        return juce::File(OPENDRUMS_GROOVES_DIR)   // fallback placeholder
+        auto dev = juce::File(OPENDRUMS_GROOVES_DIR) // fallback placeholder
             .getChildFile(juce::String(grooves[v.groove].file) + ".mid");
+        if (dev.existsAsFile()) return dev;
+        // Instalado: o caminho de build não existe; usa o embutido.
+        if (auto embedded = embeddedDataRoot(); embedded != juce::File())
+            return embedded.getChildFile("grooves/humanizados")
+                .getChildFile(juce::String(grooves[v.groove].file) + ".mid");
+        return dev;
     }
     static const juce::String& fieldOf(const GrooveVariant& v, int c)
     {
@@ -893,8 +934,16 @@ private:
         if (host.onGroovePlay)
         {
             auto& v = selectedVariant();
-            host.onGroovePlay(midiFileFor(v), st.grooveBpm, v.bars, on);
-            notifyParams();
+            if (! host.onGroovePlay(midiFileFor(v), st.grooveBpm, v.bars,
+                                    beatsPerBarFor(v.meter), on)
+                && on)
+            {   // .mid não carregou: não finge play (host nomeou o erro)
+                st.groovePlaying = false;
+                stopTimer();
+                playhead = 0.0f;
+            }
+            else
+                notifyParams();
         }
         sync();
     }
@@ -910,7 +959,8 @@ private:
         if (adoptTempo) st.grooveBpm = v.bpm;
         if (st.groovePlaying && host.onGroovePlay)
         {   // trocar de variante tocando troca o loop no motor
-            host.onGroovePlay(midiFileFor(v), st.grooveBpm, v.bars, true);
+            host.onGroovePlay(midiFileFor(v), st.grooveBpm, v.bars,
+                              beatsPerBarFor(v.meter), true);
             notifyParams();
         }
         sync();
@@ -1131,7 +1181,8 @@ private:
             playhead = (float) host.groovePosition01(); // playhead do motor
         else
         {
-            float beats = (float) selectedVariant().bars * 4.0f;
+            float beats = (float) (selectedVariant().bars
+                                   * beatsPerBarFor(selectedVariant().meter));
             playhead += (float) st.grooveBpm / 60.0f / 30.0f / beats;
             if (playhead >= 1.0f) playhead -= 1.0f;
         }
@@ -1239,7 +1290,7 @@ public:
 
         scaleLabel.setText("Tamanho da interface", juce::dontSendNotification);
         addAndMakeVisible(scaleLabel);
-        for (auto pct : { 65, 80, 100, 125, 160 })
+        for (auto pct : { 100, 125, 160 })  // 65/80% quebravam o layout (QA v0.1.7)
             scaleBox.addItem(juce::String(pct) + "%", pct);
         scaleBox.setSelectedId(100, juce::dontSendNotification);
         scaleBox.onChange = [this] {
@@ -1313,7 +1364,8 @@ public:
         status.setFont(12.5f);
         status.setColour(juce::Label::textColourId, amberSoft);
         addAndMakeVisible(status);
-        about.setText(U("OpenDrums · Yaguareté Audio — bateria acústica fotorrealista."),
+        about.setText(U("OpenDrums v" OPENDRUMS_VERSION_STRING
+                        " · Yaguareté Audio — bateria acústica fotorrealista."),
                       juce::dontSendNotification);
         about.setFont(12.5f); about.setColour(juce::Label::textColourId, inkDim);
         addAndMakeVisible(about);
@@ -1395,7 +1447,7 @@ public:
         auto b = getLocalBounds().reduced(28, 18);
         learnCard = b.removeFromLeft(520);
         b.removeFromLeft(20);
-        libraryCard = b.removeFromTop(344);
+        libraryCard = b.removeFromTop(280);
         b.removeFromTop(16);
         generalCard = b;
 
@@ -1437,24 +1489,24 @@ public:
         }
 
         auto gen = generalCard.reduced(18, 12).withTrimmedTop(38);
-        auto scaleRow = gen.removeFromTop(38);
+        auto scaleRow = gen.removeFromTop(34);
         scaleLabel.setBounds(scaleRow.removeFromLeft(170));
         scaleBox.setBounds(scaleRow.removeFromLeft(130).reduced(0, 2));
-        gen.removeFromTop(8);
-        bleedToggle.setBounds(gen.removeFromTop(30).removeFromLeft(320).reduced(0, 3));
-        ramToggle.setBounds(gen.removeFromTop(30).removeFromLeft(360).reduced(0, 3));
-        loudnessToggle.setBounds(gen.removeFromTop(30).removeFromLeft(320).reduced(0, 3));
-        streamingLabel.setBounds(gen.removeFromTop(20));
+        gen.removeFromTop(6);
+        bleedToggle.setBounds(gen.removeFromTop(28).removeFromLeft(320).reduced(0, 2));
+        ramToggle.setBounds(gen.removeFromTop(28).removeFromLeft(360).reduced(0, 2));
+        loudnessToggle.setBounds(gen.removeFromTop(28).removeFromLeft(320).reduced(0, 2));
+        streamingLabel.setBounds(gen.removeFromTop(18));
         gen.removeFromTop(2);
-        auto btnRow = gen.removeFromTop(40);
+        auto btnRow = gen.removeFromTop(36);
         updates.setBounds(btnRow.removeFromLeft(200).reduced(0, 3));
         btnRow.removeFromLeft(10);
         donate.setBounds(btnRow.removeFromLeft(110).reduced(0, 3));
         btnRow.removeFromLeft(10);
         guideButton.setBounds(btnRow.removeFromLeft(180).reduced(0, 3));
-        gen.removeFromTop(8);
-        status.setBounds(gen.removeFromTop(24));
-        about.setBounds(gen.removeFromTop(40));
+        gen.removeFromTop(6);
+        status.setBounds(gen.removeFromTop(22));
+        about.setBounds(gen.removeFromTop(36));
     }
 
 private:
@@ -1492,7 +1544,7 @@ private:
         if (host.onMidiLearn) host.onMidiLearn(learning);
         status.setText(learning >= 0
             ? (host.hosted ? U("Aguardando CC… mova um controle MIDI.")
-                           : U("Aguardando CC… (esqueleto: entrada MIDI entra com o motor)"))
+                           : U("Aguardando CC… mova um controle MIDI."))
             : "", juce::dontSendNotification);
     }
 public:
@@ -1635,16 +1687,11 @@ OpenDrumsEditor::OpenDrumsEditor()
     presetLabel.setColour(juce::Label::textColourId, inkDim);
     presetLabel.setFont(11.5f);
     addAndMakeVisible(presetLabel);
-    // 74 presets agrupados por kit: escolher preset de outro kit
-    // troca o kit junto. Id = kit*10 + indice + 1.
-    for (int k = 0; k < numKits; ++k)
-    {
-        presetBox.addSectionHeading(U(kits[k].name));
-        for (int i = 0; i < factoryPresetCount[k]; ++i)
-            presetBox.addItem(U(factoryPresetNames[k][i]), k * 10 + i + 1);
-    }
-    presetBox.setSelectedId(1, juce::dontSendNotification);
-    presetBox.setTooltip(U("Preset de fábrica (esquema 6/kit em proposta, aguardando aprovação) — clicar aplica o som e troca o kit se for de outro"));
+    // Presets agrupados por kit INSTALADO (mesma regra do menu
+    // esquerdo; rebuildPresetBox apos o KitPage existir e a cada
+    // refresh da biblioteca). Id = kit*10 + indice + 1.
+    presetBox.setTextWhenNothingSelected("Preset");
+    presetBox.setTooltip(U("Preset de fábrica — clicar aplica o som e troca o kit se for de outro"));
     presetBox.onChange = [this] {
         const int id = presetBox.getSelectedId() - 1;
         if (id < 0) return;
@@ -1709,25 +1756,20 @@ OpenDrumsEditor::OpenDrumsEditor()
     reverbLabel.setJustificationType(juce::Justification::centred);
     addAndMakeVisible(reverbLabel);
 
-    // Desfazer/refazer + comparação A/B (topo, ao lado do preset).
+    // Desfazer/refazer + Check for Updates (topo, ao lado do preset;
+    // padrão Mr. M — visível em qualquer tela, pedido Gabriel v0.1.6).
     undoButton.setButtonText(U("↶"));
     redoButton.setButtonText(U("↷"));
     undoButton.onClick = [this] { undo(); };
     redoButton.onClick = [this] { redo(); };
     addAndMakeVisible(undoButton);
     addAndMakeVisible(redoButton);
-    for (auto* b : { &abAButton, &abBButton })
-    {
-        b->setRadioGroupId(11);
-        b->setClickingTogglesState(true);
-        addAndMakeVisible(b);
-    }
-    abAButton.setTooltip(U("Estado A — clique p/ comparar; editar mexe só no slot ativo"));
-    abBButton.setTooltip(U("Estado B — clique p/ comparar; editar mexe só no slot ativo"));
-    abAButton.onClick = [this] { setABSlot(0); };
-    abBButton.onClick = [this] { setABSlot(1); };
-    abCopyButton.onClick = [this] { copyABToOther(); };
-    addAndMakeVisible(abCopyButton);
+    updatesButton.setButtonText("Check for Updates");
+    updatesButton.setTooltip(U("Verificar atualização: procura versão "
+                               "nova no GitHub (só ao clicar)"));
+    updatesButton.onClick = [this] {
+        updateui::checkForUpdates(this, &updatesButton); };
+    addAndMakeVisible(updatesButton);
 
     auto stateChanged = [this](juce::String label, juce::String key) {
         noteStateChanged(std::move(label), std::move(key)); };
@@ -1748,6 +1790,7 @@ OpenDrumsEditor::OpenDrumsEditor()
         [this] { openKitDownload(); },
         [this] { showOnboarding(true); });
     addAndMakeVisible(*kitPage);
+    rebuildPresetBox();
     addChildComponent(*groovesPage);
     addChildComponent(*settingsPage);
     // Assistente SFZ por cima de tudo (overlay modal glass).
@@ -1773,19 +1816,21 @@ OpenDrumsEditor::OpenDrumsEditor()
         for (auto& r : results) if (r.error.isEmpty()) ++ok;
         if (ok > 0)
             setStatusText(juce::String(ok)
-                          + U(" kit(s) baixado(s) e instalado(s) — "
-                              "selecione no browser de kits."));
+                          + U(" kit(s) baixado(s) — selecione no menu "
+                              "de kits instalados."));
         refreshImportedKits();
     };
+    // Fechar a tela de download relê o disco: kit que o assistente
+    // instalou (Win/Mac) entra no menu sem reabrir o plugin.
+    downloadPanel.onClosed = [this] { refreshImportedKits(); };
     addChildComponent(downloadPanel);
     addChildComponent(onboarding);
     wizard.toFront(false);
     downloadPanel.toFront(false);
     onboarding.toFront(false);
-    // Baseline do histórico/A-B depois das páginas (Grooves fixa a
+    // Baseline do histórico depois das páginas (Grooves fixa a
     // variante padrão no State ao construir).
     historyBaseline = st;
-    abCompare.reset(st);
     refreshHistoryButtons();
     setSize(baseWidth, baseHeight);
     showTab(Tab::kit);
@@ -1815,13 +1860,12 @@ void OpenDrumsEditor::showTab(Tab t)
 
 void OpenDrumsEditor::setKitRoom(int kit, int room)
 {
-    // Acerto direto (screenshot/selftest/host): sincroniza baseline
-    // e slot A/B ativo sem virar entrada de desfazer.
+    // Acerto direto (screenshot/selftest/host): sincroniza a baseline
+    // sem virar entrada de desfazer.
     st.kit = kit; st.room = room;
     roomBox.setSelectedId(room + 1, juce::dontSendNotification);
     kitPage->sync();
     historyBaseline = st;
-    abCompare.storeActive(st);
 }
 KitScene& OpenDrumsEditor::kitScene() { return kitPage->kitScene(); }
 void OpenDrumsEditor::selectPiece(int p) { kitPage->selectPiece(p); }
@@ -1861,7 +1905,34 @@ void OpenDrumsEditor::openImportWizardForFile(juce::File file)
 void OpenDrumsEditor::refreshImportedKits()
 {
     kitPage->refreshImportedKits();
+    rebuildPresetBox();
     settingsPage->refreshLibrary();
+}
+
+void OpenDrumsEditor::rebuildPresetBox()
+{
+    const int selected = presetBox.getSelectedId();
+    presetBox.clear(juce::dontSendNotification);
+    for (int k : kitPage->installedKitIndices())
+    {
+        presetBox.addSectionHeading(U(kits[k].name));
+        for (int i = 0; i < factoryPresetCount[k]; ++i)
+            presetBox.addItem(U(factoryPresetNames[k][i]), k * 10 + i + 1);
+    }
+    // Mantem a selecao se o kit dela continua instalado; senao, o
+    // preset vigente do State (Studio incluso sempre esta la).
+    const int wanted = selected > 0 ? selected
+                                    : st.presetKit * 10 + st.preset + 1;
+    auto kitInstalled = [this](int presetId) {
+        for (int k : kitPage->installedKitIndices())
+            if (k == (presetId - 1) / 10) return true;
+        return false;
+    };
+    if (kitInstalled(wanted))
+        presetBox.setSelectedId(wanted, juce::dontSendNotification);
+    else if (kitInstalled(st.presetKit * 10 + st.preset + 1))
+        presetBox.setSelectedId(st.presetKit * 10 + st.preset + 1,
+                                juce::dontSendNotification);
 }
 
 void OpenDrumsEditor::selectImportedKit(juce::String id, juce::String name)
@@ -1913,12 +1984,10 @@ void OpenDrumsEditor::syncFromHost(int kitIndex, juce::String importedId,
     appliedPreset = st.preset;
     if (resetHistory)
     {
-        // Estado vindo da DAW: histórico e A/B recomeçam dele.
-        // Clique em preset (resetHistory=false) entra no desfazer
-        // e preserva a comparação A/B.
+        // Estado vindo da DAW: histórico recomeça dele. Clique em
+        // preset (resetHistory=false) entra no desfazer.
         undoHistory.clear();
         historyBaseline = st;
-        abCompare.reset(st);
     }
     refreshHistoryButtons();
 }
@@ -1930,7 +1999,17 @@ void OpenDrumsEditor::setStatusText(juce::String text)
 
 void OpenDrumsEditor::nextKit()
 {
-    st.kit = (st.kit + 1) % numKits;
+    // Só kits instalados (mesma regra do menu esquerdo).
+    const auto& installed = kitPage->installedKitIndices();
+    if (! installed.empty())
+    {
+        int next = installed.front();
+        for (int idx : installed)
+            if (idx > st.kit) { next = idx; break; }
+        st.kit = next;
+    }
+    else
+        st.kit = 0;   // Studio incluso
     st.importedKitId = {}; st.importedKitName = {};
     kitPage->sync();
     if (hostCallbacks.onFactoryKit) hostCallbacks.onFactoryKit(st.kit);
@@ -1975,18 +2054,16 @@ void OpenDrumsEditor::refreshFromState()
     kitPage->sync(); groovesPage->sync(); settingsPage->syncFromState();
     applyingState = false;
     historyBaseline = st;
-    abCompare.storeActive(st);
     refreshHistoryButtons();
 }
 
-// ------------------------------------------- histórico / A/B / overlays
+// ------------------------------------------- histórico / overlays
 void OpenDrumsEditor::noteStateChanged(juce::String label,
                                        juce::String coalesceKey)
 {
     if (applyingState) return;
     undoHistory.noteChanged(historyBaseline, st, label, coalesceKey);
     historyBaseline = st;
-    abCompare.storeActive(st);
     refreshHistoryButtons();
 }
 void OpenDrumsEditor::endHistoryGesture() { undoHistory.endGesture(); }
@@ -2001,14 +2078,6 @@ void OpenDrumsEditor::refreshHistoryButtons()
     redoButton.setTooltip(undoHistory.canRedo()
         ? U("Refazer: ") + undoHistory.redoLabel() + " (Ctrl+Shift+Z)"
         : U("Refazer (nada p/ refazer)"));
-    abAButton.setToggleState(abCompare.active() == 0,
-                             juce::dontSendNotification);
-    abBButton.setToggleState(abCompare.active() == 1,
-                             juce::dontSendNotification);
-    abCopyButton.setButtonText(abCompare.active() == 0 ? U("A→B") : U("B→A"));
-    abCopyButton.setTooltip(abCompare.active() == 0
-        ? U("Copiar o estado A sobre o B")
-        : U("Copiar o estado B sobre o A"));
 }
 
 void OpenDrumsEditor::syncTopBarFromState()
@@ -2079,7 +2148,6 @@ void OpenDrumsEditor::applyStateFromHistory(const State& snapshot,
     settingsPage->syncFromState();
     applyingState = false;
     historyBaseline = st;
-    abCompare.storeActive(st);
     notifyHostFullState();
     refreshHistoryButtons();
     if (status.isNotEmpty()) setStatusText(std::move(status));
@@ -2103,25 +2171,6 @@ bool OpenDrumsEditor::redo()
     return true;
 }
 
-void OpenDrumsEditor::setABSlot(int slot)
-{
-    State out;
-    if (! abCompare.switchTo(slot, st, out))
-    { refreshHistoryButtons(); return; }
-    // Histórico é do slot: trocar limpa desfazer/refazer p/ não
-    // restaurar edição do outro slot por cima deste.
-    undoHistory.clear();
-    applyStateFromHistory(out, slot == 0 ? U("Comparando: estado A")
-                                         : U("Comparando: estado B"));
-}
-void OpenDrumsEditor::copyABToOther()
-{
-    abCompare.copyActiveToOther(st);
-    refreshHistoryButtons();
-    setStatusText(abCompare.active() == 0
-                      ? U("Estado A copiado p/ B — edite o B e compare.")
-                      : U("Estado B copiado p/ A — edite o A e compare."));
-}
 
 void OpenDrumsEditor::openKitDownload()
 {
@@ -2160,15 +2209,13 @@ void OpenDrumsEditor::paint(juce::Graphics& g)
     g.setColour(juce::Colour(0xe6121216)); g.fillRect(top);
     g.setColour(glassLine);
     g.drawHorizontalLine(55, 0.0f, (float) getWidth());
-    // faixa de esqueleto: nenhuma screenshot sai sem rótulo
     auto foot = getLocalBounds().removeFromBottom(24);
     g.setColour(juce::Colour(0xf21a1408)); g.fillRect(foot);
     g.setColour(amber);
     g.drawHorizontalLine(foot.getY(), 0.0f, (float) getWidth());
     g.setFont(juce::Font(11.5f, juce::Font::bold));
-    g.drawText(hostCallbacks.hosted
-                   ? U("OpenDrums dev — interface hospedada no processor · nada publicado")
-                   : U("OpenDrums dev — esqueleto standalone · nada publicado"),
+    g.drawText(U("OpenDrums v" OPENDRUMS_VERSION_STRING
+                 " · Yaguareté Audio"),
                foot, juce::Justification::centred);
     if (logoImage.isValid())
         g.drawImage(logoImage,
@@ -2189,9 +2236,7 @@ void OpenDrumsEditor::resized()
     undoButton.setBounds(top.removeFromLeft(34).reduced(1, 4));
     redoButton.setBounds(top.removeFromLeft(34).reduced(1, 4));
     top.removeFromLeft(8);
-    abAButton.setBounds(top.removeFromLeft(30).reduced(1, 4));
-    abBButton.setBounds(top.removeFromLeft(30).reduced(1, 4));
-    abCopyButton.setBounds(top.removeFromLeft(48).reduced(1, 4));
+    updatesButton.setBounds(top.removeFromLeft(168).reduced(1, 4));
     // direita: seletor de sala + knob de reverb ao lado
     auto right = top.removeFromRight(276);
     roomBox.setBounds(right.removeFromLeft(172).reduced(0, 4));

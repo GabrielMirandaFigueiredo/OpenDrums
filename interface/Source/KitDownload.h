@@ -17,24 +17,48 @@
 // opt-in kit a kit; Studio sem bleed já vem incluso no instalador,
 // o com bleed dele é download opcional como os outros.
 //
-// NADA FOI PUBLICADO ainda: a URL base é um PLACEHOLDER NOMEADO
-// (kKitDownloadBaseUrlPlaceholder). Na publicação, trocar a constante
-// pela base real das releases de kits — ou configurar sem recompilar:
-// env OPENDRUMS_KIT_DOWNLOAD_BASE_URL, ou o campo editável da tela
-// (gravado nas prefs da interface). Convenção de nomes dos arquivos
-// na base (o empacotamento da release precisa seguir isto):
+// CORREÇÃO v0.1.7 (teste do Gabriel na v0.1.6): a base era um
+// placeholder ".invalid" e os nomes esperados eram .zip que nunca
+// existiram na release — baixar dentro do plugin sempre falhava.
+// A release real publica, por kit/variante, o instalador do sistema:
+//   Windows: opendrums-kit-<pack>-<sem|com>-bleed-Windows-Installer.exe
+//   macOS:   opendrums-kit-<pack>-<sem|com>-bleed.pkg
+//   Linux:   opendrums-kit-<pack>-<sem|com>-bleed.tar.zst (pack puro)
+// (<pack> = <id>-kit; percussão/bibliotecas usam o próprio id, sempre
+// "-sem-bleed".) A base padrão é a release oficial da MESMA versão do
+// plugin; env OPENDRUMS_KIT_DOWNLOAD_BASE_URL ou o campo da tela
+// trocam a base (placeholder salvo por versão antiga é ignorado).
+// Windows/macOS: baixa com progresso e abre o instalador oficial
+// (instala na raiz do sistema que o processor sonda). Linux: extrai o
+// tar.zst p/ a raiz do usuário e instala sem sudo. Asset >1,9 GB vem
+// partido em .part00/.part01… (Metal com bleed): baixa e remonta.
+// Mirror file:// continua aceitando os .zip antigos (offline/USB):
 //   opendrums-kit-<id>-sem-bleed.zip / opendrums-kit-<id>-com-bleed.zip
-//   opendrums-kit-percussao.zip            (pack único, sem bleed)
-//   opendrums-biblioteca-frankensnare.zip / -hat-with-the-phat.zip
-// Cada zip contém a pasta do pack (<id>-kit[-sem-bleed]/kit.json…)
-// ou os arquivos na raiz; os dois formatos instalam. Tamanhos do
-// catálogo são os packs medidos (CONVERSAO-KITS.md) — o zip pode
-// diferir; progresso usa o Content-Length real quando o servidor dá.
+// Tamanhos do catálogo são os packs medidos — o instalador difere;
+// progresso usa o Content-Length real quando o servidor dá.
 namespace od::kitdl
 {
-// PLACEHOLDER — nenhum kit publicado nesta base (28/12/2026).
+// Base antiga (nunca publicada): só p/ reconhecer e ignorar o valor
+// que a v0.1.6 possa ter gravado nas prefs.
 inline constexpr const char* kKitDownloadBaseUrlPlaceholder =
     "https://PLACEHOLDER-NAO-PUBLICADO.invalid/opendrums/kits-v1";
+
+inline juce::String pluginVersion()
+{
+#if defined(OPENDRUMS_VERSION_STRING)
+    return OPENDRUMS_VERSION_STRING;
+#elif defined(JucePlugin_VersionString)
+    return JucePlugin_VersionString;
+#else
+    return "0.1.7";   // fallback sem macro de versão (download base)
+#endif
+}
+// Release oficial da mesma versão: os kits casam com o plugin.
+inline juce::String defaultBaseUrl()
+{
+    return "https://github.com/GabrielMirandaFigueiredo/OpenDrums/"
+           "releases/download/v" + pluginVersion();
+}
 
 struct CatalogEntry
 {
@@ -81,6 +105,23 @@ inline juce::String packFolder(const CatalogEntry& e, bool withBleed)
     if (e.library || juce::String(e.id) == "percussao") return e.id;
     return juce::String(e.id) + (withBleed ? "-kit" : "-kit-sem-bleed");
 }
+// Nome do asset real da release p/ este sistema (ver cabeçalho).
+inline juce::String assetName(const CatalogEntry& e, bool withBleed)
+{
+    const juce::String pack = (e.library
+                               || juce::String(e.id) == "percussao")
+        ? juce::String(e.id) : juce::String(e.id) + "-kit";
+    const juce::String name = "opendrums-kit-" + pack
+        + (withBleed && e.bleedVariant ? "-com-bleed" : "-sem-bleed");
+#if JUCE_WINDOWS
+    return name + "-Windows-Installer.exe";
+#elif JUCE_MAC
+    return name + ".pkg";
+#else
+    return name + ".tar.zst";
+#endif
+}
+// Mirror local file:// (offline): convenção .zip antiga, mantida.
 inline juce::String archiveName(const CatalogEntry& e, bool withBleed)
 {
     if (e.library)
@@ -107,9 +148,8 @@ inline juce::String validateBaseUrl(const juce::String& base)
     const auto b = base.trim();
     if (b.isEmpty()) return U("URL base vazia.");
     if (isPlaceholderBase(b))
-        return U("URL base ainda é o placeholder — nenhum kit foi "
-                 "publicado. Configure OPENDRUMS_KIT_DOWNLOAD_BASE_URL "
-                 "ou edite o campo quando houver release de kits.");
+        return U("URL base é o placeholder antigo (nunca publicado). "
+                 "Use a release oficial: ") + defaultBaseUrl();
     if (b.startsWithIgnoreCase("https://")) return {};
     if (b.startsWithIgnoreCase("file://")) return {};
     if (b.startsWithIgnoreCase("http://localhost")
@@ -125,8 +165,9 @@ inline juce::String resolveBaseUrl()
         "OPENDRUMS_KIT_DOWNLOAD_BASE_URL", {});
     if (env.isNotEmpty()) return env;
     const auto saved = prefs::get("kitDownloadBaseUrl");
-    if (saved.isNotEmpty()) return saved;
-    return kKitDownloadBaseUrlPlaceholder;
+    // Placeholder gravado pela v0.1.6 não pode continuar quebrando.
+    if (saved.isNotEmpty() && ! isPlaceholderBase(saved)) return saved;
+    return defaultBaseUrl();
 }
 inline juce::String joinUrl(juce::String base, const juce::String& file)
 {
@@ -194,7 +235,43 @@ inline std::vector<juce::File> detectRoots()
     return roots;
 }
 
-struct InstalledState { bool noBleed = false, bleed = false; };
+struct InstalledState
+{
+    bool noBleed = false, bleed = false;
+    bool any() const { return noBleed || bleed; }
+};
+// O instalador grava TODA variante na pasta <id>-kit (stage_pack.py),
+// com a variante nomeada no kit.json ("installer_variant"); a pasta
+// <id>-kit-sem-bleed é a do download direto (Linux/mirror). Sem ler a
+// variante, o Studio incluso (sem bleed) parecia "com bleed" e o menu
+// não tinha como saber o que está instalado. Busca em fluxo (kit.json
+// tem MBs; para no primeiro acerto).
+inline int packBleedVariant(const juce::File& kitJson)
+{   // 0 = sem bleed, 1 = com bleed, -1 = não nomeado
+    std::unique_ptr<juce::FileInputStream> in(kitJson.createInputStream());
+    if (in == nullptr || ! in->openedOk()) return -1;
+    juce::String tail;
+    std::vector<char> buffer(256 * 1024);
+    while (! in->isExhausted())
+    {
+        const int read = in->read(buffer.data(), (int) buffer.size());
+        if (read <= 0) break;
+        const auto chunk = tail + juce::String::fromUTF8(buffer.data(), read);
+        if (chunk.contains("\"installer_variant\""))
+        {
+            const auto after = chunk.fromFirstOccurrenceOf(
+                "\"installer_variant\"", false, false)
+                .substring(0, 64);   // só o valor, não o resto do chunk
+            if (after.contains("\"none\"")) return 0;
+            if (after.contains("\"full\"")) return 1;
+        }
+        if (chunk.contains("\"includes_bleed_stems\": false")
+            || chunk.contains("\"includes_bleed_stems\":false"))
+            return 0;
+        tail = chunk.substring(juce::jmax(0, chunk.length() - 128));
+    }
+    return -1;
+}
 inline InstalledState detectInstalled(const CatalogEntry& e)
 {
     InstalledState s;
@@ -203,12 +280,23 @@ inline InstalledState detectInstalled(const CatalogEntry& e)
         if (root.getChildFile(packFolder(e, false))
                 .getChildFile("kit.json").existsAsFile())
             s.noBleed = true;
-        if (e.bleedVariant
-            && root.getChildFile(packFolder(e, true))
-                   .getChildFile("kit.json").existsAsFile())
-            s.bleed = true;
+        const auto canonical = root.getChildFile(packFolder(e, true))
+                                   .getChildFile("kit.json");
+        if (canonical.existsAsFile())
+        {
+            if (! e.bleedVariant) s.noBleed = true;
+            else if (packBleedVariant(canonical) == 0) s.noBleed = true;
+            else s.bleed = true;   // full nomeado ou pack canônico
+        }
     }
     return s;
+}
+// Entrada do catálogo pelo id da interface (menu esquerdo).
+inline const CatalogEntry* catalogEntryForId(const juce::String& id)
+{
+    for (int i = 0; i < numCatalog; ++i)
+        if (id == catalog[i].id) return &catalog[i];
+    return nullptr;
 }
 inline juce::String installedLabel(const CatalogEntry& e,
                                    const InstalledState& s)
@@ -228,9 +316,12 @@ inline juce::String installedLabel(const CatalogEntry& e,
 struct Job { int entryIndex = 0; bool withBleed = false; };
 struct JobResult
 {
-    juce::String entryId, entryName, error;   // error vazio = instalado
+    juce::String entryId, entryName, error;   // error vazio = ok
     bool withBleed = false;
-    juce::File installedDir;
+    bool installerLaunched = false;  // Win/Mac: assistente aberto,
+                                     // instalação conclui nele
+    juce::File installedDir;         // pack instalado (Linux/mirror)
+    juce::File downloadedFile;       // instalador baixado (Win/Mac)
 };
 struct Progress
 {
@@ -340,8 +431,9 @@ inline int curlXfer(void* ud, long long dltotal, long long dlnow,
 inline bool httpDownload(const juce::String& url, const juce::File& dst,
                          const std::function<void(juce::int64, juce::int64)>& onBytes,
                          const std::function<bool()>& shouldCancel,
-                         juce::String& error)
+                         juce::String& error, int& httpStatus)
 {
+    httpStatus = 0;
     std::unique_ptr<juce::FileOutputStream> out(dst.createOutputStream());
     if (out == nullptr || ! out->openedOk())
     { error = U("Não foi possível gravar em: ") + dst.getFullPathName();
@@ -384,10 +476,11 @@ inline bool httpDownload(const juce::String& url, const juce::File& dst,
     if (transfer.writeFailed)
     { error = U("Falha ao gravar (disco cheio?): ") + dst.getFullPathName();
       return false; }
+    httpStatus = (int) status;
     if (result != 0 || status != 200)
     { error = U("Falha de rede ao baixar (HTTP ") + juce::String((int) status)
             + (result != 0 ? ", curl " + juce::String(result) : juce::String())
-            + "). Nada foi instalado."; return false; }
+            + ") de " + url + U(". Nada foi instalado."); return false; }
     return true;
 #else
     int status = 0;
@@ -396,9 +489,10 @@ inline bool httpDownload(const juce::String& url, const juce::File& dst,
             .withConnectionTimeoutMs(15000)
             .withExtraHeaders("User-Agent: OpenDrums-Plugin\r\n")
             .withStatusCode(&status));
+    httpStatus = status;
     if (stream == nullptr || status != 200)
     { error = U("Falha de rede ao baixar (HTTP ") + juce::String(status)
-            + U("). Nada foi instalado."); return false; }
+            + U(") de ") + url + U(". Nada foi instalado."); return false; }
     const auto total = stream->getTotalLength();
     juce::int64 done = 0;
     std::vector<char> buffer(256 * 1024);
@@ -560,6 +654,137 @@ inline juce::File extractPack(const juce::File& zipFile,
 }
 } // namespace detail
 
+
+namespace detail
+{
+// Baixa o asset; se a release o partiu (>1,9 GB: .part00, .part01…),
+// remonta as partes em sequência. Progresso em bytes (total só quando
+// é arquivo único e o servidor diz o tamanho).
+inline bool downloadAsset(const juce::String& baseUrl,
+                          const juce::String& asset,
+                          const juce::File& dst,
+                          const std::function<void(juce::int64, juce::int64)>& onBytes,
+                          const std::function<bool()>& shouldCancel,
+                          juce::String& error)
+{
+    dst.deleteFile();
+    int status = 0;
+    if (httpDownload(joinUrl(baseUrl, asset), dst, onBytes,
+                     shouldCancel, error, status))
+        return true;
+    if (status != 404) { dst.deleteFile(); return false; }
+    // Sem asset inteiro: tenta as partes.
+    juce::int64 doneBefore = 0;
+    for (int part = 0; part < 16; ++part)
+    {
+        const auto partName = asset + ".part"
+            + juce::String(part).paddedLeft('0', 2);
+        const auto partFile = dst.getSiblingFile(partName + ".tmp");
+        partFile.deleteFile();
+        auto progress = [&](juce::int64 done, juce::int64) {
+            if (onBytes) onBytes(doneBefore + done, -1); };
+        juce::String partError;
+        int partStatus = 0;
+        const bool ok = httpDownload(joinUrl(baseUrl, partName), partFile,
+                                     progress, shouldCancel,
+                                     partError, partStatus);
+        if (! ok)
+        {
+            partFile.deleteFile();
+            if (partStatus == 404 && part > 0)
+                return true;   // acabaram as partes: remontado
+            dst.deleteFile();
+            error = part == 0
+                ? U("Kit não encontrado na release (HTTP 404): ") + asset
+                      + U(" — confira a URL base.")
+                : partError;
+            return false;
+        }
+        // Anexa a parte ao arquivo final.
+        std::unique_ptr<juce::FileInputStream> in(
+            partFile.createInputStream());
+        std::unique_ptr<juce::FileOutputStream> out(
+            dst.createOutputStream());
+        if (in == nullptr || out == nullptr || ! out->openedOk()
+            || ! out->setPosition(dst.getSize()))
+        { error = U("Falha ao remontar as partes em ")
+                + dst.getFullPathName();
+          partFile.deleteFile(); dst.deleteFile(); return false; }
+        out->writeFromInputStream(*in, -1);
+        out->flush(); out.reset(); in.reset();
+        doneBefore = dst.getSize();
+        partFile.deleteFile();
+        if (onBytes) onBytes(doneBefore, -1);
+    }
+    error = U("Asset partido em partes demais: ") + asset;
+    dst.deleteFile();
+    return false;
+}
+
+// Linux: pack puro em tar.zst. Extrai com o tar do sistema (zstd) p/
+// staging e devolve a pasta do pack; erro nomeado se faltar tar/zstd.
+inline juce::File extractTarZst(const juce::File& archive,
+                                const juce::String& expectedFolder,
+                                const juce::File& stagingDir,
+                                juce::String& error)
+{
+    stagingDir.deleteRecursively();
+    stagingDir.createDirectory();
+    juce::ChildProcess tar;
+    const juce::StringArray args { "tar", "--zstd", "-xf",
+                                   archive.getFullPathName(),
+                                   "-C", stagingDir.getFullPathName() };
+    if (! tar.start(args))
+    { error = U("Não foi possível executar o tar do sistema p/ "
+                "extrair ") + archive.getFileName() + ".";
+      return {}; }
+    if (! tar.waitForProcessToFinish(10 * 60 * 1000))
+    { tar.kill();
+      error = U("Extração demorou demais e foi interrompida: ")
+            + archive.getFileName() + ".";
+      return {}; }
+    const auto output = tar.readAllProcessOutput().trim();
+    auto nested = stagingDir.getChildFile(expectedFolder);
+    if (tar.getExitCode() != 0
+        || ! nested.getChildFile("kit.json").existsAsFile())
+    { error = U("Falha ao extrair ") + archive.getFileName()
+            + U(" (tar/zstd do sistema; saída: ")
+            + (output.isEmpty() ? U("sem saída") : output.substring(0, 200))
+            + U("). Nada foi instalado.");
+      return {}; }
+    return nested;
+}
+
+// Troca a pasta do pack com backup/rollback. Devolve destino ou erro.
+inline juce::File installExtracted(const juce::File& extracted,
+                                   const juce::File& staging,
+                                   const juce::File& targetRoot,
+                                   const juce::String& folder,
+                                   juce::String& error)
+{
+    const auto dest = targetRoot.getChildFile(folder);
+    const auto backup = targetRoot.getChildFile(".downloads")
+                            .getChildFile(folder + ".anterior");
+    backup.deleteRecursively();
+    const bool hadDest = dest.isDirectory();
+    if (hadDest && ! dest.moveFileTo(backup))
+    { error = U("Não foi possível substituir o pack existente em ")
+            + dest.getFullPathName();
+      return {}; }
+    const bool moved = (extracted == staging)
+        ? staging.moveFileTo(dest) : extracted.moveFileTo(dest);
+    if (! moved)
+    {
+        if (hadDest) backup.moveFileTo(dest);
+        error = U("Falha ao mover o pack p/ ") + dest.getFullPathName();
+        return {};
+    }
+    backup.deleteRecursively();
+    staging.deleteRecursively();
+    return dest;
+}
+} // namespace detail
+
 // Um job, bloqueante (roda na thread do KitDownloader; selftest chama
 // direto). Progresso/cancelamento por callback.
 inline JobResult downloadOne(const Job& job, const juce::String& baseUrl,
@@ -580,74 +805,89 @@ inline JobResult downloadOne(const Job& job, const juce::String& baseUrl,
     targetRoot.createDirectory();
     const auto workDir = targetRoot.getChildFile(".downloads");
     workDir.createDirectory();
-    const auto archive = archiveName(e, result.withBleed);
-    const auto partFile = workDir.getChildFile(archive + ".part");
-    partFile.deleteFile();
     auto report = [&](const char* stage, juce::int64 done, juce::int64 total) {
         if (onProgress)
             onProgress({ 0, 1, result.entryName, U(stage), done, total });
     };
-
-    report("Baixando", 0, -1);
-    juce::String error;
     auto onBytes = [&](juce::int64 done, juce::int64 total) {
         report("Baixando", done, total); };
-    bool ok = false;
+    const auto folder = packFolder(e, result.withBleed);
+    juce::String error;
+
+    // Mirror local file://: .zip antigo, instala direto na raiz.
     if (baseUrl.trim().startsWithIgnoreCase("file://"))
     {
+        const auto archive = archiveName(e, result.withBleed);
+        const auto partFile = workDir.getChildFile(archive + ".part");
+        partFile.deleteFile();
+        report("Baixando", 0, -1);
         auto srcDir = juce::File(juce::URL(baseUrl.trim()).getLocalFile());
-        ok = detail::copyLocalFile(srcDir.getChildFile(archive), partFile,
-                                   onBytes, shouldCancel, error);
+        if (! detail::copyLocalFile(srcDir.getChildFile(archive), partFile,
+                                    onBytes, shouldCancel, error))
+        { partFile.deleteFile(); return fail(error); }
+        report("Extraindo", 0, -1);
+        const auto staging = workDir.getChildFile("staging-" + folder);
+        auto extracted = detail::extractPack(partFile, folder, staging,
+                                             shouldCancel, error);
+        partFile.deleteFile();
+        if (extracted == juce::File())
+        { staging.deleteRecursively(); return fail(error); }
+        report("Instalando", 0, -1);
+        auto dest = detail::installExtracted(extracted, staging,
+                                             targetRoot, folder, error);
+        if (dest == juce::File())
+        { staging.deleteRecursively(); return fail(error); }
+        result.installedDir = dest;
+        return result;
     }
-    else
-        ok = detail::httpDownload(joinUrl(baseUrl, archive), partFile,
-                                  onBytes, shouldCancel, error);
-    if (! ok) { partFile.deleteFile(); return fail(error); }
 
-    const char* expectedSha = result.withBleed ? e.sha256Bleed
-                                               : e.sha256NoBleed;
-    if (expectedSha != nullptr && expectedSha[0] != '\0')
-    {
-        report("Conferindo SHA-256", 0, -1);
-        const auto actual = detail::sha256HexOfFile(partFile);
-        if (! actual.equalsIgnoreCase(expectedSha))
-        { partFile.deleteFile();
-          return fail(U("SHA-256 não confere — arquivo recusado, "
-                        "nada instalado.")); }
-    }
+    // Studio sem bleed nao tem asset avulso na release (vai no
+    // instalador principal): nao pedir URL que responde 404.
+    if (e.includedNoBleed && ! result.withBleed)
+        return fail(U("O Studio sem bleed já vem no instalador "
+                      "principal do OpenDrums — não há download "
+                      "avulso dele. Para a variante com bleed, "
+                      "marque “com bleed”."));
+    // Release oficial (HTTPS): asset real do sistema, com partes.
+    const auto asset = assetName(e, result.withBleed);
+    const auto downloaded = workDir.getChildFile(asset);
+    report("Baixando", 0, -1);
+    if (! detail::downloadAsset(baseUrl, asset, downloaded,
+                                onBytes, shouldCancel, error))
+        return fail(error);
+    result.downloadedFile = downloaded;
 
+#if JUCE_LINUX
+    // Pack puro: extrai e instala na raiz do usuário (sem sudo).
     report("Extraindo", 0, -1);
-    const auto folder = packFolder(e, result.withBleed);
     const auto staging = workDir.getChildFile("staging-" + folder);
-    auto extracted = detail::extractPack(partFile, folder, staging,
-                                         shouldCancel, error);
-    partFile.deleteFile();
+    const juce::String packId = (e.library
+                                 || juce::String(e.id) == "percussao")
+        ? juce::String(e.id) : juce::String(e.id) + "-kit";
+    auto extracted = detail::extractTarZst(downloaded, packId,
+                                           staging, error);
     if (extracted == juce::File())
     { staging.deleteRecursively(); return fail(error); }
-
-    // Instala: troca a pasta existente via backup (rollback se falhar).
     report("Instalando", 0, -1);
-    const auto dest = targetRoot.getChildFile(folder);
-    const auto backup = workDir.getChildFile(folder + ".anterior");
-    backup.deleteRecursively();
-    const bool hadDest = dest.isDirectory();
-    if (hadDest && ! dest.moveFileTo(backup))
-    { staging.deleteRecursively();
-      return fail(U("Não foi possível substituir o pack existente em ")
-                  + dest.getFullPathName()); }
-    const bool moved = (extracted == staging)
-        ? staging.moveFileTo(dest)
-        : extracted.moveFileTo(dest);
-    if (! moved)
-    {
-        if (hadDest) backup.moveFileTo(dest);
-        staging.deleteRecursively();
-        return fail(U("Falha ao mover o pack p/ ") + dest.getFullPathName());
-    }
-    backup.deleteRecursively();
-    staging.deleteRecursively();
+    auto dest = detail::installExtracted(extracted, staging,
+                                         targetRoot, folder, error);
+    if (dest == juce::File())
+    { staging.deleteRecursively(); return fail(error); }
+    downloaded.deleteFile();
     result.installedDir = dest;
     return result;
+#else
+    // Windows/macOS: o instalador oficial instala na raiz do sistema
+    // (a que o processor sonda). Abrir o assistente é a instalação;
+    // o menu atualiza quando a tela de download fecha.
+    report("Abrindo instalador", downloaded.getSize(), downloaded.getSize());
+    if (! downloaded.startAsProcess())
+        return fail(U("Baixou, mas não foi possível abrir o instalador "
+                      "automaticamente. Ele está em: ")
+                    + downloaded.getFullPathName());
+    result.installerLaunched = true;
+    return result;
+#endif
 }
 
 // Fila sequencial (um kit por vez: banda/disco), thread própria,

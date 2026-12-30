@@ -3,7 +3,7 @@
 #include <cmath>
 #include <vector>
 
-// Desfazer/refazer + comparação A/B do estado da interface
+// Desfazer/refazer do estado da interface
 // (melhorias aprovadas por Gabriel, 28/12/2026 23:07 -03).
 //
 // O que entra: tudo que o State guarda e muda o som/escolha — kit
@@ -125,47 +125,4 @@ private:
     juce::int64 lastMs = 0;
 };
 
-// Comparação A/B: dois slots de estado; editar mexe só no slot ativo.
-// Trocar de slot guarda o vigente e aplica o outro. O editor limpa o
-// undo ao trocar (histórico é do slot; misturar corromperia o outro).
-class ABCompare
-{
-public:
-    explicit ABCompare(const State& initial)
-        : slots{ initial, initial } {}
-
-    int active() const { return activeSlot; }          // 0=A, 1=B
-    const State& slot(int i) const { return slots[i & 1]; }
-    bool slotsDiffer() const { return ! statesEqual(slots[0], slots[1]); }
-
-    // Mantém o slot ativo espelhando o estado vigente (a cada edição).
-    void storeActive(const State& current) { slots[activeSlot] = current; }
-
-    // Troca p/ o slot pedido; devolve o estado a aplicar (false se já
-    // estava nele — nada a fazer).
-    bool switchTo(int target, const State& current, State& out)
-    {
-        target &= 1;
-        if (target == activeSlot) return false;
-        slots[activeSlot] = current;
-        activeSlot = target;
-        out = slots[activeSlot];
-        return true;
-    }
-
-    // Copia o slot ativo sobre o outro (A→B ou B→A).
-    void copyActiveToOther(const State& current)
-    {
-        slots[activeSlot] = current;
-        slots[1 - activeSlot] = current;
-    }
-
-    // Estado externo novo (preset da DAW): os dois slots recomeçam dele.
-    void reset(const State& state)
-    { slots[0] = slots[1] = state; activeSlot = 0; }
-
-private:
-    State slots[2];
-    int activeSlot = 0;
-};
 } // namespace od::history

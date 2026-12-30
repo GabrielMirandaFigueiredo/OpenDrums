@@ -63,100 +63,139 @@ juce::Image KitScene::imageNamed(const juce::String& filename) const
     return it != images.end() ? it->second : juce::Image();
 }
 
+static juce::String baseName(const juce::String& path)
+{
+    return path.fromLastOccurrenceOf("/", false, false);
+}
+static juce::Rectangle<float> rectOf(const juce::var& v)
+{
+    return { (float) v[0], (float) v[1], (float) v[2], (float) v[3] };
+}
+
 void KitScene::loadAssets()
 {
     // BinaryData: mapa nome original -> imagem (sem depender do mangling).
+    juce::var manifesto;
     for (int i = 0; i < BinaryData::namedResourceListSize; ++i)
     {
         int size = 0;
         auto* data = BinaryData::getNamedResource(BinaryData::namedResourceList[i], size);
         juce::String original(BinaryData::originalFilenames[i]);
         if (data == nullptr) continue;
-        if (original.endsWith(".json"))
-        {
-            auto parsed = juce::JSON::parse(juce::String::fromUTF8(data, size));
-            auto* slotsObj = parsed.getProperty("slots", {}).getDynamicObject();
-            if (slotsObj == nullptr) continue;
-            for (int p = 0; p < numPieces; ++p)
-            {
-                auto slot = slotsObj->getProperty(pieces[p].slot);
-                auto off = slot.getProperty("offsetFracaoCanvas", {});
-                auto tam = slot.getProperty("tamanhoFracaoCanvas", {});
-                auto cen = slot.getProperty("centroFracaoCanvas", {});
-                auto rai = slot.getProperty("raioFracaoCanvas", {});
-                slots[(size_t) p].rect = { (float) off[0], (float) off[1],
-                                           (float) tam[0], (float) tam[1] };
-                slots[(size_t) p].centre = { (float) cen[0], (float) cen[1] };
-                slots[(size_t) p].radius = { (float) rai[0], (float) rai[1] };
-                slots[(size_t) p].z = (int) slot.getProperty("z", 0);
-            }
-        }
+        if (original == "manifesto.json")
+            manifesto = juce::JSON::parse(juce::String::fromUTF8(data, size));
         else
         {
             auto img = juce::ImageCache::getFromMemory(data, size);
             if (img.isValid()) images[original] = img;
         }
     }
-    for (int p = 0; p < numPieces; ++p)
-        slots[(size_t) p].sprite = imageNamed(juce::String(pieces[p].slot) + ".png");
-    for (int i = 0; i < 7; ++i)
-        snareVariants[(size_t) i] = imageNamed(snareVariantFiles[i]);
+    // Manifesto schema 2: fundos por sala + camadas/geometria por kit.
+    if (auto* fundos = manifesto.getProperty("fundos", {}).getDynamicObject())
+        for (auto& prop : fundos->getProperties())
+            backgrounds[prop.name.toString()] =
+                imageNamed(baseName(prop.value.toString()));
+    if (auto* kitsObj = manifesto.getProperty("kits", {}).getDynamicObject())
+        for (auto& prop : kitsObj->getProperties())
+        {
+            KitLayers layers;
+            auto kitVar = prop.value;
+            layers.hardware = imageNamed(baseName(
+                kitVar.getProperty("hardware", "").toString()));
+            layers.frente = imageNamed(baseName(
+                kitVar.getProperty("frente", "").toString()));
+            layers.hardwareRect = rectOf(kitVar.getProperty("hardwareRect", {}));
+            layers.frenteRect = rectOf(kitVar.getProperty("frenteRect", {}));
+            if (auto* slotsObj = kitVar.getProperty("slots", {})
+                                     .getDynamicObject())
+                for (int p = 0; p < numPieces; ++p)
+                {
+                    auto slot = slotsObj->getProperty(pieces[p].slot);
+                    auto& g = layers.slots[(size_t) p];
+                    g.present = (bool) slot.getProperty("presente", false);
+                    g.z = (int) slot.getProperty("z", 0);
+                    if (! g.present) continue;
+                    g.rect = rectOf(slot.getProperty("rect", {}));
+                    auto cen = slot.getProperty("centro", {});
+                    auto rai = slot.getProperty("raio", {});
+                    g.centre = { (float) cen[0], (float) cen[1] };
+                    g.radius = { (float) rai[0], (float) rai[1] };
+                    g.sprite = imageNamed(baseName(
+                        slot.getProperty("arquivo", "").toString()));
+                    g.present = g.sprite.isValid();
+                }
+            kitLayers[prop.name.toString()] = std::move(layers);
+        }
+}
+
+const KitScene::KitLayers& KitScene::currentKit() const
+{
+    // Kit importado: acabamento generico = camadas do Studio (nomeado
+    // no chip/tag); percussao tem camadas proprias sem slots de bateria.
+    static const KitLayers empty;
+    auto id = st.importedKitId.isNotEmpty() ? juce::String("studio")
+                                            : juce::String(kits[st.kit].id);
+    auto it = kitLayers.find(id);
+    return it != kitLayers.end() ? it->second : empty;
 }
 
 void KitScene::syncFromState()
 {
-    // Cena vigente: kit na Sala Grande ou Studio na sala; cruzamento sem
-    // render vira placeholder nomeado (nunca imagem inventada).
-    // Kit importado não tem render próprio: cena da sala (Studio) como
-    // fundo genérico nomeado no chip/tag — acabamento genérico.
-    if (st.importedKitId.isNotEmpty())
-    {
-        currentScene = st.room == defaultRoom
-            ? "kit-studio.jpg"
-            : "sala-" + juce::String(roomIds[st.room]) + ".jpg";
-        placeholder = false;
-    }
-    else if (st.room == defaultRoom)
-    {
-        currentScene = "kit-" + juce::String(kits[st.kit].id) + ".jpg";
-        placeholder = false;
-    }
-    else if (st.kit == 0)
-    {
-        currentScene = "sala-" + juce::String(roomIds[st.room]) + ".jpg";
-        placeholder = false;
-    }
-    else
-    {
-        currentScene = "sala-" + juce::String(roomIds[st.room]) + ".jpg";
-        placeholder = true;
-    }
-    sceneImage = imageNamed(currentScene);
+    // Sala troca SO o fundo; o kit vigente entra em camadas por cima.
+    // Plate/gated nao tem cenario: fundo da Sala Grande, rotulo certo.
+    auto roomId = juce::String(
+        roomIds[st.room < numSceneRooms ? st.room : defaultRoom]);
+    auto it = backgrounds.find(roomId);
+    bgImage = it != backgrounds.end() ? it->second : juce::Image();
+    currentScene = "bg-" + roomId + "+"
+                   + (st.importedKitId.isNotEmpty() ? "studio"
+                                                    : kits[st.kit].id);
     repaint();
+}
+
+bool KitScene::piecePresent(int piece) const
+{
+    return piece >= 0 && piece < numPieces
+           && currentKit().slots[(size_t) piece].present;
 }
 
 juce::Image KitScene::spriteFor(int piece) const
 {
+    if (piece < 0 || piece >= numPieces) return {};
+    // Caixa trocada: sprite da caixa do kit doador (geometria da caixa
+    // vigente; o sprite e desenhado no rect dela).
     if (piece == 1 && st.snareVariant > 0 && st.snareVariant < 7)
-        return snareVariants[(size_t) st.snareVariant];
-    return slots[(size_t) piece].sprite;
+    {
+        auto it = kitLayers.find(snareDonorKits[st.snareVariant - 1]);
+        if (it != kitLayers.end())
+            return it->second.slots[1].sprite;
+    }
+    return currentKit().slots[(size_t) piece].sprite;
 }
 
 juce::Rectangle<float> KitScene::slotRectCanvas(int piece) const
 {
-    auto r = slots[(size_t) piece].rect;
-    if (piece == 6 && st.hihat20)   // 20"/14" em torno do centro (spec §5)
+    auto r = currentKit().slots[(size_t) piece].rect;
+    if (piece == 6 && st.hihat20)   // 20"/14" em torno do centro
+    {
+        auto c = currentKit().slots[(size_t) piece].centre;
         r = r.withSizeKeepingCentre(r.getWidth() * 20.0f / 14.0f,
-                                    r.getHeight() * 20.0f / 14.0f);
+                                    r.getHeight() * 20.0f / 14.0f)
+             .withCentre(c);
+    }
     return r;
 }
 
 KitHit KitScene::hitTestCanvas(float fx, float fy) const
 {
+    // Alfa do sprite da peca NESTE kit; peca ausente nao acerta nada.
     KitHit best;
     int bestZ = -1;
+    const auto& kit = currentKit();
     for (int p = 0; p < numPieces; ++p)
     {
+        const auto& g = kit.slots[(size_t) p];
+        if (! g.present) continue;
         auto r = slotRectCanvas(p);
         if (! r.contains(fx, fy)) continue;
         auto img = spriteFor(p);
@@ -166,12 +205,11 @@ KitHit KitScene::hitTestCanvas(float fx, float fy) const
         int py = juce::jlimit(0, img.getHeight() - 1,
                               (int) ((fy - r.getY()) / r.getHeight() * img.getHeight()));
         if (img.getPixelAt(px, py).getAlpha() <= 89) continue;  // limiar 0,35
-        if (slots[(size_t) p].z <= bestZ) continue;
-        auto c = slots[(size_t) p].centre;
-        auto rad = slots[(size_t) p].radius;
+        if (g.z <= bestZ) continue;
+        auto rad = g.radius;
         if (p == 6 && st.hihat20) rad *= 20.0f / 14.0f;
-        float rn = std::sqrt(std::pow((fx - c.x) / rad.x, 2.0f)
-                             + std::pow((fy - c.y) / rad.y, 2.0f));
+        float rn = std::sqrt(std::pow((fx - g.centre.x) / rad.x, 2.0f)
+                             + std::pow((fy - g.centre.y) / rad.y, 2.0f));
         int zone = 0;
         if (pieces[p].cymbal)
             zone = rn < 0.28f ? 0 : (rn < 0.85f ? 1 : 2);
@@ -180,7 +218,7 @@ KitHit KitScene::hitTestCanvas(float fx, float fy) const
         else if (pieces[p].numZones == 2)
             zone = rn < 0.80f ? 0 : 1;
         best = { p, zone, rn };
-        bestZ = slots[(size_t) p].z;
+        bestZ = g.z;
     }
     return best;
 }
@@ -201,22 +239,25 @@ double KitScene::nowSeconds() const
 
 double KitScene::animValue(int piece, double t) const
 {
-    // Transform de batida (spec §6): prato balança, tambor pulsa.
+    // Amplitude da batida, identidade em t=0 e no fim (sem pop):
+    // prato = balanco (inclinacao), tambor = pulso de escala.
     if (t < 0.0 || t > 1.2) return 0.0;
     float vel = (float) hitVelocity[(size_t) piece] / 127.0f;
     if (pieces[piece].cymbal)
     {
-        double maxAngle = (piece == 9 ? 0.017 : 0.044) * (0.4 + 0.6 * vel);
-        return maxAngle * std::sin(2.0 * juce::MathConstants<double>::pi * 3.2 * t)
-               * std::exp(-3.0 * t);
+        double maxAmp = (piece == 9 ? 0.030 : 0.055) * (0.4 + 0.6 * vel);
+        return maxAmp * std::sin(2.0 * juce::MathConstants<double>::pi * 2.6 * t)
+               * std::exp(-2.8 * t);
     }
-    if (t < 0.09) return 0.015 * std::sin(juce::MathConstants<double>::pi * t / 0.09);
-    return 0.004 * std::sin(2.0 * juce::MathConstants<double>::pi * 9.0 * (t - 0.09))
+    double amp = 0.010 * (0.4 + 0.6 * vel);
+    if (t < 0.09) return amp * std::sin(juce::MathConstants<double>::pi * t / 0.09);
+    return amp * 0.35 * std::sin(2.0 * juce::MathConstants<double>::pi * 9.0 * (t - 0.09))
            * std::exp(-14.0 * (t - 0.09));
 }
 
 void KitScene::triggerHit(int piece, int velocity)
 {
+    if (! piecePresent(piece)) return;   // sem peca visual, sem animacao
     frozenNow = -1.0;
     hitStart[(size_t) piece] = nowSeconds();
     hitVelocity[(size_t) piece] = velocity;
@@ -283,18 +324,19 @@ void KitScene::paint(juce::Graphics& g)
     float dw = 1280.0f * scale, dh = 720.0f * scale;
     juce::Rectangle<float> dest((b.getWidth() - dw) * 0.5f,
                                 (b.getHeight() - dh) * 0.5f, dw, dh);
+    const auto& kit = currentKit();
     {
         juce::Graphics::ScopedSaveState save(g);
         g.reduceClipRegion(getLocalBounds());
-        if (sceneImage.isValid())
-            g.drawImage(sceneImage, dest, juce::RectanglePlacement::fillDestination);
+        if (bgImage.isValid())
+            g.drawImage(bgImage, dest, juce::RectanglePlacement::fillDestination);
 
-        auto drawSprite = [&](int p, juce::AffineTransform extra, float alpha,
-                              bool tint)
+        auto drawLayer = [&](const juce::Image& img,
+                             juce::Rectangle<float> r,
+                             juce::AffineTransform extra, float alpha,
+                             bool tint)
         {
-            auto img = spriteFor(p);
-            if (! img.isValid()) return;
-            auto r = slotRectCanvas(p);
+            if (! img.isValid() || r.isEmpty()) return;
             auto local = juce::Rectangle<float>(
                 dest.getX() + r.getX() * dw, dest.getY() + r.getY() * dh,
                 r.getWidth() * dw, r.getHeight() * dh);
@@ -309,56 +351,70 @@ void KitScene::paint(juce::Graphics& g)
             g.setOpacity(1.0f);
         };
 
-        // Peça trocada cobre a original da cena (sprite por cima, z-order).
-        if (st.snareVariant > 0)
-            drawSprite(1, {}, 1.0f, false);
-        if (st.hihat20)
-            drawSprite(6, {}, 1.0f, false);
+        // Hardware atras das pecas (estantes, mics, pratos extras).
+        drawLayer(kit.hardware, kit.hardwareRect, {}, 1.0f, false);
 
+        // Pecas do kit em z-order; a animacao move a propria camada.
+        std::array<int, numPieces> order;
+        for (int p = 0; p < numPieces; ++p) order[(size_t) p] = p;
+        std::sort(order.begin(), order.end(), [&](int a, int c) {
+            return kit.slots[(size_t) a].z < kit.slots[(size_t) c].z; });
         double now = nowSeconds();
-        for (int p = 0; p < numPieces; ++p)
+        for (int p : order)
         {
+            if (! kit.slots[(size_t) p].present) continue;
+            auto img = spriteFor(p);
+            auto r = slotRectCanvas(p);
             double t = now - hitStart[(size_t) p];
-            if (t < 0.0 || t > 1.2) continue;
-            double v = animValue(p, t);
-            auto c = canvasToLocal(slots[(size_t) p].centre.x,
-                                   slots[(size_t) p].centre.y);
             juce::AffineTransform extra;
-            if (pieces[p].cymbal && p != 6)
-                extra = juce::AffineTransform::rotation((float) v, c.x, c.y)
-                            .followedBy(juce::AffineTransform::scale(1.02f, 1.02f, c.x, c.y));
-            else if (p == 6)
-                extra = juce::AffineTransform::translation(0.0f,
-                            (float) (3.0 * std::exp(-9.0 * t)
-                                     * std::sin(juce::MathConstants<double>::pi
-                                                * juce::jmin(t / 0.12, 1.0))));
-            else
-                extra = juce::AffineTransform::scale(1.0f + (float) v,
-                                                     1.0f + (float) v, c.x, c.y);
-            drawSprite(p, extra, 1.0f, false);
-            if (t < 0.16)   // brilho breve na pele/prato
-                drawSprite(p, extra, (float) (0.20 * (1.0 - t / 0.16)), true);
+            bool animating = t >= 0.0 && t <= 1.2;
+            if (animating)
+            {
+                double v = animValue(p, t);
+                auto c = canvasToLocal(kit.slots[(size_t) p].centre.x,
+                                       kit.slots[(size_t) p].centre.y);
+                if (p == 6)   // chimbal: desce e volta (px do canvas)
+                    extra = juce::AffineTransform::translation(0.0f,
+                        (float) (0.006 * dh * std::exp(-7.0 * t)
+                                 * std::sin(juce::MathConstants<double>::pi
+                                            * juce::jmin(t / 0.12, 1.0))));
+                else if (pieces[p].cymbal)
+                    // Balanco = inclinacao (escala Y) + giro minimo em
+                    // torno do sino; envelope zero no inicio/fim.
+                    extra = juce::AffineTransform::scale(1.0f, 1.0f + (float) v,
+                                                         c.x, c.y)
+                            .followedBy(juce::AffineTransform::rotation(
+                                            (float) (v * 0.18), c.x, c.y));
+                else
+                    extra = juce::AffineTransform::scale(1.0f + (float) v,
+                                                         1.0f + (float) v,
+                                                         c.x, c.y);
+            }
+            drawLayer(img, r, extra, 1.0f, false);
+            if (animating && t < 0.16)   // brilho breve na pele/prato
+                drawLayer(img, r, extra,
+                          (float) (0.20 * (1.0 - t / 0.16)), true);
+            // Hover/seleção: silhueta alfa tingida leve + contorno.
+            bool isHover = (p == hover), isSelected = (p == st.piece);
+            if (isHover || isSelected)
+            {
+                drawLayer(img, r, extra, isHover ? 0.10f : 0.05f, true);
+                auto c = canvasToLocal(kit.slots[(size_t) p].centre.x,
+                                       kit.slots[(size_t) p].centre.y);
+                auto rad = kit.slots[(size_t) p].radius;
+                if (p == 6 && st.hihat20) rad *= 20.0f / 14.0f;
+                juce::Rectangle<float> ring(c.x - rad.x * dw, c.y - rad.y * dh,
+                                            rad.x * dw * 2, rad.y * dh * 2);
+                g.setColour(amber.withAlpha(isHover ? 0.95f : 0.55f));
+                g.drawEllipse(ring, isHover ? 2.0f : 1.4f);
+            }
         }
 
-        // Hover/seleção: silhueta alfa tingida leve + contorno da pele.
-        // (Uma vez por peça: tinte duplo fazia a caixa parecer trocada.)
-        for (int p = 0; p < numPieces; ++p)
-        {
-            bool isHover = (p == hover), isSelected = (p == st.piece);
-            if (! isHover && ! isSelected) continue;
-            drawSprite(p, {}, isHover ? 0.10f : 0.05f, true);
-            auto c = canvasToLocal(slots[(size_t) p].centre.x,
-                                   slots[(size_t) p].centre.y);
-            auto rad = slots[(size_t) p].radius;
-            if (p == 6 && st.hihat20) rad *= 20.0f / 14.0f;
-            juce::Rectangle<float> ring(c.x - rad.x * dw, c.y - rad.y * dh,
-                                        rad.x * dw * 2, rad.y * dh * 2);
-            g.setColour(amber.withAlpha(isHover ? 0.95f : 0.55f));
-            g.drawEllipse(ring, isHover ? 2.0f : 1.4f);
-        }
+        // Frente: banquinho/pedais por cima das pecas.
+        drawLayer(kit.frente, kit.frenteRect, {}, 1.0f, false);
     }
 
-    // Chip kit·sala + avisos nomeados (nenhuma screenshot sem rótulo).
+    // Chip kit·sala + tag nomeada (nenhuma screenshot sem rótulo).
     auto chip = juce::Rectangle<float>(16.0f, 14.0f,
         st.importedKitId.isNotEmpty() ? 440.0f : 340.0f, 30.0f);
     paintGlass(g, chip, 15.0f);
@@ -369,17 +425,14 @@ void KitScene::paint(juce::Graphics& g)
                    : U(kits[st.kit].name) + U("  ·  ") + U(rooms[st.room]),
                chip.reduced(14.0f, 0), juce::Justification::centredLeft);
     juce::String tagText = st.importedKitId.isNotEmpty()
-        ? U("Kit importado (SFZ) · acabamento genérico · tamanho padrão do slot")
-        : placeholder
-        ? U("PLACEHOLDER: ") + U(kits[st.kit].name) + U(" ainda não renderizado em ")
-              + U(rooms[st.room]) + U(" — cena mostra Studio nesta sala")
-        : (st.room == defaultRoom
-               ? U("Cena do kit na Sala Grande (render v2/kits) · clique nas peças")
-               : U("Cena Studio em ") + U(rooms[st.room]) + U(" (render das salas) · clique nas peças"));
+        ? U("Kit importado (SFZ) · acabamento genérico sobre ")
+              + U(rooms[st.room])
+        : U(kits[st.kit].name) + U(" em ") + U(rooms[st.room])
+              + U(" · clique nas peças");
     auto tag = juce::Rectangle<float>(b.getRight() - 516.0f, b.getBottom() - 40.0f,
                                       500.0f, 26.0f);
     paintGlass(g, tag, 13.0f);
-    g.setColour(placeholder ? juce::Colour(0xffffb37a) : amberSoft);
+    g.setColour(amberSoft);
     g.setFont(11.5f);
     g.drawText(tagText, tag, juce::Justification::centred);
     if (status.isNotEmpty())

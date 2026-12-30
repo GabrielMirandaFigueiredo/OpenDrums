@@ -107,7 +107,12 @@ inline juce::AudioProcessorValueTreeState::ParameterLayout createParameterLayout
         // Sends Rev/Comp (seção própria, pós-fader), pan, SOLO/MUTE, fader, rota.
         NormalisableRange<float> sendRange(0.0f, 1.0f);
         sendRange.setSkewForCentre(0.25f); // taper de áudio
-        addFloat(id("send_rev"), label + " Send Rev", sendRange, 0.0f);
+        // Send Rev nasce aberto nas peças (0,25 = preset Natural): com
+        // 0 em tudo, trocar de sala/knob de reverb convolvia silêncio
+        // e o cenário mudava sem o som mudar (bug v0.1.6). Buses
+        // Overhead/Room e percussão avulsa nascem fechados.
+        addFloat(id("send_rev"), label + " Send Rev", sendRange,
+                 ch < 10 ? 0.25f : 0.0f);
         addFloat(id("send_comp"), label + " Send Comp", sendRange, 0.0f);
         addFloat(id("pan"), label + " Pan", {-1.0f, 1.0f, 0.01f}, 0.0f);
         addBool(id("mute"), label + " Mute", false);

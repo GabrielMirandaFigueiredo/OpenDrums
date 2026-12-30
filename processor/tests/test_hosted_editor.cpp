@@ -221,19 +221,48 @@ int main(int argc, char** argv) {
         ui.selectPiece(1);
         ui.setStatusText(juce::String::fromUTF8(
             "Vintage (sem bleed) · caixa Frankensnare maple-14x5 · motor"));
+        // Screenshot limpo: faders em 0 dB (estado normal de uso).
+        for (int ch = 0; ch < kNumChannels; ++ch)
+            if (auto* param = proc.apvts.getParameter(
+                    stripParamId(ch, "fader_db")))
+                param->setValueNotifyingHost(param->convertTo0to1(0.0f));
         struct Shot { od::OpenDrumsEditor::Tab tab; const char* file; };
         const Shot shots[] = {
-            {od::OpenDrumsEditor::Tab::kit, "hospedado-1-kit.png"},
-            {od::OpenDrumsEditor::Tab::grooves, "hospedado-2-grooves.png"},
-            {od::OpenDrumsEditor::Tab::mixer, "hospedado-3-mixer-v5.png"},
-            {od::OpenDrumsEditor::Tab::settings, "hospedado-4-settings.png"},
+            {od::OpenDrumsEditor::Tab::kit, "v017-hospedado-1-kit.png"},
+            {od::OpenDrumsEditor::Tab::grooves, "v017-hospedado-2-grooves.png"},
+            {od::OpenDrumsEditor::Tab::mixer,
+             "v017-hospedado-3-mixer-fita-abaixo-fader.png"},
+            {od::OpenDrumsEditor::Tab::settings,
+             "v017-hospedado-4-settings-updates.png"},
         };
+        // Display de valor ao mexer: baloes de knob (dB), EQ (Hz) e
+        // fader (dB no fundo do curso, fita abaixo sem cobrir o cap).
+        if (auto* param = proc.apvts.getParameter(
+                stripParamId(0, "trim_db")))
+            param->setValueNotifyingHost(param->convertTo0to1(3.0f));
+        if (auto* mixer = dynamic_cast<MixerPage*>(ui.mixerPageComponent())) {
+            check(mixer->showControlValueForCapture(0, "trim_db"),
+                  "balao de valor: TRIM do Kick");
+            check(mixer->showControlValueForCapture(1, "eq_hf_freq"),
+                  "balao de valor: EQ HF Hz da Snare");
+            check(mixer->showControlValueForCapture(2, "fader_db"),
+                  "balao de valor: fader do Tom 1");
+        }
+        ui.onboardingGuide().finish();  // sem overlay nas capturas
         for (const auto& shot : shots) {
             ui.showTab(shot.tab);
             editor->resized();
             const bool ok = saveScreenshot(*editor, dir.getChildFile(shot.file));
                 check(ok, juce::String("screenshot ") + shot.file);
         }
+        // Painel Baixar kits (5a captura, sem onboarding por cima).
+        ui.showTab(od::OpenDrumsEditor::Tab::kit);
+        ui.openKitDownload();
+        editor->resized();
+        check(saveScreenshot(*editor,
+                             dir.getChildFile("v017-hospedado-5-baixar-kits.png")),
+              "screenshot v017-hospedado-5-baixar-kits.png");
+        ui.kitDownloadPanel().setVisible(false);
         ui.showTab(od::OpenDrumsEditor::Tab::kit);
     }
 

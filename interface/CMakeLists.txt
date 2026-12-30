@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(OpenDrumsInterfaceSkeleton VERSION 0.1.6 LANGUAGES C CXX)
+project(OpenDrumsInterfaceSkeleton VERSION 0.1.7 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -32,8 +32,8 @@ endif()
 # Assets .b64 -> <build>/decoded (padrao Mr. M; ver tools/decode_assets.py).
 include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OpenDrumsAssets.cmake)
 file(GLOB KIT_REAL_ASSETS CONFIGURE_DEPENDS
-    ${OD_DECODED_DIR}/interface/assets/kit-real/cenas/*.jpg
-    ${OD_DECODED_DIR}/interface/assets/kit-real/sprites/*.png
+    ${OD_DECODED_DIR}/interface/assets/kit-real/fundos/*.jpg
+    ${OD_DECODED_DIR}/interface/assets/kit-real/camadas/*.png
     ${OD_DECODED_DIR}/interface/assets/kit-real/manifesto.json
     ${OD_DECODED_DIR}/interface/assets/logo-yaguarete.png)
 juce_add_binary_data(OpenDrumsAssets SOURCES ${KIT_REAL_ASSETS})

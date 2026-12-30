@@ -27,33 +27,49 @@ static int selftestKit()
     auto& st = editor.state();
 
     auto hit = [&](float fx, float fy) { return scene.hitTestCanvas(fx, fy); };
-    check(hit(0.372f, 0.750f).piece == 1 && hit(0.372f, 0.750f).zone == 0,
+    // Geometria projetada da config 3D de cada kit (manifesto schema 2);
+    // a antiga (cena v2) punha os pratos acima dos pratos reais.
+    check(hit(0.372f, 0.741f).piece == 1 && hit(0.372f, 0.741f).zone == 0,
           "clique centro da caixa -> snare/centro");
-    check(hit(0.372f + 0.92f * 0.0555f, 0.750f).piece == 1
-              && hit(0.372f + 0.92f * 0.0555f, 0.750f).zone == 2,
+    check(hit(0.372f + 0.92f * 0.0467f, 0.741f).piece == 1
+              && hit(0.372f + 0.92f * 0.0467f, 0.741f).zone == 2,
           "clique aro da caixa -> snare/aro (sidestick)");
-    check(hit(0.690f, 0.542f).piece == 9 && hit(0.690f, 0.542f).zone == 0,
+    check(hit(0.667f, 0.583f).piece == 9 && hit(0.667f, 0.583f).zone == 0,
           "clique cupula do ride -> ride/bell");
-    check(hit(0.336f - 0.90f * 0.0496f, 0.476f).piece == 7
-              && hit(0.336f - 0.90f * 0.0496f, 0.476f).zone == 2,
+    check(hit(0.355f - 0.90f * 0.0506f, 0.533f).piece == 7
+              && hit(0.355f - 0.90f * 0.0506f, 0.533f).zone == 2,
           "clique borda do crash1 -> crash1/borda");
-    check(hit(0.496f, 0.836f).piece == 0, "clique bumbo -> kick");
-    check(hit(0.261f, 0.683f).piece == 6, "clique chimbal -> hihat");
+    check(hit(0.320f, 0.476f).piece == -1,
+          "posicao antiga do crash1 (acima do prato) -> nada");
+    check(hit(0.496f, 0.810f).piece == 0, "clique bumbo -> kick");
+    check(hit(0.279f, 0.681f).piece == 6, "clique chimbal -> hihat");
     check(hit(0.500f, 0.250f).piece == -1, "clique plateia -> nada");
     check(hit(0.080f, 0.850f).piece == -1, "clique palco vazio -> nada");
     check(hit(0.372f, 0.690f).piece == -1,
           "clique acima da caixa (alfa zero) -> nada");
 
-    // Troca de kit/sala e placeholder cruzado nomeado.
+    // Sala troca SO o fundo: o kit vigente aparece em qualquer sala.
     editor.setKitRoom(9, od::defaultRoom);            // Vintage / Sala Grande
-    check(scene.sceneName() == "kit-vintage.jpg" && ! scene.sceneIsPlaceholder(),
-          "kit Vintage na Sala Grande troca a cena");
+    check(scene.sceneName() == "bg-sala-grande+vintage",
+          "kit Vintage na Sala Grande");
     editor.setKitRoom(0, 4);                          // Studio / Clube
-    check(scene.sceneName() == "sala-clube.jpg" && ! scene.sceneIsPlaceholder(),
-          "sala Clube com Studio troca o cenario");
+    check(scene.sceneName() == "bg-clube+studio",
+          "sala Clube com Studio troca o fundo");
     editor.setKitRoom(1, 4);                          // Arena / Clube
-    check(scene.sceneIsPlaceholder(),
-          "Arena x Clube sem render -> placeholder nomeado");
+    check(scene.sceneName() == "bg-clube+arena" && ! scene.sceneIsPlaceholder(),
+          "Arena no Clube: kit Arena sobre o fundo do Clube");
+    check(hit(0.355f, 0.533f).piece == 7,
+          "hitbox do crash1 do Arena vale tambem no Clube");
+    // Hitbox por kit: Jazz tem pratos mais baixos/perto e nao tem tom2;
+    // Garage nao tem crash2 visual.
+    editor.setKitRoom(4, 6);                          // Jazz / Igreja
+    check(hit(0.638f, 0.616f).piece == 9, "ride do Jazz na posicao dele");
+    check(hit(0.543f, 0.544f).piece == 8, "crash2 do Jazz na posicao dele");
+    check(! scene.piecePresent(3) && hit(0.527f, 0.614f).piece != 3,
+          "Jazz sem tom2: sem sprite nem hitbox");
+    editor.setKitRoom(10, od::defaultRoom);           // Garage
+    check(! scene.piecePresent(8) && hit(0.563f, 0.499f).piece == -1,
+          "Garage sem crash2: clique no vazio nao audiciona");
     editor.setKitRoom(0, od::defaultRoom);
 
     // Troca visível de peça por sprite + chimbal 20" expande hit-test.
@@ -64,20 +80,21 @@ static int selftestKit()
               != original.getPixelAt(70, 80),
           "troca da caixa muda o sprite visivel");
     st.snareVariant = 0;
-    check(hit(0.261f - 0.065f, 0.683f).piece != 6,
+    check(hit(0.279f - 0.065f, 0.681f).piece != 6,
           "fora do chimbal 14in nao acerta");
     st.hihat20 = true; editor.selectPiece(6);
-    check(hit(0.261f - 0.065f, 0.683f).piece == 6,
+    check(hit(0.279f - 0.065f, 0.681f).piece == 6,
           "chimbal 20in expande a area clicavel");
     st.hihat20 = false; editor.selectPiece(1);
 
-    // Animação por transform: balanço/pulso vivos e depois zerados.
+    // Animação da própria camada: identidade no início/fim, viva no meio.
     scene.freezeHitAt(7, 112, 0.10);
+    check(scene.animValue(7, 0.0) == 0.0, "balanco comeca na identidade");
     check(std::abs(scene.animValue(7, 0.10)) > 0.001,
           "crash balanca apos batida");
     check(scene.animValue(7, 1.30) == 0.0, "balanco termina");
     scene.freezeHitAt(1, 112, 0.045);
-    check(scene.animValue(1, 0.045) > 0.005, "caixa pulsa apos batida");
+    check(scene.animValue(1, 0.045) > 0.003, "caixa pulsa apos batida");
 
     // Audição: arquivo real do pack por slot/zona (tom2 = fallback nomeado).
     juce::AudioFormatManager formats;
@@ -369,10 +386,12 @@ static int selftestSfz()
 
 
 
-// Selftest das melhorias 28/12/2026 23:07 (Vera): desfazer/refazer
-// com coalescência de arrasto, comparação A/B, catálogo/download de
-// kits (mirror file:// em /tmp, cancelamento, zip-slip, placeholder)
-// e guia de primeira abertura (prefs temporárias, não repete).
+// Selftest das melhorias 28/12/2026 23:07 (Vera) + correções do
+// teste da v0.1.6: desfazer/refazer com coalescência de arrasto,
+// catálogo/download de kits (asset oficial da release, mirror
+// file:// em /tmp, cancelamento, zip-slip, placeholder antigo
+// ignorado), menu só com kits instalados e guia de primeira
+// abertura (prefs temporárias, não repete).
 static bool writeZipFixture(juce::File zipFile,
                             std::vector<std::pair<juce::File, juce::String>> entries)
 {
@@ -428,18 +447,6 @@ static int selftestMelhorias()
     check(selB.piece == 5 && selB.uiScale == 1.25f && selB.groovePlaying,
           "aplicar snapshot preserva selecao/escala/transporte");
 
-    // --- A/B puro
-    od::State initial;
-    hist::ABCompare ab(initial);
-    od::State edited = initial; edited.kit = 6; edited.reverbMix = 0.8f;
-    ab.storeActive(edited);
-    check(ab.switchTo(1, edited, out) && out.kit == 0
-              && ab.active() == 1 && ab.slotsDiffer(),
-          "A/B: trocar guarda o A editado e aplica o B inicial");
-    ab.copyActiveToOther(out);
-    check(! ab.slotsDiffer(), "A/B: copiar ativo sobre o outro iguala");
-    check(! ab.switchTo(1, out, out), "A/B: trocar p/ o slot ativo e no-op");
-
     // --- catalogo Bleed C
     check(kitdl::numCatalog == 14, "catalogo: 11 kits + percussao + 2 bibliotecas");
     const auto& studio = kitdl::catalog[0];
@@ -462,16 +469,33 @@ static int selftestMelhorias()
           "bleed opt-in so onde a fonte tem stems; tamanhos medidos > 0");
     check(kitdl::archiveName(kitdl::catalog[6], false)
               == "opendrums-kit-metal-sem-bleed.zip"
-          && kitdl::archiveName(kitdl::catalog[6], true)
-              == "opendrums-kit-metal-com-bleed.zip"
-          && kitdl::archiveName(kitdl::catalog[11], false)
-              == "opendrums-kit-percussao.zip"
           && kitdl::packFolder(kitdl::catalog[6], true) == "metal-kit",
-          "convencao de nomes zip/pasta do pack");
+          "convencao de nomes zip (mirror)/pasta do pack");
+    // Asset real da release v0.1.6 (conferido na API do GitHub):
+    // instalador do sistema por kit/variante, nunca .zip.
+#if JUCE_WINDOWS
+    const juce::String arenaAsset =
+        "opendrums-kit-arena-kit-sem-bleed-Windows-Installer.exe";
+    const juce::String percAsset =
+        "opendrums-kit-percussao-sem-bleed-Windows-Installer.exe";
+#elif JUCE_MAC
+    const juce::String arenaAsset = "opendrums-kit-arena-kit-sem-bleed.pkg";
+    const juce::String percAsset = "opendrums-kit-percussao-sem-bleed.pkg";
+#else
+    const juce::String arenaAsset =
+        "opendrums-kit-arena-kit-sem-bleed.tar.zst";
+    const juce::String percAsset = "opendrums-kit-percussao-sem-bleed.tar.zst";
+#endif
+    check(kitdl::assetName(kitdl::catalog[1], false) == arenaAsset
+          && kitdl::assetName(kitdl::catalog[11], false) == percAsset
+          && kitdl::defaultBaseUrl().startsWith(
+                 "https://github.com/GabrielMirandaFigueiredo/OpenDrums/"
+                 "releases/download/v"),
+          "asset oficial da release + base padrao (nao placeholder)");
     check(kitdl::isPlaceholderBase(kitdl::kKitDownloadBaseUrlPlaceholder)
           && kitdl::validateBaseUrl(kitdl::kKitDownloadBaseUrlPlaceholder)
                  .contains("placeholder"),
-          "URL base placeholder nomeada e recusada sem rede");
+          "placeholder antigo nomeado e recusado sem rede");
     check(kitdl::validateBaseUrl("https://example.com/kits").isEmpty()
           && kitdl::validateBaseUrl("http://example.com/kits").isNotEmpty()
           && kitdl::validateBaseUrl("http://127.0.0.1:8000/kits").isEmpty()
@@ -565,6 +589,13 @@ static int selftestMelhorias()
                                 packs, nullptr, [] { return false; });
     check(result.error.contains("placeholder"),
           "download com placeholder recusado nomeado");
+    // Asset inexistente na base: 404 vira erro visivel nomeado
+    // (servidor local de teste nao existe: erro de rede nomeado).
+    result = kitdl::downloadOne({ 1, false }, "http://127.0.0.1:9/kits",
+                                packs, nullptr, [] { return false; });
+    check(result.error.isNotEmpty()
+              && result.error.contains("127.0.0.1"),
+          "falha de rede nomeia a URL (erro visivel)");
 
     // SHA-256 vetor conhecido
     auto abc = src.getChildFile("abc.txt");
@@ -582,6 +613,16 @@ static int selftestMelhorias()
     check(arenaState.noBleed && ! arenaState.bleed
               && ! metalState.noBleed && ! metalState.bleed,
           "deteccao: Arena sem bleed instalado, Metal nao");
+    // Instalador grava na pasta canonica <id>-kit com a variante no
+    // kit.json: Studio incluso (sem bleed) nao pode parecer com bleed.
+    auto studioDir = packs.getChildFile("studio-kit");
+    studioDir.createDirectory();
+    studioDir.getChildFile("kit.json").replaceWithText(
+        "{\"id\":\"studio-kit\",\"includes_bleed_stems\":false,"
+        "\"installer_variant\":{\"bleed\":\"none\"}}\n");
+    auto studioState = kitdl::detectInstalled(kitdl::catalog[0]);
+    check(studioState.noBleed && ! studioState.bleed,
+          "deteccao: Studio incluso na pasta canonica = sem bleed");
 
     // --- editor: onboarding nao repete + undo/A-B + painel
     auto prefsFile = tmp.getChildFile("interface-prefs.txt");
@@ -614,17 +655,14 @@ static int selftestMelhorias()
               "troca de kit entra no historico");
         check(editor.undo() && editor.state().kit == 0, "undo no editor");
         check(editor.redo() && editor.state().kit == 1, "redo no editor");
-        editor.setABSlot(1);
-        check(editor.activeABSlot() == 1 && editor.state().kit == 0,
-              "A/B: B guarda o estado inicial");
-        editor.nextRoom();
-        editor.setABSlot(0);
-        check(editor.state().kit == 1
-                  && editor.state().room == od::defaultRoom
-                  && editor.abSlotsDiffer(),
-              "A/B: voltar ao A restaura kit/sala dele");
-        editor.copyABToOther();
-        check(! editor.abSlotsDiffer(), "A/B: A->B iguala os slots");
+        // Menu esquerdo: so instalados (destino de teste tem Studio
+        // incluso + Arena + Garage; Metal/Vintage fora).
+        editor.refreshImportedKits();
+        editor.nextKit();   // de Arena(1) o proximo instalado e Garage(10)
+        check(editor.state().kit == 10,
+              "proximo kit pula os nao instalados (Arena -> Garage)");
+        editor.nextKit();   // volta ao Studio incluso
+        check(editor.state().kit == 0, "proximo kit volta ao Studio");
 
         editor.openKitDownload();
         check(editor.kitDownloadPanel().isOpen(), "tela Baixar kits abre");
@@ -650,18 +688,18 @@ static int selftestMelhorias()
 class MainWindow : public juce::DocumentWindow
 {
 public:
-    MainWindow() : DocumentWindow("OpenDrums — esqueleto de interface",
+    MainWindow() : DocumentWindow("OpenDrums",
                                   juce::Colour(0xff0c0c10),
                                   DocumentWindow::allButtons)
     {
         setUsingNativeTitleBar(true);
         setContentOwned(new od::OpenDrumsEditor(), true);
         setResizable(true, true);
-        // Redimensionável 0,65×–1,6× sobre 1280×720, proporção fixa (Mr. M).
+        // Redimensionável 1,0×–1,6× sobre 1280×720, proporção fixa.
         if (auto* c = getConstrainer())
         {
             c->setFixedAspectRatio(1280.0 / 720.0);
-            c->setSizeLimits(832, 468, 2048, 1152);
+            c->setSizeLimits(1280, 720, 2048, 1152);
         }
         centreWithSize(1280, 720);
         setVisible(true);
@@ -763,7 +801,10 @@ private:
         editor.setKitRoom(9, od::defaultRoom);        // Vintage / Sala Grande
         snap("kit-real-4-vintage-sala-grande.png");
         editor.setKitRoom(1, 4);                      // Arena / Clube
-        snap("kit-real-5-placeholder-arena-clube.png");
+        snap("kit-real-5-arena-clube.png");
+        editor.setKitRoom(4, 6);                      // Jazz / Igreja
+        editor.kitScene().freezeHitAt(9, 112, 0.08);  // ride balancando
+        snap("kit-real-6-jazz-igreja.png");
 
         // Importacao SFZ real (v1): fixture sintetico gerado em /tmp
         // (nenhum sample de terceiros), analise e conversao de verdade
@@ -838,10 +879,10 @@ private:
         sfzEditor.setKitWarning({});
         unsetenv("OPENDRUMS_IMPORTED_KITS_DIR");
 
-        // Melhorias 28/12/2026 23:07 (nomes novos, sem cache):
-        // guia de primeira abertura, Baixar kits (instalacao limpa
-        // simulada por env: destino temporario vazio) e topo com
-        // desfazer/A-B ativos.
+        // Melhorias 28/12/2026 23:07 + correcoes v0.1.6 (nomes
+        // novos, sem cache): guia, Baixar kits (instalacao limpa
+        // simulada por env: destino temporario vazio -> menu so com
+        // Studio incluso + Baixar kits) e topo com Check for Updates.
         auto dlTmp = juce::File::getSpecialLocation(
                          juce::File::tempDirectory)
                          .getChildFile("opendrums-kitdl-screenshot");
@@ -874,12 +915,12 @@ private:
         melEditor.kitDownloadPanel().selectForCapture(1, false);  // Arena s/ bleed
         melEditor.kitDownloadPanel().selectForCapture(6, true);   // Metal c/ bleed
         melEditor.kitDownloadPanel().selectForCapture(9, false);  // Vintage s/ bleed
-        snapMel("melhorias-3-baixar-kits-20261228-2307.png");
+        snapMel("v017-3-baixar-kits-release-oficial.png");
         melEditor.kitDownloadPanel().close();
-        melEditor.nextKit();        // desfazer acende
-        melEditor.setABSlot(1);     // B ativo, difere do A
-        melEditor.nextRoom();
-        snapMel("melhorias-4-topo-undo-ab-20261228-2307.png");
+        melEditor.showTab(od::OpenDrumsEditor::Tab::kit);
+        snapMel("v017-1-kit-menu-so-instalados.png");
+        melEditor.showTab(od::OpenDrumsEditor::Tab::settings);
+        snapMel("v017-2-settings-check-for-updates.png");
         unsetenv("OPENDRUMS_KIT_DOWNLOAD_DIR");
         unsetenv("OPENDRUMS_KIT_DOWNLOAD_DETECT");
     }

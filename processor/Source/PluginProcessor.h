@@ -105,6 +105,8 @@ public:
     juce::String kitStatus() const;
     std::string currentKitPath() const;
     std::string currentKitId() const;
+    // Trocas vigentes (pedidas ou do kit ativo) p/ a tela restaurar.
+    std::vector<PieceSwap> currentSwaps() const;
     // Biblioteca de kits importados + fallback (Studio Kit). Ligado no
     // construtor (antes de setStateInformation da DAW, que pode vir sem
     // editor aberto): biblioteca = odsfz::importedKitsLibraryDir()
@@ -186,13 +188,15 @@ public:
     // Carrega o .mid da variante e toca em loop no BPM dado, injetando
     // as notas no motor (humanização do motor por cima, via parâmetros).
     // Swing atrasa as semicolcheias ímpares; velocityScale escala 0.25..1.5.
-    bool loadGrooveMidi(const std::string& midiPath, double bpm, int bars);
+    bool loadGrooveMidi(const std::string& midiPath, double bpm, int bars,
+                        double beatsPerBar = 4.0);
     void setGroovePlaying(bool on);
     bool groovePlaying() const { return groovePlaying_.load(); }
     void setGrooveTempo(double bpm) { grooveBpm_.store(bpm); }
     void setGrooveSwing(float swing01) { grooveSwing_.store(swing01); }
     void setGrooveVelocityScale(float s) { grooveVelScale_.store(s); }
     double groovePosition01() const; // playhead 0..1 do loop
+    double grooveLoopTicks() const;  // ticks do loop carregado (teste)
     // Sincronia com a DAW (GrooveSync.h): true enquanto o groove
     // esta seguindo o transporte/BPM da DAW.
     bool grooveSyncedToDaw() const { return grooveSynced_.load(); }
@@ -226,7 +230,8 @@ private:
     // fallback ou mantém o atual (com aviso). Thread de mensagem.
     void applyKitReference(const KitReference& ref,
                            const std::map<std::string, std::string>& slotPieces,
-                           bool loadSync);
+                           bool loadSync,
+                           std::vector<PieceSwap> swaps = {});
     std::vector<std::string> loadKitSyncInternal(
         const std::string& packDir,
         std::map<std::string, std::string> slotPieces,
@@ -259,7 +264,7 @@ private:
     struct GrooveData {
         struct Event { double tick; int note; int velocity; bool on; };
         std::vector<Event> events;
-        double loopTicks = 0.0;   // ticks por loop (ppq * 4 * compassos)
+        double loopTicks = 0.0;   // ticks por loop (ppq * tempos/compasso * compassos)
         int ppq = 480;
     };
     std::atomic<GrooveData*> grooveData_{nullptr};
@@ -312,6 +317,9 @@ private:
     // máquina que tem o kit restaurar o importado, não o fallback.
     KitReference desiredKit_;
     std::map<std::string, std::string> desiredSlotPieces_;
+    // Trocas de peca vigentes/pedidas: persistem no estado da DAW
+    // (slot + pack doador + peca) e voltam ao reabrir o projeto.
+    std::vector<PieceSwap> desiredSwaps_;
     std::vector<std::string> libraryDirs_;
     std::string fallbackKitPath_, fallbackKitName_;
     std::string lastKitWarning_;   // protegido por statusMutex_

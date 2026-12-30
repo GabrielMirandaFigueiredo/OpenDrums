@@ -17,7 +17,11 @@
 // Como funciona: o sprite aprovado é o fundo; por cima, só o que é
 // dinâmico é redesenhado na mesma linguagem do render — disco do knob
 // + traço na posição real do parâmetro, LED dos botões, texto da caixa
-// OUT, cap do fader, segmentos dos medidores e a fita crepe. Os
+// OUT, cap do fader, segmentos dos medidores e a fita crepe. A fita
+// mora numa faixa ABAIXO do sprite/curso do fader (correção v0.1.7:
+// ela cobria o cap ao baixar o volume). Comp/Reverb/Master: mesma
+// forma entre si, placa de metal um pouco mais clara que os canais
+// (véu quente sobre o sprite + contorno dourado). Os
 // controles JUCE invisíveis ficam mapeados nas coordenadas do render
 // (mundo Blender: placa 0,96 x 9,6, origem no centro).
 #pragma once
@@ -178,6 +182,67 @@ public:
                         bool) override {} // rótulo já está no sprite
 };
 
+// Valor atual do controle com unidade (display ao mexer, pedido
+// Gabriel): dB / Hz / Q / % / ms / ratio / pan conforme o parametro.
+inline juce::String formatControlValue(const std::string& paramId,
+                                       double value) {
+    auto ends = [&](const char* suffix) {
+        const std::string suf = suffix;
+        return paramId.size() >= suf.size()
+            && paramId.compare(paramId.size() - suf.size(),
+                               suf.size(), suf) == 0;
+    };
+    auto num = [](double v, int decimals) {
+        return juce::String(v, decimals).replaceCharacter('.', ',');
+    };
+    if (ends("_freq"))
+        return value >= 1000.0 ? num(value / 1000.0, 2) + " kHz"
+                               : num(value, 0) + " Hz";
+    if (ends("_q")) return "Q " + num(value, 2);
+    if (ends("_ratio")) return num(value, 1) + ":1";
+    if (ends("_ms")) return num(value, value < 10.0 ? 1 : 0) + " ms";
+    if (ends("send_rev") || ends("send_comp") || ends("rev_damping"))
+        return num(value * 100.0, 0) + " %";
+    if (ends("_pan") || paramId == "pan") {
+        if (std::abs(value) < 0.005) return "C";
+        return (value < 0 ? "L " : "R ") + num(std::abs(value) * 100.0, 0) + " %";
+    }
+    if (ends("rev_size") || ends("rev_width"))
+        return num(value * 100.0, 0) + " %";
+    if (ends("_gain") || ends("_db") || ends("fader_db")) {
+        // Ganho de EQ e *_gain (sem sufixo _db no id): tambem e dB.
+        if (value <= -59.95 && (ends("fader_db") || ends("return_db")))
+            return juce::String::fromUTF8("-∞ dB");
+        return (value > 0 ? "+" : "") + num(value, 1) + " dB";
+    }
+    return num(value, 2);
+}
+// Nome curto do controle p/ o display (sem o nome do canal).
+inline juce::String shortControlName(const std::string& paramId,
+                                     const juce::String& tooltip) {
+    auto has = [&](const char* part) {
+        return paramId.find(part) != std::string::npos; };
+    if (has("trim")) return "TRIM";
+    if (has("threshold")) return "THR";
+    if (has("ratio")) return "RATIO";
+    if (has("makeup")) return "MKUP";
+    if (has("release")) return "REL";
+    if (has("eq_")) {
+        juce::String band = has("_hf_") ? "HF" : has("_hmf_") ? "HMF"
+                          : has("_lmf_") ? "LMF" : "LF";
+        return band + (has("_freq") ? " Hz" : has("_q") ? " Q" : " dB");
+    }
+    if (has("send_rev")) return "REV";
+    if (has("send_comp")) return "COMP";
+    if (has("pan")) return "PAN";
+    if (has("fader") || has("return")) return "FADER";
+    if (has("rev_size")) return "SIZE";
+    if (has("predelay")) return "PRE-DLY";
+    if (has("damping")) return "DAMP";
+    if (has("width")) return "WIDTH";
+    return tooltip;
+}
+
 // Slider do fader com taper de console (mouse casa com o cap pintado).
 class FaderSlider : public juce::Slider {
 public:
@@ -200,13 +265,16 @@ struct KnobCtl {
     SpriteLookAndFeel lnf;
     juce::Slider slider;
     std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> att;
+    std::string paramId;
+    juce::String tooltip;
     float cx, cy, diameter;
     KnobCtl(juce::Component& parent,
             juce::AudioProcessorValueTreeState& apvts,
             const std::string& paramId, const juce::String& tooltip,
             float centreX, float centreY, float diam, juce::Colour cap,
             SpriteLookAndFeel::KnobMode mode = SpriteLookAndFeel::KnobMode::cap)
-        : cx(centreX), cy(centreY), diameter(diam) {
+        : paramId(paramId), tooltip(tooltip),
+          cx(centreX), cy(centreY), diameter(diam) {
         lnf.capColour = cap;
         lnf.mode = mode;
         slider.setLookAndFeel(&lnf);
@@ -308,7 +376,7 @@ private:
 } // namespace mixerdetail
 
 // Uma strip sobre o sprite aprovado (canal ou bus).
-class SpriteStrip : public juce::Component {
+class SpriteStrip : public juce::Component {  // Component ja e MouseListener
 public:
     enum class Meter { channel, parallel, reverb, master };
     SpriteStrip(OpenDrumsProcessor& proc, juce::String tapeName, int seed,
@@ -324,6 +392,14 @@ public:
         knobs_.push_back(std::make_unique<mixerdetail::KnobCtl>(
             *this, processor_.apvts, paramId, tooltip, cx, cy, diameter, cap,
             mode));
+        auto& knob = *knobs_.back();
+        knob.slider.addMouseListener(this, false);
+        knob.slider.onValueChange = [this, &knob] {
+            if (valueVisible_ && valueSource_ == &knob.slider)
+                showValue(knob.paramId, knob.tooltip,
+                          knob.slider.getValue(),
+                          knob.slider.getBounds());
+        };
     }
     void addToggle(const std::string& paramId, const juce::String& tooltip,
                    float cx, float cy, float w, float h, juce::Colour led) {
@@ -336,16 +412,52 @@ public:
         addAndMakeVisible(*route_);
     }
     void setFader(const std::string& paramId, const juce::String& tooltip) {
+        faderParamId_ = paramId;
+        faderTooltip_ = tooltip;
         fader_.setLookAndFeel(&faderLnf_);
         fader_.setTooltip(tooltip);
         addAndMakeVisible(fader_);
         faderAtt_ = std::make_unique<
             juce::AudioProcessorValueTreeState::SliderAttachment>(
             processor_.apvts, paramId, fader_);
-        fader_.onValueChange = [this] { repaint(faderArea_); };
+        fader_.addMouseListener(this, false);
+        fader_.onValueChange = [this] {
+            repaint(faderArea_);
+            if (valueVisible_ && valueSource_ == &fader_)
+                showValue(faderParamId_, faderTooltip_, fader_.getValue(),
+                          faderArea_);
+        };
+    }
+
+    // Display do valor atual (screenshot/selftest): mesmo balao do
+    // arrasto, com o valor vigente do parametro.
+    bool showControlValueForCapture(const std::string& paramIdSuffix) {
+        for (auto& knob : knobs_)
+            if (knob->paramId.size() >= paramIdSuffix.size()
+                && knob->paramId.compare(
+                       knob->paramId.size() - paramIdSuffix.size(),
+                       paramIdSuffix.size(), paramIdSuffix) == 0) {
+                valueSource_ = &knob->slider;
+                showValue(knob->paramId, knob->tooltip,
+                          knob->slider.getValue(), knob->slider.getBounds());
+                return true;
+            }
+        if (faderParamId_.size() >= paramIdSuffix.size()
+            && faderParamId_.compare(
+                   faderParamId_.size() - paramIdSuffix.size(),
+                   paramIdSuffix.size(), paramIdSuffix) == 0) {
+            valueSource_ = &fader_;
+            showValue(faderParamId_, faderTooltip_, fader_.getValue(),
+                      faderArea_);
+            return true;
+        }
+        return false;
     }
 
     void refreshMeters() {
+        if (valueVisible_ && valueHideAtMs_ > 0
+            && juce::Time::getMillisecondCounter() >= valueHideAtMs_)
+            hideValue();
         float peak = 0.0f;
         switch (meter_) {
             case Meter::channel:
@@ -375,36 +487,62 @@ public:
         }
     }
 
+    // Faixa da fita abaixo do curso do fader: o sprite (e todo o
+    // mapeamento worldRect) ocupa só a área acima dela.
+    static int tapeBandHeight(juce::Rectangle<int> b) {
+        return int(juce::jmax(26.0f, b.getHeight() * 0.048f));
+    }
+    static juce::Rectangle<int> spriteBounds(juce::Rectangle<int> b) {
+        return b.withTrimmedBottom(tapeBandHeight(b));
+    }
+
     void paint(juce::Graphics& g) override {
         const auto bounds = getLocalBounds();
-        // Sprite aprovado (cacheado já no tamanho da strip).
+        const auto sprite = spriteBounds(bounds);
+        // Faixa da fita; buses com fundo um pouco mais claro.
+        g.fillAll(bus_ ? juce::Colour(0xff2e2a24)
+                       : juce::Colour(0xff1d1b19));
+        // Sprite aprovado (cacheado já no tamanho da área do sprite).
         if (!scaledSprite_.isValid() ||
-            scaledSprite_.getWidth() != bounds.getWidth() ||
-            scaledSprite_.getHeight() != bounds.getHeight()) {
+            scaledSprite_.getWidth() != sprite.getWidth() ||
+            scaledSprite_.getHeight() != sprite.getHeight()) {
             auto src = mixerdetail::stripSprite(seed_);
             scaledSprite_ = src.isValid()
-                                ? src.rescaled(bounds.getWidth(),
-                                               bounds.getHeight(),
+                                ? src.rescaled(sprite.getWidth(),
+                                               sprite.getHeight(),
                                                juce::Graphics::highResamplingQuality)
                                 : juce::Image();
         }
         if (scaledSprite_.isValid())
-            g.drawImageAt(scaledSprite_, bounds.getX(), bounds.getY());
-        else
-            g.fillAll(juce::Colour(0xff2b2825));
+            g.drawImageAt(scaledSprite_, sprite.getX(), sprite.getY());
+        else {
+            g.setColour(juce::Colour(0xff2b2825));
+            g.fillRect(sprite);
+        }
 
-        paintFader(g, bounds);
-        paintMeters(g, bounds);
-        paintRoute(g, bounds);
+        if (bus_) {
+            // Placa mais clara (mesma p/ Comp/Reverb/Master): véu
+            // quente translúcido sobre o sprite aprovado.
+            g.setColour(juce::Colour(0x30ffe9c4));
+            g.fillRect(sprite);
+            g.setColour(juce::Colour(0x18ffffff));
+            g.fillRect(sprite.withHeight(sprite.getHeight() / 3));
+        }
+        paintFader(g, sprite);
+        paintMeters(g, sprite);
+        paintRoute(g, sprite);
         paintTape(g, bounds);
+        paintValueBubble(g, bounds);
         if (bus_) { // contorno dourado dos buses, como no aprovado
             g.setColour(juce::Colour(0xffc9a24e));
             g.drawRect(bounds, 2);
+            g.setColour(juce::Colour(0x66ffe9c4));
+            g.drawRect(bounds.reduced(2), 1);
         }
     }
 
     void resized() override {
-        const auto b = getLocalBounds();
+        const auto b = spriteBounds(getLocalBounds());
         scaledSprite_ = {};
         for (auto& k : knobs_)
             k->slider.setBounds(mixerdetail::worldRect(b, k->cx, k->cy,
@@ -421,14 +559,90 @@ public:
     }
 
 private:
+    void showValue(const std::string& paramId, const juce::String& tooltip,
+                   double value, juce::Rectangle<int> anchor) {
+        valueVisible_ = true;
+        valueTitle_ = mixerdetail::shortControlName(paramId, tooltip);
+        valueText_ = mixerdetail::formatControlValue(paramId, value);
+        valueAnchor_ = anchor;
+        repaint();
+    }
+    void hideValue() {
+        if (! valueVisible_) return;
+        valueVisible_ = false;
+        valueSource_ = nullptr;
+        valueHideAtMs_ = 0;
+        repaint();
+    }
+    // Mexer no knob/fader mostra o valor; soltar esconde. Wheel
+    // mostra e some sozinho (refreshMeters confere o prazo).
+    void mouseDown(const juce::MouseEvent& e) override {
+        valueHideAtMs_ = 0;
+        updateValueFromEvent(e);
+    }
+    void mouseDrag(const juce::MouseEvent& e) override {
+        updateValueFromEvent(e);
+    }
+    void mouseUp(const juce::MouseEvent&) override { hideValue(); }
+    void mouseWheelMove(const juce::MouseEvent& e,
+                        const juce::MouseWheelDetails&) override {
+        updateValueFromEvent(e);
+        if (valueVisible_)
+            valueHideAtMs_ = juce::Time::getMillisecondCounter() + 900;
+    }
+    void updateValueFromEvent(const juce::MouseEvent& e) {
+        if (e.eventComponent == &fader_) {
+            valueSource_ = &fader_;
+            showValue(faderParamId_, faderTooltip_, fader_.getValue(),
+                      faderArea_);
+            return;
+        }
+        for (auto& knob : knobs_)
+            if (e.eventComponent == &knob->slider) {
+                valueSource_ = &knob->slider;
+                showValue(knob->paramId, knob->tooltip,
+                          knob->slider.getValue(), knob->slider.getBounds());
+                return;
+            }
+    }
+    void paintValueBubble(juce::Graphics& g, juce::Rectangle<int> b) {
+        if (! valueVisible_) return;
+        const int w = juce::jmin(b.getWidth() - 2, 66);
+        const int h = 32;
+        int x = valueAnchor_.getCentreX() - w / 2;
+        x = juce::jlimit(b.getX() + 1, b.getRight() - w - 1, x);
+        int y = valueAnchor_.getY() - h - 4;
+        if (y < b.getY() + 2) y = valueAnchor_.getBottom() + 4;
+        y = juce::jlimit(b.getY() + 2, b.getBottom() - h - 2, y);
+        auto r = juce::Rectangle<float>(float(x), float(y), float(w),
+                                        float(h));
+        g.setColour(juce::Colour(0x55000000));
+        g.fillRoundedRectangle(r.translated(0.0f, 2.0f), 6.0f);
+        g.setColour(juce::Colour(0xf2161410));
+        g.fillRoundedRectangle(r, 6.0f);
+        g.setColour(juce::Colour(0xffc9a24e));
+        g.drawRoundedRectangle(r, 6.0f, 1.2f);
+        g.setColour(juce::Colour(0xffb8ab90));
+        g.setFont(juce::Font(juce::FontOptions(8.5f).withStyle("Bold")));
+        g.drawText(valueTitle_,
+                   r.withHeight(12.0f).translated(0.0f, 2.0f).toNearestInt(),
+                   juce::Justification::centred);
+        g.setColour(juce::Colour(0xfff2c66d));
+        g.setFont(juce::Font(juce::FontOptions(12.5f).withStyle("Bold")));
+        g.drawText(valueText_,
+                   r.withTrimmedTop(13.0f).toNearestInt(),
+                   juce::Justification::centred);
+    }
+
     void paintFader(juce::Graphics& g, juce::Rectangle<int> b) {
         // Apaga o cap do render com a placa (gradiente quente amostrado),
         // redesenha slot + ticks e o cap na posição real (taper console).
         auto column = mixerdetail::worldRect(b, -0.20f, -3.69f, 0.38f, 2.12f);
-        juce::ColourGradient plate(juce::Colour(0xff38332f),
-                                   column.getTopLeft().toFloat(),
-                                   juce::Colour(0xff242322),
-                                   column.getBottomLeft().toFloat(), false);
+        juce::ColourGradient plate(
+            bus_ ? juce::Colour(0xff554c40) : juce::Colour(0xff38332f),
+            column.getTopLeft().toFloat(),
+            bus_ ? juce::Colour(0xff3a352d) : juce::Colour(0xff242322),
+            column.getBottomLeft().toFloat(), false);
         g.setGradientFill(plate);
         g.fillRect(column);
         const auto slot = mixerdetail::worldRect(b, -0.20f, -3.69f, 0.035f,
@@ -499,14 +713,15 @@ private:
                    area, juce::Justification::centred);
     }
     void paintTape(juce::Graphics& g, juce::Rectangle<int> b) {
-        // Fita crepe rasgada + nome à mão em caneta azul (como no v5).
+        // Fita crepe rasgada + nome à mão em caneta azul (como no v5),
+        // na faixa abaixo do sprite: nunca na frente do cap do fader,
+        // nem com o volume no fundo do curso.
+        const float bandH = float(tapeBandHeight(b));
         auto r = juce::Rectangle<float>(float(b.getWidth()) - 4.0f,
-                                        juce::jmax(22.0f, b.getHeight() * 0.045f))
+                                        bandH - 4.0f)
                      .withCentre(juce::Point<float>(
                          float(b.getCentreX()),
-                         float(b.getBottom())
-                             - juce::jmax(22.0f, float(b.getHeight()) * 0.045f) / 2.0f
-                             - 2.0f));
+                         float(b.getBottom()) - bandH / 2.0f));
         juce::Random rng(seed_ * 7919 + tapeName_.length() * 131);
         juce::Path tape;
         const int steps = 8;
@@ -565,6 +780,14 @@ private:
     juce::Image scaledSprite_;
     juce::Rectangle<int> routeArea_, faderArea_, meterArea_;
     float level_ = 0.0f, grDb_ = 0.0f;
+    // Display do valor atual ao mexer knob/fader.
+    std::string faderParamId_;
+    juce::String faderTooltip_;
+    bool valueVisible_ = false;
+    juce::String valueTitle_, valueText_;
+    juce::Rectangle<int> valueAnchor_;
+    juce::Component* valueSource_ = nullptr;
+    juce::uint32 valueHideAtMs_ = 0;
 };
 
 namespace mixerdetail {
@@ -708,6 +931,13 @@ public:
     }
     void paint(juce::Graphics& g) override {
         g.fillAll(juce::Colour(0xff141312));
+    }
+    // Screenshot: balao de valor de um controle (canal + sufixo do
+    // parametro, ex.: 0/"trim_db", 1/"fader_db").
+    bool showControlValueForCapture(int channel,
+                                    const std::string& paramIdSuffix) {
+        if (channel < 0 || channel >= strips_.size()) return false;
+        return strips_[channel]->showControlValueForCapture(paramIdSuffix);
     }
     void resized() override {
         auto b = getLocalBounds();

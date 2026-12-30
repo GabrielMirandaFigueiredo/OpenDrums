@@ -1,6 +1,8 @@
 // Teste do processor OpenDrums com o pack sintético do motor.
 // Sem display, sem sample do clone antigo. Sai != 0 se algo falhar.
 #include "PluginProcessor.h"
+#include "../../interface/Source/EmbeddedData.h"
+#include "MixerPage.h"
 
 #include <cmath>
 #include <cstdlib>
@@ -122,7 +124,10 @@ int main() {
     CHECK(r.peak > 0.05, "kit sintetico soa");
     CHECK(r.peak < 2.0, "sem explosao de nivel");
 
-    // MUTE do kick silencia o kick (snare continua).
+    // MUTE do kick silencia o kick (snare continua). Return de
+    // reverb mutado: a cauda do groove anterior não é vazamento do
+    // mute (send nasce aberto desde a correção v0.1.6).
+    setParam(proc, "rev_mute", 1.0f);
     setParam(proc, "strip_kick_mute", 1.0f);
     setParam(proc, "strip_snare_mute", 1.0f);
     setParam(proc, "strip_hihat_mute", 1.0f);
@@ -144,6 +149,7 @@ int main() {
     r.run(proc, note(38), 40);
     CHECK(r.peak > 0.02, "SOLO deixa o snare soar");
     setParam(proc, "strip_snare_solo", 0.0f);
+    setParam(proc, "rev_mute", 0.0f);
 
     // Send Rev: com send alto e return alto, cauda > sem send.
     setParam(proc, "strip_snare_send_rev", 1.0f);
@@ -188,6 +194,8 @@ int main() {
     setParam(proc, "strip_kick_trim_db", 0.0f);
 
     // Rota: kick só p/ par 1 (canais 2/3), fora do master.
+    // (Return de reverb mutado p/ isolar a rota do seco.)
+    setParam(proc, "rev_mute", 1.0f);
     setParam(proc, "strip_kick_route_mask", float(1 << 2)); // par 1
     setParam(proc, "strip_overhead_mute", 1.0f);
     setParam(proc, "strip_room_mute", 1.0f);
@@ -198,6 +206,7 @@ int main() {
     setParam(proc, "strip_kick_route_mask", 1.0f);
     setParam(proc, "strip_overhead_mute", 0.0f);
     setParam(proc, "strip_room_mute", 0.0f);
+    setParam(proc, "rev_mute", 0.0f);
 
     // Preset JSON: captura, muda, reaplica, confere.
     setParam(proc, "strip_kick_fader_db", -7.5f);
@@ -591,8 +600,10 @@ int main() {
         for (const auto& w : applied.warnings)
             std::printf("aviso preset: %s\n", w.c_str());
         CHECK(applied.ok, "applyFactoryPreset percussao ok");
-        for (int i = 0; i < 200 && proc.currentKitId() != "percussao"; ++i)
+        for (int i = 0; i < 2000 && proc.currentKitId() != "percussao"; ++i) {
+            juce::MessageManager::getInstance()->runDispatchLoopUntil(5);
             r.run(proc, juce::MidiBuffer{}, 5); // espera caudas liberarem
+        }
         std::printf("preset percussao: status=%s kit=%s\n",
                     proc.kitStatus().toRawUTF8(),
                     proc.currentKitId().c_str());
@@ -660,6 +671,222 @@ int main() {
         proc.setGroovePlaying(false);
         proc.setPlayHead(nullptr);
         unsetenv("OPENDRUMS_PRESETS_DIR");
+    }
+
+    // ---- regressões v0.1.6 (teste do Gabriel no Windows/REAPER) ----
+    {
+        // (3) Sala muda o som sem preset: send Rev nasce aberto.
+        OpenDrumsProcessor proc2;
+        proc2.setRateAndBufferSizeDetails(48000.0, 512);
+        proc2.prepareToPlay(48000.0, 512);
+        CHECK(proc2.apvts.getRawParameterValue("strip_snare_send_rev")
+                      ->load() > 0.2f,
+              "send Rev da caixa nasce aberto (sala audivel sem preset)");
+        CHECK(proc2.apvts.getRawParameterValue("strip_overhead_send_rev")
+                      ->load() == 0.0f,
+              "send Rev do bus Overhead nasce fechado");
+        CHECK(proc2.loadKitSync(OD_SYNTHETIC_KIT).empty(),
+              "sintetico carrega p/ teste de sala");
+        r.run(proc2, juce::MidiBuffer{}, 1);
+        setParam(proc2, "rev_room", 5.0f); // sala-grande
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(350);
+        r.runTail(proc2, note(38), 120);
+        const double roomTail = r.rms;
+        setParam(proc2, "rev_room", 0.0f); // seco
+        juce::MessageManager::getInstance()->runDispatchLoopUntil(350);
+        r.runTail(proc2, note(38), 120);
+        std::printf("sala padrao: cauda sala-grande %.5f seco %.5f\n",
+                    roomTail, r.rms);
+        CHECK(roomTail > r.rms * 1.2,
+              "trocar de cenario muda o reverb sem tocar em send/preset");
+
+        // (4)+(5) Dados embutidos: preset e groove sem pasta instalada.
+        const auto embedded = od::embeddedDataRoot();
+        CHECK(embedded != juce::File() &&
+                  embedded.getChildFile("presets/studio/01-natural.json")
+                      .existsAsFile(),
+              "preset de fabrica embutido no binario");
+        CHECK(embedded.getChildFile("grooves/biblioteca/index.json")
+                  .existsAsFile() &&
+                  embedded.getChildFile(
+                              "grooves/humanizados/01-rock-estrada.mid")
+                      .existsAsFile(),
+              "grooves embutidos no binario (biblioteca + humanizados)");
+        CHECK(proc2.loadGrooveMidi("/caminho/de/build/que/nao/existe/"
+                                   "01-rock-estrada.mid", 112.0, 4),
+              "groove com caminho de build cai p/ o .mid embutido");
+        CHECK(!proc2.loadGrooveMidi("/nao/existe/groove-inventado.mid",
+                                    112.0, 4),
+              "groove inexistente falha nomeado (sem play mudo)");
+        setenv("OPENDRUMS_PRESETS_DIR", "/nao/existe/presets", 1);
+        const auto presetEmbedded =
+            proc2.applyFactoryPreset("studio", 0, false, true);
+        unsetenv("OPENDRUMS_PRESETS_DIR");
+        CHECK(presetEmbedded.ok,
+              "preset de fabrica aplica sem pasta de presets instalada");
+
+        // (1)+(2) Pack real do Studio (se presente nesta máquina):
+        // tom2 ausente no pack toca o vizinho; troca Frankensnare
+        // muda o sample de verdade.
+        namespace fs3 = std::filesystem;
+        const fs3::path studioPack = OPENDRUMS_PACK_DIR;
+        const fs3::path frankenPack =
+            studioPack.parent_path() / "frankensnare";
+        if (fs3::exists(studioPack / "kit.json")) {
+            OpenDrumsProcessor proc3;
+            proc3.setRateAndBufferSizeDetails(48000.0, 512);
+            proc3.prepareToPlay(48000.0, 512);
+            CHECK(proc3.loadKitSync(studioPack.string()).empty(),
+                  "studio real carrega");
+            r.run(proc3, juce::MidiBuffer{}, 1);
+            r.run(proc3, note(48, 120), 60); // tom2 (nota GM)
+            std::printf("tom2 studio (nota 48): pico %.4f\n", r.peak);
+            CHECK(r.peak > 0.01,
+                  "tom2 do Studio soa (fallback p/ tom vizinho)");
+            const auto art = proc3.triggerAuditionArt(3, 120, {"hit"});
+            CHECK(!art.empty(), "clique no tom2 do Studio dispara audição");
+            r.run(proc3, juce::MidiBuffer{}, 60);
+            CHECK(r.peak > 0.01, "audicao do tom2 do Studio soa");
+
+            auto captureSnare = [&](OpenDrumsProcessor& p) {
+                std::vector<float> out;
+                juce::AudioBuffer<float> buf(16, 512);
+                for (int b = 0; b < 40; ++b) {
+                    buf.clear();
+                    juce::MidiBuffer m = b == 0 ? note(38, 120)
+                                                : juce::MidiBuffer{};
+                    p.processBlock(buf, m);
+                    for (int i = 0; i < 512; ++i)
+                        out.push_back(buf.getSample(0, i));
+                }
+                return out;
+            };
+            if (fs3::exists(frankenPack / "kit.json")) {
+                const auto before = captureSnare(proc3);
+                const auto swapErrors = proc3.loadKitSync(
+                    studioPack.string(), {},
+                    {{"snare", frankenPack.string(), "maple-14x65"}});
+                for (auto& e : swapErrors)
+                    std::printf("erro troca: %s\n", e.c_str());
+                CHECK(swapErrors.empty(), "troca Frankensnare carrega");
+                r.run(proc3, juce::MidiBuffer{}, 1);
+                CHECK(proc3.currentSlotPieces()["snare"] ==
+                          "frankensnare:maple-14x65",
+                      "slot da caixa aponta p/ a peca trocada");
+                const auto after = captureSnare(proc3);
+                double diff = 0.0, energy = 0.0;
+                for (std::size_t i = 0; i < before.size(); ++i) {
+                    diff += std::abs(before[i] - after[i]);
+                    energy += std::abs(before[i]);
+                }
+                std::printf("troca caixa: diff %.2f energia %.2f\n",
+                            diff, energy);
+                CHECK(energy > 0.0 && diff > energy * 0.2,
+                      "trocar a caixa muda o sample (nao e o mesmo)");
+            }
+        }
+    }
+
+    // ---- gates QA v0.1.7 ----
+    {
+        // Presets Vintage: crash/ride emprestados resolvem p/ ids
+        // reais do pack Unruly (crash1/ride), nao "crash16-emprestado".
+        const auto presetsDir = std::filesystem::path(
+            OPENDRUMS_PRESETS_DIR_TEST);
+        for (const char* f : {"01-natural", "02-punch",
+                              "03-sala-grande-morta", "04-seco",
+                              "05-lo-fi-73", "06-seul-1973"}) {
+            std::ifstream in(presetsDir / "vintage" /
+                             (std::string(f) + ".json"));
+            std::string json((std::istreambuf_iterator<char>(in)),
+                             std::istreambuf_iterator<char>());
+            const auto tr = translateFactoryPreset(json, -33.0);
+            bool crashOk = false, rideOk = false;
+            for (const auto& sw : tr.swaps) {
+                if (sw.slot == "crash1")
+                    crashOk = sw.sourceKit == "unruly" &&
+                              sw.pieceId == "crash1";
+                if (sw.slot == "ride")
+                    rideOk = sw.sourceKit == "unruly" &&
+                             sw.pieceId == "ride";
+            }
+            CHECK(tr.ok && crashOk && rideOk,
+                  "preset Vintage: swaps crash1/ride do Unruly");
+            // Humanize do preset liga o timing junto.
+            auto it = tr.preset.params.find("humanize_timing_on");
+            auto itT = tr.preset.params.find("humanize_timing");
+            CHECK(it != tr.preset.params.end() &&
+                      itT != tr.preset.params.end() &&
+                      (itT->second <= 0.0 || it->second == 1.0),
+                  "preset: humanize timing ligado quando pedido");
+        }
+        // Balao de valor: ganho de EQ em dB com sinal.
+        CHECK(mixerdetail::formatControlValue(
+                  "strip_kick_eq_hf_gain", 3.5) == "+3,5 dB",
+              "balao EQ gain mostra dB");
+        CHECK(mixerdetail::formatControlValue(
+                  "strip_kick_eq_lf_gain", -2.0) == "-2,0 dB",
+              "balao EQ gain negativo em dB");
+        // Groove 6/8 e 3/4: loop de 3 seminimas/compasso.
+        OpenDrumsProcessor proc4;
+        proc4.setRateAndBufferSizeDetails(48000.0, 512);
+        proc4.prepareToPlay(48000.0, 512);
+        CHECK(proc4.loadGrooveMidi(
+                  std::string(OPENDRUMS_GROOVES_DIR) +
+                      "/06-worship-balada-6-8.mid",
+                  60.0, 2, 3.0),
+              "groove 6/8 carrega");
+        const double loop68 = proc4.grooveLoopTicks();
+        CHECK(proc4.loadGrooveMidi(
+                  std::string(OPENDRUMS_GROOVES_DIR) +
+                      "/06-worship-balada-6-8.mid",
+                  60.0, 2, 4.0),
+              "groove recarrega");
+        CHECK(loop68 > 0 && std::abs(loop68 * 4.0 / 3.0 -
+                                     proc4.grooveLoopTicks()) < 1e-9,
+              "loop 6/8 = 3/4 do loop 4/4 (sem silencio no fim)");
+        // Swaps persistem no estado da DAW e voltam ao reabrir.
+        namespace fs4 = std::filesystem;
+        const fs4::path studioPack = OPENDRUMS_PACK_DIR;
+        const fs4::path frankenPack =
+            studioPack.parent_path() / "frankensnare";
+        if (fs4::exists(studioPack / "kit.json") &&
+            fs4::exists(frankenPack / "kit.json")) {
+            CHECK(proc4.loadKitSync(
+                      studioPack.string(), {},
+                      {{"snare", frankenPack.string(), "maple-14x5"}})
+                      .empty(),
+                  "kit com swap carrega p/ teste de estado");
+            r.run(proc4, juce::MidiBuffer{}, 2);
+            juce::MemoryBlock state;
+            proc4.getStateInformation(state);
+            OpenDrumsProcessor proc5;
+            proc5.setRateAndBufferSizeDetails(48000.0, 512);
+            proc5.prepareToPlay(48000.0, 512);
+            proc5.setStateInformation(state.getData(),
+                                      int(state.getSize()));
+            const auto swaps = proc5.currentSwaps();
+            CHECK(swaps.size() == 1 && swaps[0].slot == "snare" &&
+                      swaps[0].pieceId == "maple-14x5",
+                  "swap persiste no estado e volta ao reabrir");
+            for (int i = 0; i < 1500 &&
+                            proc5.currentSlotPieces().count("snare") == 0;
+                 ++i) {
+                juce::MessageManager::getInstance()
+                    ->runDispatchLoopUntil(20);
+                r.run(proc5, juce::MidiBuffer{}, 5);
+            }
+            std::printf("restore swap: kit=%s status=%s aviso=%s snare=%s\n",
+                        proc5.currentKitId().c_str(),
+                        proc5.kitStatus().toRawUTF8(),
+                        proc5.lastKitWarning().c_str(),
+                        proc5.currentSlotPieces().count("snare")
+                            ? proc5.currentSlotPieces()["snare"].c_str()
+                            : "(sem slot)");
+            CHECK(proc5.currentSlotPieces()["snare"] ==
+                      "frankensnare:maple-14x5",
+                  "kit restaurado toca com a peca trocada");
+        }
     }
 
     std::printf("%d verificacoes, %d falhas\n", checks, failures);

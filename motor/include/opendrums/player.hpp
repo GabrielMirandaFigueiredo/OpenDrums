@@ -82,12 +82,16 @@ public:
                 }
             }
         }
-        // mapa nota -> (slot, articulação) resolvido uma vez, fora do render
+        // mapa nota -> (slot, articulação) resolvido uma vez, fora do render.
+        // Slot ausente no kit (ex.: Studio sem tom2, Jazz sem crash2) cai
+        // p/ a peça vizinha da família — nota/clique nunca caem no vazio
+        // (bug v0.1.6: tom2 do Studio mudo). Articulação ausente cai p/
+        // "hit" da mesma peça (ex.: sidestick que o pack não tem).
         noteSlot_.fill(-1); noteArt_.fill(-1);
         for (int note = 0; note < 128; ++note) {
             auto target = defaultMidiTarget(note);
             if (!target) continue;
-            const int s = slotIndex(target->slot);
+            const int s = slotIndexWithFallback(target->slot);
             if (s < 0) continue;
             const Piece* p = kit_.slots[std::size_t(s)].piece;
             if (!p) continue;
@@ -97,6 +101,13 @@ public:
                     noteArt_[std::size_t(note)] = a;
                     break;
                 }
+            if (noteSlot_[std::size_t(note)] < 0)
+                for (int a = 0; a < int(p->articulations.size()); ++a)
+                    if (p->articulations[std::size_t(a)].id == "hit") {
+                        noteSlot_[std::size_t(note)] = s;
+                        noteArt_[std::size_t(note)] = a;
+                        break;
+                    }
             // hi-hat sem articulação closed/open exata: cai p/ seleção por CC
             if (noteSlot_[std::size_t(note)] < 0 &&
                 std::string(target->slot) == "hihat" &&
@@ -133,6 +144,37 @@ public:
         for (int i = 0; i < slotCount_; ++i)
             if (kit_.slots[std::size_t(i)].id == id) return i;
         return -1;
+    }
+    // Slot pedido ou, se o kit não o tem, a peça vizinha da mesma
+    // família (tons: tom1<tom2<tom3<floor, vizinho mais próximo, empate
+    // p/ o mais agudo; pratos: crash2/splash/china -> crash presente).
+    // -1 só se a família inteira estiver ausente. Usado pelo mapa MIDI
+    // e pela audição (clique na cena).
+    int slotIndexWithFallback(const std::string& id) const {
+        const int exact = slotIndex(id);
+        if (exact >= 0 && kit_.slots[std::size_t(exact)].piece) return exact;
+        static const char* const kToms[] = {"tom1", "tom2", "tom3", "floor"};
+        for (int i = 0; i < 4; ++i) {
+            if (id != kToms[i]) continue;
+            for (int d = 1; d < 4; ++d) {
+                if (i - d >= 0) {
+                    const int s = slotIndex(kToms[i - d]);
+                    if (s >= 0 && kit_.slots[std::size_t(s)].piece) return s;
+                }
+                if (i + d < 4) {
+                    const int s = slotIndex(kToms[i + d]);
+                    if (s >= 0 && kit_.slots[std::size_t(s)].piece) return s;
+                }
+            }
+            return -1;
+        }
+        if (id == "crash2" || id == "splash" || id == "china") {
+            for (const char* alt : {"crash1", "crash2", "ride"}) {
+                const int s = slotIndex(alt);
+                if (s >= 0 && kit_.slots[std::size_t(s)].piece) return s;
+            }
+        }
+        return exact;
     }
     int noteSlot(int note) const { return (note >= 0 && note < 128) ? noteSlot_[std::size_t(note)] : -1; }
     int noteArt(int note) const { return (note >= 0 && note < 128) ? noteArt_[std::size_t(note)] : -1; }

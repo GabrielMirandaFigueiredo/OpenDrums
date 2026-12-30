@@ -6,8 +6,10 @@
 // padrão do assistente SFZ). Bleed C na cara: cada kit com variante
 // tem "Sem bleed" marcado por padrão e "Com bleed" opt-in; Studio
 // sem bleed consta como incluso no instalador. Seleção + total em
-// MB, fila sequencial com progresso/cancelamento, URL base editável
-// (placeholder nomeado enquanto nada foi publicado).
+// MB, fila sequencial com progresso/cancelamento e erro visível.
+// Base padrão = release oficial da mesma versão (KitDownload.h);
+// Windows/macOS abrem o instalador oficial do kit, Linux instala o
+// pack direto na pasta do usuário.
 namespace od
 {
 class KitDownloadPanel : public juce::Component
@@ -21,7 +23,8 @@ public:
         addAndMakeVisible(title);
         subtitle.setText(
             U("Padrão sem bleed (leve) · com bleed é opt-in por kit · "
-              "Studio sem bleed já vem incluso no instalador"),
+              "Studio sem bleed já vem incluso · baixa da release oficial v")
+                + kitdl::pluginVersion(),
             juce::dontSendNotification);
         subtitle.setFont(12.5f);
         subtitle.setColour(juce::Label::textColourId, inkDim);
@@ -74,7 +77,7 @@ public:
             row->noBleed.setVisible(e.bleedVariant);
         }
 
-        baseLabel.setText(U("URL base dos kits:"), juce::dontSendNotification);
+        baseLabel.setText(U("Release (URL base):"), juce::dontSendNotification);
         baseLabel.setFont(11.5f);
         baseLabel.setColour(juce::Label::textColourId, inkDim);
         addAndMakeVisible(baseLabel);
@@ -84,8 +87,9 @@ public:
         baseEditor.setColour(juce::TextEditor::textColourId, ink);
         baseEditor.setColour(juce::TextEditor::outlineColourId, glassLine);
         baseEditor.setColour(juce::TextEditor::focusedOutlineColourId, amber);
-        baseEditor.setTooltip(U("Placeholder enquanto nada foi publicado. "
-                                "Env OPENDRUMS_KIT_DOWNLOAD_BASE_URL tem "
+        baseEditor.setTooltip(U("Padrão: release oficial da mesma versão "
+                                "do plugin no GitHub. Env "
+                                "OPENDRUMS_KIT_DOWNLOAD_BASE_URL tem "
                                 "prioridade sobre este campo."));
         baseEditor.onFocusLost = [this] {
             prefs::set("kitDownloadBaseUrl", baseEditor.getText().trim());
@@ -101,8 +105,10 @@ public:
         addAndMakeVisible(summary);
         status.setFont(12.5f);
         status.setColour(juce::Label::textColourId, ink);
+        // Erro precisa caber inteiro (2 linhas), não truncar.
+        status.setMinimumHorizontalScale(0.85f);
         addAndMakeVisible(status);
-        downloadButton.setButtonText(U("Baixar selecionados"));
+        downloadButton.setButtonText(U("Baixar e instalar selecionados"));
         downloadButton.onClick = [this] { startDownload(); };
         addAndMakeVisible(downloadButton);
         cancelButton.setButtonText(U("Cancelar download"));
@@ -135,7 +141,9 @@ public:
     // Screenshot/selftest: marca seleção sem rede (estado real da UI).
     void selectForCapture(int entryIndex, bool withBleed)
     {
-        if (auto* row = rows[entryIndex])
+        Row* found = nullptr;
+        for (auto* r : rows) if (r->entryIndex == entryIndex) found = r;
+        if (auto* row = found)
         {
             row->withBleed = withBleed && kitdl::catalog[entryIndex].bleedVariant;
             row->bleed.setToggleState(row->withBleed,
@@ -193,7 +201,7 @@ public:
         title.setBounds(head);
         subtitle.setBounds(panel.removeFromTop(20));
         panel.removeFromTop(8);
-        auto foot = panel.removeFromBottom(118);
+        auto foot = panel.removeFromBottom(134);
         viewport.setBounds(panel);
         const int w = juce::jmax(520, viewport.getWidth() - 10);
         const int rowH = 52;
@@ -223,7 +231,7 @@ public:
         actionRow.removeFromRight(10);
         cancelButton.setBounds(actionRow.removeFromRight(170).reduced(0, 3));
         summary.setBounds(actionRow);
-        status.setBounds(foot.removeFromTop(22));
+        status.setBounds(foot.removeFromTop(38));
     }
 
     void mouseDown(const juce::MouseEvent&) override {}  // modal
@@ -255,10 +263,17 @@ private:
                 kitdl::catalog[row->entryIndex]);
             refreshRow(row);
         }
+#if JUCE_LINUX
         targetLabel.setText(
             U("Destino: ") + kitdl::downloadTargetRoot().getFullPathName()
-                + U("  ·  tamanhos ≈ pack medido (o zip pode diferir)"),
+                + U("  ·  tamanhos ≈ pack medido"),
             juce::dontSendNotification);
+#else
+        targetLabel.setText(
+            U("Baixa o instalador oficial do kit e abre o assistente "
+              "(instala p/ todos os usuários)  ·  tamanhos ≈ pack medido"),
+            juce::dontSendNotification);
+#endif
     }
 
     void refreshRow(Row* row)
@@ -279,8 +294,12 @@ private:
                             juce::dontSendNotification);
         // Já tem a variante escolhida: não baixa de novo (a outra
         // variante, se faltar, continua baixável — opt-in bleed).
-        row->check.setEnabled(! variantInstalled && ! downloader.busy());
-        if (variantInstalled)
+        // Studio sem bleed ja vai no instalador principal e NAO tem
+        // asset avulso na release: selecionar gerava download 404.
+        const bool includedOnly = e.includedNoBleed && ! row->withBleed;
+        row->check.setEnabled(! variantInstalled && ! includedOnly
+                              && ! downloader.busy());
+        if (variantInstalled || includedOnly)
             row->check.setToggleState(false, juce::dontSendNotification);
         repaint();
     }
@@ -294,7 +313,7 @@ private:
         return jobs;
     }
 
-    void refreshSummary()
+    void refreshSummary(bool updateStatus = true)
     {
         for (auto* row : rows)
             row->check.setButtonText(row->check.getToggleState()
@@ -304,24 +323,28 @@ private:
         for (auto& job : jobs)
             totalMB += kitdl::sizeMB(kitdl::catalog[job.entryIndex],
                                      job.withBleed);
+        // Total dinamico: recalcula a cada marcar/desmarcar e a cada
+        // troca sem/com bleed (refreshSummary nos dois cliques).
         summary.setText(
             jobs.empty()
-                ? U("Nenhum kit selecionado")
+                ? U("Nenhum kit selecionado · total 0 MB")
                 : juce::String((int) jobs.size())
-                      + (jobs.size() == 1 ? U(" kit selecionado · ≈ ")
-                                          : U(" kits selecionados · ≈ "))
+                      + (jobs.size() == 1 ? U(" kit selecionado")
+                                          : U(" kits selecionados"))
+                      + U(" · total do download ≈ ")
                       + (totalMB >= 1024.0
                              ? juce::String(totalMB / 1024.0, 2) + " GB"
                              : juce::String(totalMB, 0) + " MB"),
             juce::dontSendNotification);
         downloadButton.setEnabled(! jobs.empty() && ! downloader.busy());
-        if (! downloader.busy())
+        if (updateStatus && ! downloader.busy())
         {
             const auto baseError = kitdl::validateBaseUrl(
                 baseEditor.getText());
             status.setText(baseError.isNotEmpty()
                                ? baseError
-                               : U("Pronto p/ baixar (um kit por vez)."),
+                               : U("Pronto p/ baixar da release oficial "
+                                   "(um kit por vez, com progresso)."),
                            juce::dontSendNotification);
         }
         repaint();
@@ -367,21 +390,35 @@ private:
                 auto* self = safe.getComponent();
                 self->cancelButton.setEnabled(false);
                 self->progressFraction = -1.0f;
-                int ok = 0;
-                juce::String firstError;
+                int installed = 0, launched = 0;
+                juce::String errors;
                 for (auto& r : results)
-                    if (r.error.isEmpty()) ++ok;
-                    else if (firstError.isEmpty())
-                        firstError = r.entryName + ": " + r.error;
-                self->status.setText(
-                    juce::String(ok) + U(" de ")
-                        + juce::String((int) results.size())
-                        + U(" instalado(s).")
-                        + (firstError.isNotEmpty() ? " " + firstError
-                                                   : juce::String()),
-                    juce::dontSendNotification);
+                    if (r.error.isNotEmpty())
+                        errors += (errors.isEmpty() ? juce::String()
+                                                   : U(" · "))
+                            + r.entryName + ": " + r.error;
+                    else if (r.installerLaunched) ++launched;
+                    else ++installed;
+                juce::String message;
+                if (installed > 0)
+                    message += juce::String(installed)
+                        + U(" kit(s) instalado(s) — já aparece(m) no "
+                            "menu de kits ao fechar esta tela. ");
+                if (launched > 0)
+                    message += juce::String(launched)
+                        + U(" instalador(es) aberto(s) — conclua o "
+                            "assistente; o menu de kits atualiza ao "
+                            "fechar esta tela. ");
+                if (errors.isNotEmpty())
+                    message += U("Erro: ") + errors;
+                if (message.isEmpty())
+                    message = U("Nada foi baixado.");
                 self->refreshInstalled();
-                self->refreshSummary();
+                self->refreshSummary(false);  // não apaga o resultado
+                self->status.setColour(juce::Label::textColourId,
+                    errors.isNotEmpty() ? juce::Colour(0xffffb0a0) : ink);
+                self->status.setText(message,
+                                     juce::dontSendNotification);
                 if (self->onFinished) self->onFinished(results);
             });
     }

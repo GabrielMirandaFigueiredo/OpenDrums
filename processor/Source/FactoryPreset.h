@@ -1,8 +1,7 @@
 // OpenDrums — tradutor de preset de fábrica (28/12/2026).
 //
 // Os 74 presets de presets/<kit>/*.json (11 kits x 6 + 8 de
-// percussão; esquema 6/kit segue PROPOSTA não aprovada por
-// Gabriel — status mantido nos JSONs, aqui só faz funcionar)
+// percussão, esquema aprovado por Gabriel em 29/12/2026)
 // têm formato próprio de desenho. Este header traduz p/ o
 // PresetData do processor (kit + slotPieces + parâmetros APVTS
 // reais de Params.h), sem inventar parâmetro que não existe:
@@ -199,6 +198,8 @@ inline std::string donorPieceId(const std::string& pieceId) {
         {"frankensnare:maple-14x6.5-muted", "maple-14x65"}, // muted = articulação
         {"frankensnare:birch-14x8", "birch-14x8"},
         {"hat-with-the-phat:20pol", "hihat-20"},
+        {"unruly:crash16-emprestado", "crash1"},
+        {"unruly:ride20-emprestado", "ride"},
         {"unruly:crash16-EMPRESTADO-proposta", "crash1"},
         {"unruly:ride20-EMPRESTADO-proposta", "ride"},
     };
@@ -463,10 +464,12 @@ inline FactoryPresetTranslation translateFactoryPreset(
     if (const od2::Json* hum = root.find("humanization")) {
         p["humanize_velocity"] =
             std::clamp(numOr(*hum, "velocityPct", 0) / 100.0, 0.0, 1.0);
-        // timingMs -> fração do teto de 12 ms do motor. O liga/
-        // desliga (humanize_timing_on) fica como o usuário deixou.
+        // timingMs -> fração do teto de 12 ms do motor, com o
+        // timing LIGADO quando o preset pede timing (senão o valor
+        // era morto: humanize_timing_on nascia desligado).
         p["humanize_timing"] =
             std::clamp(numOr(*hum, "timingMs", 0) / 12.0, 0.0, 1.0);
+        p["humanize_timing_on"] = p["humanize_timing"] > 0.0 ? 1.0 : 0.0;
     }
     out.ok = true;
     return out;

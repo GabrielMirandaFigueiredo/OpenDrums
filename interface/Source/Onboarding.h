@@ -111,21 +111,23 @@ private:
               "ajuste volume/tuning da peça selecionada no cartão." },
             { "Sala, reverb e Mixer",
               "No topo, o seletor de sala muda o cenário e o som; o "
-              "knob Reverb ao lado dosa a sala sem abrir o Mixer. "
+              "knob Reverb ao lado dosa a sala sem abrir o Mixer; "
+              "plate e gated também estão no seletor de sala. "
               "A aba Mixer é o console SSL: um canal por peça, com "
-              "EQ, gate, compressão e os reverbs plate/gated." },
+              "EQ de 4 bandas e compressão." },
             { "Grooves p/ tocar e arrastar",
               "Na aba Grooves, filtre por gênero/família/seção, "
               "aperte ▶ Tocar para ouvir com o kit atual e arraste "
               "o MIDI direto p/ a sua DAW. BPM, velocity, humanize "
               "e swing ficam no transporte, embaixo." },
-            { "Kits, comparação e apoio",
+            { "Kits e apoio",
               "Em “Baixar kits” (browser da tela Kit ou Settings) "
               "você baixa os kits opcionais: sem bleed é o padrão "
               "leve, com bleed é opt-in; o Studio já vem incluso. "
               "Settings também importa kit SFZ seu e mapeia MIDI "
-              "Learn. No topo, Desfazer/Refazer e a comparação A/B "
-              "guardam dois estados p/ alternar. Gostou? O botão "
+              "Learn. O menu esquerdo mostra só os kits instalados; "
+              "no topo ficam Desfazer/Refazer e o Check for Updates. "
+              "Gostou? O botão "
               "Donate nas Settings apoia a Yaguareté Audio." },
         };
         return steps[juce::jlimit(0, numSteps - 1, i)];

@@ -2,6 +2,7 @@
 #include "Model.h"
 #include "Glass.h"   // U() (UTF-8)
 #include "GroovePatterns.h"
+#include "EmbeddedData.h"
 
 // Biblioteca de grooves (browser v2) — gênero > família/BPM > seção >
 // variante, lida do index real grooves/biblioteca/index.json
@@ -11,7 +12,8 @@
 // OPENDRUMS_BIBLIOTECA (pasta da biblioteca ou o próprio index.json)
 // > OPENDRUMS_BIBLIOTECA_DIR do CMake (cache, padrão
 // ../grooves/biblioteca) > candidatos relativos ao executável/CWD.
-// No plugin, a biblioteca vai embutida (BinaryData) e este loader sai.
+// No plugin, a biblioteca vai embutida no binário (EmbeddedData.h)
+// e é extraída p/ a pasta de dados do usuário na primeira abertura.
 //
 // FALLBACK nomeado: sem index legível, volta o modelo placeholder de
 // 90 variantes (18 grooves aprovados × 5 seções presentes, desenho de
@@ -144,6 +146,12 @@ inline GrooveLibraryData loadGrooveLibrary(const juce::File& dirOverride = {})
         auto env = juce::SystemStats::getEnvironmentVariable(
             "OPENDRUMS_BIBLIOTECA", {});
         if (env.isNotEmpty()) candidates.push_back(juce::File(env));
+        // Biblioteca embutida no binário (plugin instalado): sem ela,
+        // o caminho de build não existe na máquina do usuário e a
+        // tela caía no placeholder com .mid inexistente (v0.1.6).
+        if (auto embedded = embeddedDataRoot(); embedded != juce::File())
+            candidates.push_back(
+                embedded.getChildFile("grooves/biblioteca"));
        #ifdef OPENDRUMS_BIBLIOTECA_DIR
         candidates.push_back(juce::File(OPENDRUMS_BIBLIOTECA_DIR));
        #endif

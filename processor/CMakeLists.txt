@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(OpenDrums VERSION 0.1.6 LANGUAGES C CXX)
+project(OpenDrums VERSION 0.1.7 LANGUAGES C CXX)
 
 # Processor JUCE do OpenDrums (Yaguareté Audio), stack do Mr. M:
 # C++17 + JUCE 8.0.9, VST3 + Standalone (+AU no macOS). Nada publicado.
@@ -65,13 +65,45 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OpenDrumsAssets.cmake)
 # Interface final hospedada (../interface): Kit/Grooves/Settings +
 # Mixer v5 (Source/MixerPage.h). Assets da cena/logo embutidos.
 file(GLOB OPENDRUMS_UI_ASSETS CONFIGURE_DEPENDS
-    ${OD_DECODED_DIR}/interface/assets/kit-real/cenas/*.jpg
-    ${OD_DECODED_DIR}/interface/assets/kit-real/sprites/*.png
+    ${OD_DECODED_DIR}/interface/assets/kit-real/fundos/*.jpg
+    ${OD_DECODED_DIR}/interface/assets/kit-real/camadas/*.png
     ${OD_DECODED_DIR}/interface/assets/kit-real/manifesto.json
     ${OD_DECODED_DIR}/interface/assets/mixer-v5/*.png
     ${OD_DECODED_DIR}/interface/assets/mixer-v5/*.ttf
     ${OD_DECODED_DIR}/interface/assets/logo-yaguarete.png)
+if(NOT OD_PYTHON)
+    find_program(OD_PYTHON NAMES python3 python REQUIRED)
+endif()
 juce_add_binary_data(OpenDrumsAssets SOURCES ${OPENDRUMS_UI_ASSETS})
+
+# Dados de fabrica embutidos (presets + grooves): zip gerado no build e
+# ligado como BinaryData proprio; extraido em runtime p/ a pasta de
+# dados do usuario (interface/Source/EmbeddedData.h). Sem isto, preset
+# e groove so existiam em caminho da maquina de build (bugs v0.1.6).
+if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/../grooves/biblioteca/index.json)
+    set(OD_GROOVES_DATA_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../grooves)
+else()
+    set(OD_GROOVES_DATA_DIR ${OD_DECODED_DIR}/grooves)
+endif()
+file(GLOB_RECURSE OD_PRESET_JSONS CONFIGURE_DEPENDS
+    ${CMAKE_CURRENT_SOURCE_DIR}/../presets/*.json)
+file(GLOB_RECURSE OD_GROOVE_DATA CONFIGURE_DEPENDS
+    ${OD_GROOVES_DATA_DIR}/biblioteca/*.mid
+    ${OD_GROOVES_DATA_DIR}/biblioteca/index.json
+    ${OD_GROOVES_DATA_DIR}/humanizados/*.mid)
+set(OD_DATA_ZIP ${CMAKE_CURRENT_BINARY_DIR}/opendrums-data.zip)
+add_custom_command(OUTPUT ${OD_DATA_ZIP}
+    COMMAND ${OD_PYTHON} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/make_embedded_data.py
+        --presets ${CMAKE_CURRENT_SOURCE_DIR}/../presets
+        --grooves ${OD_GROOVES_DATA_DIR}
+        --out ${OD_DATA_ZIP}
+    DEPENDS ${OD_PRESET_JSONS} ${OD_GROOVE_DATA}
+        ${CMAKE_CURRENT_SOURCE_DIR}/../tools/make_embedded_data.py
+    COMMENT "Zip de dados de fabrica (presets + grooves)")
+juce_add_binary_data(OpenDrumsData
+    NAMESPACE OpenDrumsDataBin
+    HEADER_NAME OpenDrumsDataBin.h
+    SOURCES ${OD_DATA_ZIP})
 
 set(OPENDRUMS_BIBLIOTECA_DIR "${OD_DECODED_DIR}/grooves/biblioteca"
     CACHE PATH "Pasta da biblioteca de grooves (index.json)")
@@ -108,6 +140,7 @@ target_include_directories(OpenDrums PRIVATE
 
 target_compile_definitions(OpenDrums PUBLIC
     OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+    OPENDRUMS_HAS_EMBEDDED_DATA=1
     JUCE_WEB_BROWSER=0
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
@@ -121,7 +154,7 @@ target_compile_definitions(OpenDrums PUBLIC
     $<$<NOT:$<BOOL:${OPENDRUMS_HAVE_XRANDR}>>:JUCE_USE_XRANDR=0;JUCE_USE_XINERAMA=0;JUCE_USE_XCURSOR=0;JUCE_USE_XRENDER=0;JUCE_USE_XSHM=0>)
 
 target_link_libraries(OpenDrums
-    PRIVATE OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+    PRIVATE OpenDrumsAssets OpenDrumsData juce::juce_audio_utils juce::juce_audio_formats
             juce::juce_audio_devices juce::juce_dsp
     PUBLIC
         juce::juce_recommended_config_flags
@@ -148,6 +181,7 @@ if(OPENDRUMS_BUILD_TESTS)
         Source ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
     target_compile_definitions(test_processor PRIVATE
         OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+        OPENDRUMS_HAS_EMBEDDED_DATA=1
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
         JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1
         OPENDRUMS_ENABLE_TRIM=$<BOOL:${OPENDRUMS_ENABLE_TRIM}>
@@ -159,7 +193,7 @@ if(OPENDRUMS_BUILD_TESTS)
         OD_SYNTHETIC_KIT="${CMAKE_CURRENT_SOURCE_DIR}/../motor/testdata/synthetic-kit"
         OPENDRUMS_PRESETS_DIR_TEST="${CMAKE_CURRENT_SOURCE_DIR}/../presets")
     target_link_libraries(test_processor PRIVATE
-        OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+        OpenDrumsAssets OpenDrumsData juce::juce_audio_utils juce::juce_audio_formats
         juce::juce_audio_devices juce::juce_dsp
         juce::juce_recommended_config_flags)
     add_test(NAME test_processor COMMAND test_processor)
@@ -202,6 +236,7 @@ if(OPENDRUMS_BUILD_TESTS)
         Source ${CMAKE_CURRENT_SOURCE_DIR}/../motor/include)
     target_compile_definitions(test_hosted_editor PRIVATE
         OPENDRUMS_VERSION_STRING="${PROJECT_VERSION}"
+        OPENDRUMS_HAS_EMBEDDED_DATA=1
         JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
         JUCE_STANDALONE_APPLICATION=1 JUCE_MODAL_LOOPS_PERMITTED=1
         OPENDRUMS_ENABLE_TRIM=$<BOOL:${OPENDRUMS_ENABLE_TRIM}>
@@ -212,7 +247,7 @@ if(OPENDRUMS_BUILD_TESTS)
     OPENDRUMS_DEV_PRESETS_DIR="${OPENDRUMS_DEV_PRESETS_DIR}"
         $<$<NOT:$<BOOL:${OPENDRUMS_HAVE_XRANDR}>>:JUCE_USE_XRANDR=0;JUCE_USE_XINERAMA=0;JUCE_USE_XCURSOR=0;JUCE_USE_XRENDER=0;JUCE_USE_XSHM=0>)
     target_link_libraries(test_hosted_editor PRIVATE
-        OpenDrumsAssets juce::juce_audio_utils juce::juce_audio_formats
+        OpenDrumsAssets OpenDrumsData juce::juce_audio_utils juce::juce_audio_formats
         juce::juce_audio_devices juce::juce_dsp
         juce::juce_recommended_config_flags)
 endif()

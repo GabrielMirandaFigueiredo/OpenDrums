@@ -150,7 +150,8 @@ size_t curlWrite(char* ptr, size_t size, size_t nmemb, void* userdata) {
 // Executa um GET HTTPS via libcurl (dlopen). Devolve status HTTP (0 se
 // nem conectou). Constantes CURLOPT_* da ABI estavel do libcurl.
 int curlGet(const juce::String& url, const juce::StringArray& headers,
-            int timeoutMs, CurlTransfer& transfer) {
+            int timeoutMs, CurlTransfer& transfer,
+            bool totalTimeout = true) {
     CurlApi curl;
     if (!curl.load()) return 0;
     void* easy = curl.easyInit();
@@ -169,7 +170,14 @@ int curlGet(const juce::String& url, const juce::StringArray& headers,
     setopt(52, 1L);                                    // FOLLOWLOCATION
     setopt(68, 5L);                                    // MAXREDIRS
     setopt(156, (long)timeoutMs);                      // CONNECTTIMEOUT_MS
-    setopt(155, (long)(timeoutMs * 4));                // TIMEOUT_MS total
+    if (totalTimeout)
+        setopt(155, (long)(timeoutMs * 4));            // TIMEOUT_MS total
+    else {
+        // Download do instalador (>300 MB): sem teto total (60 s
+        // matava conexao lenta); so desiste se travar de verdade.
+        setopt(19, 1024L);                             // LOW_SPEED_LIMIT
+        setopt(20, 30L);                               // LOW_SPEED_TIME
+    }
     setopt(181, 2L);                                   // PROTOCOLS: HTTPS
     setopt(182, 2L);                                   // REDIR_PROTOCOLS
     int result = curl.easyPerform(easy);
@@ -223,7 +231,7 @@ juce::String httpDownload(const juce::String& url, const juce::File& target,
     transfer.shouldAbort = shouldAbort;
     transfer.expectedSize = expectedSize;
     int status = curlGet(url, {"User-Agent: OpenDrums-Plugin"}, 15000,
-                         transfer);
+                         transfer, false);
     out->flush();
     out.reset();
     if (shouldAbort && shouldAbort()) {

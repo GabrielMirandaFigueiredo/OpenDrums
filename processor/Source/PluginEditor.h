@@ -67,17 +67,25 @@ public:
                                               ? "Tudo na RAM: "
                                               : "Streaming (preload): ")
                    + juce::String::formatted("%.0f MB residentes de %.0f MB"
-                                               " · cache %.0f MB · underruns ",
+                                               " - cache %.0f MB - underruns ",
                                                info.residentMB, info.fullMB,
                                                info.cacheMB)
                    + juce::String((juce::int64) info.underruns);
         };
         host.onGroovePlay = [this](juce::File midi, int bpm, int bars,
-                                   bool playing) {
-            if (playing)
-                processor_.loadGrooveMidi(
-                    midi.getFullPathName().toStdString(), bpm, bars);
+                                   double beatsPerBar, bool playing) {
+            if (playing &&
+                !processor_.loadGrooveMidi(
+                    midi.getFullPathName().toStdString(), bpm, bars,
+                    beatsPerBar)) {
+                // Sem .mid não há play: nomeia em vez de tocar silêncio.
+                processor_.setGroovePlaying(false);
+                ui_.setKitWarning(processor_.kitStatus());
+                ui_.setStatusText(processor_.kitStatus());
+                return false;
+            }
             processor_.setGroovePlaying(playing);
+            return true;
         };
         host.onGrooveParams = [this](int bpm, float velocity, float humanize,
                                      float swing) {
@@ -86,6 +94,9 @@ public:
             processor_.setGrooveSwing(swing);
             setParam("humanize_velocity", humanize);
             setParam("humanize_timing", humanize);
+            // Slider Humanize liga o timing junto (antes nascia
+            // desligado e metade do slider era morta); 0 desliga.
+            setParam("humanize_timing_on", humanize > 0.0f ? 1.0f : 0.0f);
         };
         host.groovePosition01 = [this] {
             return processor_.groovePosition01();
@@ -106,8 +117,8 @@ public:
         ui_.setHostCallbacks(std::move(host));
 
         setResizable(true, true);
-        setResizeLimits(int(od::OpenDrumsEditor::baseWidth * 0.65),
-                        int(od::OpenDrumsEditor::baseHeight * 0.65),
+        setResizeLimits(od::OpenDrumsEditor::baseWidth,
+                        od::OpenDrumsEditor::baseHeight,
                         int(od::OpenDrumsEditor::baseWidth * 1.6),
                         int(od::OpenDrumsEditor::baseHeight * 1.6));
         getConstrainer()->setFixedAspectRatio(
@@ -148,6 +159,10 @@ public:
         currentPackDir_ = entry.packDir;
         currentFactoryKit_ = kitIndex;
         processor_.loadKitAsync(entry.packDir, {}, currentSwaps());
+        // Troca pedida sem o pack doador instalado era no-op silencioso
+        // (mesmo sample, bug v0.1.6): nomeia o que falta baixar.
+        if (const auto missing = missingSwapDonor(); missing.isNotEmpty())
+            ui_.setKitWarning(missing);
         ui_.setStatusText(
             juce::String::fromUTF8("Carregando ") +
             juce::String::fromUTF8(info.name) +
@@ -157,7 +172,7 @@ public:
     }
 
     // Preset de fabrica clicado na caixa (ou reaplicado no
-    // desfazer/A-B): processor traduz/aplica/troca o kit; aqui a
+    // desfazer): processor traduz/aplica/troca o kit; aqui a
     // tela reflete kit, sala, reverb, pecas e trocas do preset.
     bool applyFactoryPreset(int kitIndex, int presetIndex, bool syncUi) {
         if (kitIndex < 0 || kitIndex >= od::numKits) return false;
@@ -204,8 +219,7 @@ public:
         float mix01 = st.reverbMix;
         if (auto* v = processor_.apvts.getRawParameterValue("rev_return_db"))
             mix01 = juce::jlimit(0.0f, 1.0f, (v->load() + 60.0f) / 66.0f);
-        // Plate/gated moram no Mixer (fora das 8 salas da tela Kit):
-        // a caixa de sala mantem a anterior e o status nomeia a sala.
+        // Plate/gated entram no seletor de sala (indices 8/9).
         const int room = (result.roomIndex >= 0 &&
                           result.roomIndex < od::numRooms)
                              ? result.roomIndex
@@ -216,12 +230,7 @@ public:
                               : juce::String::fromUTF8(
                                     result.warnings.front().c_str()));
         ui_.setStatusText(
-            juce::String::fromUTF8(result.status.c_str()) +
-            (result.roomIndex >= od::numRooms
-                 ? juce::String::fromUTF8(" · sala ") +
-                       juce::String(result.roomId) +
-                       juce::String::fromUTF8(" (no Mixer)")
-                 : juce::String()));
+            juce::String::fromUTF8(result.status.c_str()));
         return true;
     }
 
@@ -312,6 +321,33 @@ public:
         return swaps;
     }
 
+    // Troca de peça vigente cujo pack doador não está instalado (""
+    // = tudo presente ou nenhuma troca pedida).
+    juce::String missingSwapDonor() const {
+        const auto& st = ui_.state();
+        auto warn = [](const juce::String& what) {
+            return juce::String::fromUTF8("Troca de peça não aplicada: ") +
+                   what +
+                   juce::String::fromUTF8(
+                       " não está instalado nesta máquina — baixe o kit/"
+                       "biblioteca; tocando a peça original do kit.");
+        };
+        if (st.frankenSnare >= 0 && st.frankenSnare < od::numFrankenSnares &&
+            libraryPackDir("frankensnare").empty())
+            return warn(juce::String::fromUTF8("a biblioteca Frankensnare"));
+        if (st.snareVariant >= 1 && st.snareVariant <= 6) {
+            const std::string donorId =
+                od::snareDonorKits[st.snareVariant - 1];
+            if (resolveFactoryKit(donorId, st.preferBleed).packDir.empty())
+                return warn(juce::String::fromUTF8("o kit doador ") +
+                            juce::String(donorId));
+        }
+        if (st.hihat20 && libraryPackDir("hat-with-the-phat").empty())
+            return warn(juce::String::fromUTF8(
+                "a biblioteca Hat With The Phat"));
+        return {};
+    }
+
     // Estado do processor -> tela (abrir projeto/preset na DAW).
     void syncFromProcessor() {
         int room = od::defaultRoom;
@@ -337,6 +373,36 @@ public:
             if (!factory) {
                 importedId = juce::String(kitId);
                 importedName = importedId;
+            }
+        }
+        // Trocas de peca vigentes -> tela (reabrir editor/projeto
+        // nao pode mostrar peca original com som trocado).
+        {
+            auto& st = ui_.state();
+            st.snareVariant = 0;
+            st.frankenSnare = -1;
+            st.hihat20 = false;
+            st.hihat20Down = false;
+            for (const auto& swap : processor_.currentSwaps()) {
+                if (swap.slot == "hihat" &&
+                    swap.pieceId.find("hihat-20") == 0) {
+                    st.hihat20 = true;
+                    st.hihat20Down = swap.pieceId == "hihat-20-down";
+                }
+                if (swap.slot == "snare") {
+                    for (int i = 0; i < od::numFrankenSnares; ++i)
+                        if (swap.pieceId == od::frankenSnares[i])
+                            st.frankenSnare = i;
+                    if (st.frankenSnare < 0) {
+                        const auto folder = juce::File(swap.packDir)
+                                                .getFileName().toStdString();
+                        for (int i = 0; i < 6; ++i)
+                            if (folder.rfind(
+                                    std::string(od::snareDonorKits[i])
+                                        + "-kit", 0) == 0)
+                                st.snareVariant = i + 1;
+                    }
+                }
             }
         }
         ui_.syncFromHost(kitIndex, importedId, importedName, room, mix01);
@@ -394,10 +460,20 @@ private:
         const auto warning = processor_.lastKitWarning();
         if (!warning.empty())
             ui_.setKitWarning(juce::String::fromUTF8(warning.c_str()));
+        // Falha de carga (kit/troca) mantém o kit anterior tocando;
+        // sem isto parecia "troquei e continuou o mesmo sample".
+        const auto status = processor_.kitStatus();
+        if (status.startsWith("Erro ao carregar kit") &&
+            status != lastLoadErrorShown_) {
+            lastLoadErrorShown_ = status;
+            ui_.setKitWarning(status);
+            ui_.setStatusText(status);
+        }
     }
     OpenDrumsProcessor& processor_;
     od::OpenDrumsEditor ui_;
     std::string currentPackDir_;
+    juce::String lastLoadErrorShown_;
     int currentFactoryKit_ = 0;
 };
 

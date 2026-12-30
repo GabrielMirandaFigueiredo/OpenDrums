@@ -46,10 +46,13 @@ inline constexpr int numPieces = 10;
 
 // Sala padrão: Sala Grande (índice 5). Sem mola, por decisão de Gabriel.
 inline const char* rooms[] = { "Seco", "Garagem", "Estúdio Pequeno",
-    "Estúdio Principal", "Clube", "Sala Grande", "Igreja", "Estádio" };
+    "Estúdio Principal", "Clube", "Sala Grande", "Igreja", "Estádio",
+    "Plate", "Gated" };
 inline const char* roomIds[] = { "seco", "garagem", "estudio-pequeno",
-    "estudio-principal", "clube", "sala-grande", "igreja", "estadio" };
-inline constexpr int numRooms = 8;
+    "estudio-principal", "clube", "sala-grande", "igreja", "estadio",
+    "plate", "gated" };
+inline constexpr int numRooms = 10;      // 8 salas + plate + gated
+inline constexpr int numSceneRooms = 8;  // plate/gated sem cenário próprio
 inline constexpr int defaultRoom = 5;
 
 struct GrooveInfo { const char* file; const char* style; const char* name;
@@ -76,9 +79,9 @@ inline const GrooveInfo grooves[] = {
 };
 inline constexpr int numGrooves = 18;
 
-// Presets de fábrica: esquema proposto 6/kit + 8 de percussão
-// (aguardando aprovação do esquema por Gabriel; aplicar já funciona
-// via tradutor do processor, presets/<kit>/*.json). Nomes reais de
+// Presets de fábrica: 6/kit + 8 de percussão (aprovado por
+// Gabriel em 29/12/2026; tradutor do processor,
+// presets/<kit>/*.json). Nomes reais de
 // cada kit, na ordem do catálogo; "" = kit sem esse índice.
 inline const char* factoryPresetNames[numKits][8] = {
     { "Natural", "Punch", "Sala Grande", "Seco", "Studio 79", "Worship", "", "" },
@@ -134,13 +137,13 @@ struct State
     float pieceTuning[numPieces] = {};              // semitons -12..+12
     int groove = 0; bool groovePlaying = false;
     // Variante exata da biblioteca (GrooveLibrary id); vazio = padrão
-    // da página. Entra no undo/A-B (28/12/2026); groovePlaying não
+    // da página. Entra no undo (28/12/2026); groovePlaying não
     // (transporte) nem uiScale (preferência) nem piece (seleção).
     juce::String grooveVariantId;
     int grooveBpm = grooves[0].bpm;
     float velocity = 1.0f;                           // escala de velocity do groove
     float humanize = 0.7f, swing = 0.0f;
-    float uiScale = 1.0f;                            // 0.65..1.6 (Mr. M)
+    float uiScale = 1.0f;                            // 1.0..1.6
 };
 } // namespace od
 

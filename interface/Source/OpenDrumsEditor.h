@@ -23,7 +23,7 @@ struct HostCallbacks
     std::function<void(int kitIndex)> onFactoryKit;
     // Preset de fabrica: kit+indice no kit; syncUi=true quando o
     // clique veio da caixa de preset (host reflete kit/sala na tela),
-    // false ao reaplicar via desfazer/A-B. Retorna se aplicou.
+    // false ao reaplicar via desfazer. Retorna se aplicou.
     std::function<bool(int kitIndex, int presetIndex, bool syncUi)>
         onFactoryPreset;
     // Equilibrar volume entre kits (Settings, padrao ligado).
@@ -42,7 +42,10 @@ struct HostCallbacks
     std::function<void(bool loadAllRam)> onLoadAllRam;
     std::function<bool()> loadAllRam;
     std::function<juce::String()> streamingStatus;
-    std::function<void(juce::File midi, int bpm, int bars, bool playing)>
+    // false = .mid não carregou (host nomeia o erro); a tela desliga
+    // o play em vez de fingir que está tocando.
+    std::function<bool(juce::File midi, int bpm, int bars,
+                       double beatsPerBar, bool playing)>
         onGroovePlay;
     std::function<void(int bpm, float velocity, float humanize, float swing)>
         onGrooveParams;
@@ -97,6 +100,7 @@ public:
     // aba Mixer fica desabilitada (standalone/esqueleto).
     void setHostCallbacks(HostCallbacks callbacks);
     void setMixerPage(std::unique_ptr<juce::Component> page);
+    juce::Component* mixerPageComponent() { return mixerPage.get(); }
     const HostCallbacks& host() const { return hostCallbacks; }
     // Estado vindo do host (preset/DAW): kit/sala/reverb sem disparar
     // os callbacks de volta.
@@ -109,18 +113,14 @@ public:
     void nextRoom();
     void toggleGroovePlaying();
     void refreshSettingsCc();
-    // Melhorias 28/12/2026 23:07: desfazer/refazer, comparação A/B,
-    // baixar kits dentro do plugin, primeira abertura guiada.
+    // Melhorias 28/12/2026 23:07: desfazer/refazer, baixar kits
+    // dentro do plugin, primeira abertura guiada.
     // Undo cobre o State da interface (kit/sala/reverb/peças/groove/
     // bleed); Mixer (APVTS) e toggle de RAM moram no host, fora dele.
     bool undo();
     bool redo();
     bool canUndo() const { return undoHistory.canUndo(); }
     bool canRedo() const { return undoHistory.canRedo(); }
-    int activeABSlot() const { return abCompare.active(); }  // 0=A 1=B
-    bool abSlotsDiffer() const { return abCompare.slotsDiffer(); }
-    void setABSlot(int slot);
-    void copyABToOther();
     void openKitDownload();
     KitDownloadPanel& kitDownloadPanel() { return downloadPanel; }
     void showOnboarding(bool force = true);
@@ -131,7 +131,7 @@ public:
     static constexpr int baseWidth = 1280, baseHeight = 720;
 
 private:
-    // Histórico/A-B: baseline = último estado confirmado; cada
+    // Histórico: baseline = último estado confirmado; cada
     // mutação chama noteStateChanged (páginas via callback).
     void noteStateChanged(juce::String label, juce::String coalesceKey = {});
     void endHistoryGesture();
@@ -139,13 +139,13 @@ private:
     void notifyHostFullState();
     void syncTopBarFromState();
     void refreshHistoryButtons();
+    void rebuildPresetBox();  // só kits instalados
 
     State st;
     int appliedPresetKit = 0, appliedPreset = 0; // ultimo aplicado no host
     bool applyingState = false;   // aplicando snapshot/sync: não registra
     State historyBaseline;
     history::UndoHistory undoHistory;
-    history::ABCompare abCompare { st };
     KitDownloadPanel downloadPanel;
     Onboarding onboarding;
     HostCallbacks hostCallbacks;
@@ -159,7 +159,7 @@ private:
     juce::TextButton tabKit { "Kit" }, tabGrooves { "Grooves" },
                      tabMixer { "Mixer" }, tabSettings { "Settings" };
     juce::TextButton undoButton, redoButton;
-    juce::TextButton abAButton { "A" }, abBButton { "B" }, abCopyButton;
+    juce::TextButton updatesButton;   // Check for Updates (topo)
 
     sfz::RealSfzImportService sfzService;
     juce::Label kitWarningBanner;

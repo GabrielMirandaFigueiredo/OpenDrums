@@ -1,238 +1,2235 @@
 {
- "schema": 1,
- "canvas1x": [
+ "schema": 2,
+ "canvas": [
   1280,
   720
  ],
- "nota": "fracoes do canvas 1280x720; z=maior na frente; hit-test: alfa>0.35, maior z ganha (SPRITES-HITTEST.md §7)",
- "slots": {
-  "kick": {
-   "arquivo": "sprites/kick.png",
-   "z": 30,
-   "tipo": "kick",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.42891,
-    0.72361
+ "nota": "camadas: fundo da sala (sem kit) + hardware + sprites por kit/slot; geometria projetada da config 3D de cada kit (gerar-camadas-kit.py)",
+ "fundos": {
+  "seco": "fundos/bg-seco.jpg",
+  "garagem": "fundos/bg-garagem.jpg",
+  "estudio-pequeno": "fundos/bg-estudio-pequeno.jpg",
+  "estudio-principal": "fundos/bg-estudio-principal.jpg",
+  "clube": "fundos/bg-clube.jpg",
+  "sala-grande": "fundos/bg-sala-grande.jpg",
+  "igreja": "fundos/bg-igreja.jpg",
+  "estadio": "fundos/bg-estadio.jpg"
+ },
+ "kits": {
+  "studio": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/studio-kick.png",
+     "presente": true,
+     "rect": [
+      0.4275,
+      0.68,
+      0.13687,
+      0.27889
+     ],
+     "centro": [
+      0.4959,
+      0.84036
+     ],
+     "raio": [
+      0.06459,
+      0.1116
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/studio-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70444,
+      0.105,
+      0.13667
+     ],
+     "centro": [
+      0.37157,
+      0.74108
+     ],
+     "raio": [
+      0.04672,
+      0.03027
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/studio-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41313,
+      0.58444,
+      0.07625,
+      0.15111
+     ],
+     "centro": [
+      0.45105,
+      0.62293
+     ],
+     "raio": [
+      0.03365,
+      0.03212
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/studio-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48562,
+      0.57333,
+      0.08313,
+      0.16222
+     ],
+     "centro": [
+      0.52705,
+      0.61418
+     ],
+     "raio": [
+      0.0368,
+      0.03479
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/studio-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56812,
+      0.68556,
+      0.09938,
+      0.21333
+     ],
+     "centro": [
+      0.61858,
+      0.71505
+     ],
+     "raio": [
+      0.04382,
+      0.02402
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/studio-floor.png",
+     "presente": true,
+     "rect": [
+      0.66375,
+      0.69556,
+      0.12812,
+      0.26222
+     ],
+     "centro": [
+      0.72973,
+      0.73232
+     ],
+     "raio": [
+      0.05626,
+      0.0311
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/studio-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/studio-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/studio-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/studio-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/studio-hardware.png",
+   "hardwareRect": [
+    0.03125,
+    0.12083,
+    0.93672,
+    0.87917
    ],
-   "tamanhoFracaoCanvas": [
-    0.13437,
-    0.225
-   ],
-   "centroFracaoCanvas": [
-    0.49609,
-    0.83611
-   ],
-   "raioFracaoCanvas": [
-    0.06719,
-    0.1125
+   "frente": "camadas/studio-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.80139,
+    0.52187,
+    0.19861
    ]
   },
-  "snare": {
-   "arquivo": "sprites/snare.png",
-   "z": 60,
-   "tipo": "drum",
-   "origem": "sprites-pipeline/prova/snare.png (holdout real)",
-   "offsetFracaoCanvas": [
-    0.31641,
-    0.69444
+  "arena": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/arena-kick.png",
+     "presente": true,
+     "rect": [
+      0.42188,
+      0.66111,
+      0.14813,
+      0.29556
+     ],
+     "centro": [
+      0.49589,
+      0.82891
+     ],
+     "raio": [
+      0.07019,
+      0.12138
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/arena-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.7,
+      0.105,
+      0.14667
+     ],
+     "centro": [
+      0.37147,
+      0.73562
+     ],
+     "raio": [
+      0.04676,
+      0.02997
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/arena-tom1.png",
+     "presente": true,
+     "rect": [
+      0.37188,
+      0.58222,
+      0.0725,
+      0.14111
+     ],
+     "centro": [
+      0.40732,
+      0.6178
+     ],
+     "raio": [
+      0.03117,
+      0.02943
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/arena-tom2.png",
+     "presente": true,
+     "rect": [
+      0.4425,
+      0.57333,
+      0.07562,
+      0.15111
+     ],
+     "centro": [
+      0.48056,
+      0.61095
+     ],
+     "raio": [
+      0.0333,
+      0.03136
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/arena-tom3.png",
+     "presente": true,
+     "rect": [
+      0.51562,
+      0.57,
+      0.08375,
+      0.16556
+     ],
+     "centro": [
+      0.55792,
+      0.61104
+     ],
+     "raio": [
+      0.03666,
+      0.03446
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/arena-floor.png",
+     "presente": true,
+     "rect": [
+      0.65563,
+      0.75444,
+      0.1425,
+      0.24556
+     ],
+     "centro": [
+      0.7288,
+      0.80104
+     ],
+     "raio": [
+      0.06285,
+      0.0402
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/arena-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/arena-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/arena-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/arena-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/arena-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.11094,
-    0.15278
-   ],
-   "centroFracaoCanvas": [
-    0.37188,
-    0.75
-   ],
-   "raioFracaoCanvas": [
-    0.05547,
-    0.03944
+   "frente": "camadas/arena-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
    ]
   },
-  "tom1": {
-   "arquivo": "sprites/tom1.png",
-   "z": 40,
-   "tipo": "drum",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.41484,
-    0.5875
+  "rusty": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/rusty-kick.png",
+     "presente": true,
+     "rect": [
+      0.4275,
+      0.68222,
+      0.13687,
+      0.27444
+     ],
+     "centro": [
+      0.4959,
+      0.83894
+     ],
+     "raio": [
+      0.06439,
+      0.11127
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/rusty-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.7,
+      0.105,
+      0.14667
+     ],
+     "centro": [
+      0.37147,
+      0.73562
+     ],
+     "raio": [
+      0.04676,
+      0.02997
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/rusty-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41313,
+      0.59667,
+      0.07625,
+      0.15778
+     ],
+     "centro": [
+      0.45104,
+      0.63527
+     ],
+     "raio": [
+      0.03366,
+      0.03262
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/rusty-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48562,
+      0.58889,
+      0.08313,
+      0.17
+     ],
+     "centro": [
+      0.52706,
+      0.63038
+     ],
+     "raio": [
+      0.0368,
+      0.03549
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/rusty-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56563,
+      0.74667,
+      0.10375,
+      0.23111
+     ],
+     "centro": [
+      0.61806,
+      0.78201
+     ],
+     "raio": [
+      0.04604,
+      0.02926
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/rusty-floor.png",
+     "presente": true,
+     "rect": [
+      0.66,
+      0.75667,
+      0.13375,
+      0.24333
+     ],
+     "centro": [
+      0.72871,
+      0.80083
+     ],
+     "raio": [
+      0.05872,
+      0.03755
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/rusty-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/rusty-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/rusty-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/rusty-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/rusty-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.07187,
-    0.14444
-   ],
-   "centroFracaoCanvas": [
-    0.45078,
-    0.61806
-   ],
-   "raioFracaoCanvas": [
-    0.03594,
-    0.02556
+   "frente": "camadas/rusty-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
    ]
   },
-  "tom2": {
-   "arquivo": "sprites/tom2.png",
-   "z": 40,
-   "tipo": "drum",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.48828,
-    0.57639
+  "unruly": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/unruly-kick.png",
+     "presente": true,
+     "rect": [
+      0.4275,
+      0.68222,
+      0.13687,
+      0.27444
+     ],
+     "centro": [
+      0.4959,
+      0.83894
+     ],
+     "raio": [
+      0.06439,
+      0.11127
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/unruly-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70444,
+      0.105,
+      0.13667
+     ],
+     "centro": [
+      0.37157,
+      0.74108
+     ],
+     "raio": [
+      0.04672,
+      0.03027
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/unruly-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41313,
+      0.59778,
+      0.07625,
+      0.15444
+     ],
+     "centro": [
+      0.45107,
+      0.63695
+     ],
+     "raio": [
+      0.03363,
+      0.03267
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/unruly-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48562,
+      0.59,
+      0.08313,
+      0.16778
+     ],
+     "centro": [
+      0.52704,
+      0.63205
+     ],
+     "raio": [
+      0.03677,
+      0.03554
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/unruly-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56563,
+      0.74667,
+      0.10375,
+      0.23111
+     ],
+     "centro": [
+      0.61806,
+      0.78201
+     ],
+     "raio": [
+      0.04604,
+      0.02926
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/unruly-floor.png",
+     "presente": true,
+     "rect": [
+      0.66,
+      0.75667,
+      0.13375,
+      0.24333
+     ],
+     "centro": [
+      0.72871,
+      0.80083
+     ],
+     "raio": [
+      0.05872,
+      0.03755
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/unruly-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/unruly-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/unruly-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/unruly-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/unruly-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.07656,
-    0.15556
-   ],
-   "centroFracaoCanvas": [
-    0.52656,
-    0.60833
-   ],
-   "raioFracaoCanvas": [
-    0.03828,
-    0.02722
+   "frente": "camadas/unruly-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.80139,
+    0.52187,
+    0.19861
    ]
   },
-  "tom3": {
-   "arquivo": "sprites/tom3.png",
-   "z": 45,
-   "tipo": "drum",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.57188,
-    0.6875
+  "jazz": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/jazz-kick.png",
+     "presente": true,
+     "rect": [
+      0.43938,
+      0.72444,
+      0.11313,
+      0.23222
+     ],
+     "centro": [
+      0.49591,
+      0.85892
+     ],
+     "raio": [
+      0.05282,
+      0.09114
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/jazz-snare.png",
+     "presente": true,
+     "rect": [
+      0.32312,
+      0.71,
+      0.0975,
+      0.12556
+     ],
+     "centro": [
+      0.37166,
+      0.74378
+     ],
+     "raio": [
+      0.04329,
+      0.02819
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/jazz-tom1.png",
+     "presente": true,
+     "rect": [
+      0.42063,
+      0.63444,
+      0.065,
+      0.13556
+     ],
+     "centro": [
+      0.45298,
+      0.6687
+     ],
+     "raio": [
+      0.02825,
+      0.0285
+     ],
+     "z": 40
+    },
+    "floor": {
+     "arquivo": "camadas/jazz-floor.png",
+     "presente": true,
+     "rect": [
+      0.56312,
+      0.77556,
+      0.09187,
+      0.20556
+     ],
+     "centro": [
+      0.60967,
+      0.80784
+     ],
+     "raio": [
+      0.04034,
+      0.02704
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/jazz-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/jazz-crash1.png",
+     "presente": true,
+     "rect": [
+      0.3075,
+      0.49222,
+      0.10875,
+      0.11667
+     ],
+     "centro": [
+      0.36163,
+      0.56112
+     ],
+     "raio": [
+      0.05135,
+      0.04301
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/jazz-ride.png",
+     "presente": true,
+     "rect": [
+      0.57,
+      0.53556,
+      0.135,
+      0.14
+     ],
+     "centro": [
+      0.63749,
+      0.61602
+     ],
+     "raio": [
+      0.06414,
+      0.05472
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/jazz-crash2.png",
+     "presente": true,
+     "rect": [
+      0.495,
+      0.47889,
+      0.09563,
+      0.10889
+     ],
+     "centro": [
+      0.54286,
+      0.54402
+     ],
+     "raio": [
+      0.04478,
+      0.03902
+     ],
+     "z": 18
+    },
+    "tom2": {
+     "presente": false,
+     "z": 41
+    },
+    "tom3": {
+     "presente": false,
+     "z": 45
+    }
+   },
+   "hardware": "camadas/jazz-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.09375,
-    0.20833
-   ],
-   "centroFracaoCanvas": [
-    0.61875,
-    0.725
-   ],
-   "raioFracaoCanvas": [
-    0.04688,
-    0.03333
+   "frente": "camadas/jazz-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
    ]
   },
-  "floor": {
-   "arquivo": "sprites/floor.png",
-   "z": 50,
-   "tipo": "drum",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.66875,
-    0.69722
+  "brushes": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/brushes-kick.png",
+     "presente": true,
+     "rect": [
+      0.43938,
+      0.72444,
+      0.11313,
+      0.23222
+     ],
+     "centro": [
+      0.49591,
+      0.85892
+     ],
+     "raio": [
+      0.05282,
+      0.09114
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/brushes-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70444,
+      0.105,
+      0.13667
+     ],
+     "centro": [
+      0.37157,
+      0.74108
+     ],
+     "raio": [
+      0.04672,
+      0.03027
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/brushes-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41937,
+      0.63111,
+      0.06438,
+      0.13333
+     ],
+     "centro": [
+      0.45126,
+      0.66522
+     ],
+     "raio": [
+      0.02792,
+      0.02805
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/brushes-tom2.png",
+     "presente": true,
+     "rect": [
+      0.49125,
+      0.62333,
+      0.07125,
+      0.14667
+     ],
+     "centro": [
+      0.52692,
+      0.66018
+     ],
+     "raio": [
+      0.03108,
+      0.03107
+     ],
+     "z": 41
+    },
+    "floor": {
+     "arquivo": "camadas/brushes-floor.png",
+     "presente": true,
+     "rect": [
+      0.55937,
+      0.76111,
+      0.1,
+      0.22333
+     ],
+     "centro": [
+      0.60983,
+      0.79552
+     ],
+     "raio": [
+      0.04408,
+      0.02883
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/brushes-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/brushes-crash1.png",
+     "presente": true,
+     "rect": [
+      0.3075,
+      0.49222,
+      0.10875,
+      0.11667
+     ],
+     "centro": [
+      0.36163,
+      0.56112
+     ],
+     "raio": [
+      0.05135,
+      0.04301
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/brushes-ride.png",
+     "presente": true,
+     "rect": [
+      0.58875,
+      0.52556,
+      0.13312,
+      0.13667
+     ],
+     "centro": [
+      0.65531,
+      0.60422
+     ],
+     "raio": [
+      0.06367,
+      0.05317
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/brushes-crash2.png",
+     "presente": true,
+     "rect": [
+      0.50813,
+      0.46111,
+      0.09375,
+      0.10556
+     ],
+     "centro": [
+      0.55494,
+      0.52461
+     ],
+     "raio": [
+      0.04384,
+      0.03716
+     ],
+     "z": 18
+    },
+    "tom3": {
+     "presente": false,
+     "z": 45
+    }
+   },
+   "hardware": "camadas/brushes-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.12031,
-    0.25556
-   ],
-   "centroFracaoCanvas": [
-    0.72891,
-    0.74306
-   ],
-   "raioFracaoCanvas": [
-    0.06016,
-    0.04278
+   "frente": "camadas/brushes-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
    ]
   },
-  "hihat": {
-   "arquivo": "sprites/hihat.png",
-   "z": 55,
-   "tipo": "cymbal",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.20859,
-    0.65417
+  "metal": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/metal-kick.png",
+     "presente": true,
+     "rect": [
+      0.4275,
+      0.67889,
+      0.13687,
+      0.27778
+     ],
+     "centro": [
+      0.4959,
+      0.83894
+     ],
+     "raio": [
+      0.06439,
+      0.11127
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/metal-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.7,
+      0.105,
+      0.14667
+     ],
+     "centro": [
+      0.37147,
+      0.73562
+     ],
+     "raio": [
+      0.04676,
+      0.02997
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/metal-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41563,
+      0.60222,
+      0.07187,
+      0.14667
+     ],
+     "centro": [
+      0.45111,
+      0.63855
+     ],
+     "raio": [
+      0.03137,
+      0.03052
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/metal-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48875,
+      0.59444,
+      0.07687,
+      0.15778
+     ],
+     "centro": [
+      0.52701,
+      0.63361
+     ],
+     "raio": [
+      0.03396,
+      0.03288
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/metal-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56563,
+      0.74667,
+      0.10375,
+      0.23111
+     ],
+     "centro": [
+      0.61806,
+      0.78201
+     ],
+     "raio": [
+      0.04604,
+      0.02926
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/metal-floor.png",
+     "presente": true,
+     "rect": [
+      0.66,
+      0.75667,
+      0.13375,
+      0.24333
+     ],
+     "centro": [
+      0.72871,
+      0.80083
+     ],
+     "raio": [
+      0.05872,
+      0.03755
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/metal-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/metal-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/metal-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/metal-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/metal-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.10469,
-    0.05833
-   ],
-   "centroFracaoCanvas": [
-    0.26094,
-    0.68333
-   ],
-   "raioFracaoCanvas": [
-    0.05234,
-    0.02917
+   "frente": "camadas/metal-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52344,
+    0.2
    ]
   },
-  "crash1": {
-   "arquivo": "sprites/crash1.png",
-   "z": 20,
-   "tipo": "cymbal",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.28672,
-    0.43889
+  "extreme": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/extreme-kick.png",
+     "presente": true,
+     "rect": [
+      0.42562,
+      0.67222,
+      0.14062,
+      0.28444
+     ],
+     "centro": [
+      0.49589,
+      0.83493
+     ],
+     "raio": [
+      0.06671,
+      0.11531
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/extreme-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.69444,
+      0.105,
+      0.15778
+     ],
+     "centro": [
+      0.37136,
+      0.73016
+     ],
+     "raio": [
+      0.0468,
+      0.02966
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/extreme-tom1.png",
+     "presente": true,
+     "rect": [
+      0.4125,
+      0.58889,
+      0.07687,
+      0.15778
+     ],
+     "centro": [
+      0.45101,
+      0.62741
+     ],
+     "raio": [
+      0.03368,
+      0.03233
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/extreme-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48562,
+      0.58111,
+      0.08313,
+      0.17
+     ],
+     "centro": [
+      0.52707,
+      0.62255
+     ],
+     "raio": [
+      0.03682,
+      0.03517
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/extreme-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56125,
+      0.73667,
+      0.1125,
+      0.24444
+     ],
+     "centro": [
+      0.61819,
+      0.77392
+     ],
+     "raio": [
+      0.04973,
+      0.03108
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/extreme-floor.png",
+     "presente": true,
+     "rect": [
+      0.65563,
+      0.74556,
+      0.14313,
+      0.25444
+     ],
+     "centro": [
+      0.729,
+      0.79206
+     ],
+     "raio": [
+      0.06291,
+      0.03953
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/extreme-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/extreme-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/extreme-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/extreme-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/extreme-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.09922,
-    0.075
-   ],
-   "centroFracaoCanvas": [
-    0.33594,
-    0.47639
-   ],
-   "raioFracaoCanvas": [
-    0.04961,
-    0.0375
+   "frente": "camadas/extreme-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
    ]
   },
-  "crash2": {
-   "arquivo": "sprites/crash2.png",
-   "z": 20,
-   "tipo": "cymbal",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.53438,
-    0.40694
+  "naked": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/naked-kick.png",
+     "presente": true,
+     "rect": [
+      0.4275,
+      0.68222,
+      0.13687,
+      0.27444
+     ],
+     "centro": [
+      0.4959,
+      0.83894
+     ],
+     "raio": [
+      0.06439,
+      0.11127
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/naked-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70444,
+      0.105,
+      0.13667
+     ],
+     "centro": [
+      0.37157,
+      0.74108
+     ],
+     "raio": [
+      0.04672,
+      0.03027
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/naked-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41313,
+      0.6,
+      0.07625,
+      0.15111
+     ],
+     "centro": [
+      0.4511,
+      0.63863
+     ],
+     "raio": [
+      0.03361,
+      0.03271
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/naked-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48562,
+      0.59222,
+      0.08313,
+      0.16333
+     ],
+     "centro": [
+      0.52701,
+      0.63372
+     ],
+     "raio": [
+      0.03675,
+      0.03559
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/naked-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56812,
+      0.75667,
+      0.09875,
+      0.21889
+     ],
+     "centro": [
+      0.61794,
+      0.79014
+     ],
+     "raio": [
+      0.04358,
+      0.02815
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/naked-floor.png",
+     "presente": true,
+     "rect": [
+      0.66312,
+      0.76667,
+      0.1275,
+      0.23333
+     ],
+     "centro": [
+      0.72846,
+      0.80967
+     ],
+     "raio": [
+      0.05592,
+      0.03639
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/naked-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/naked-crash1.png",
+     "presente": true,
+     "rect": [
+      0.30125,
+      0.46667,
+      0.10687,
+      0.11222
+     ],
+     "centro": [
+      0.3546,
+      0.53323
+     ],
+     "raio": [
+      0.05059,
+      0.0407
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/naked-ride.png",
+     "presente": true,
+     "rect": [
+      0.60125,
+      0.50667,
+      0.13125,
+      0.13111
+     ],
+     "centro": [
+      0.66685,
+      0.58286
+     ],
+     "raio": [
+      0.06273,
+      0.05069
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/naked-crash2.png",
+     "presente": true,
+     "rect": [
+      0.51687,
+      0.43778,
+      0.09187,
+      0.10111
+     ],
+     "centro": [
+      0.56262,
+      0.49919
+     ],
+     "raio": [
+      0.0432,
+      0.0353
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/naked-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.08359,
-    0.06389
-   ],
-   "centroFracaoCanvas": [
-    0.57578,
-    0.43889
-   ],
-   "raioFracaoCanvas": [
-    0.0418,
-    0.03194
+   "frente": "camadas/naked-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.80139,
+    0.52187,
+    0.19861
    ]
   },
-  "ride": {
-   "arquivo": "sprites/ride.png",
-   "z": 35,
-   "tipo": "cymbal",
-   "origem": "recorte da cena v2 com mascara geometrica (placeholder ate sprite holdout)",
-   "offsetFracaoCanvas": [
-    0.62891,
-    0.49444
+  "vintage": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/vintage-kick.png",
+     "presente": true,
+     "rect": [
+      0.43375,
+      0.70556,
+      0.12437,
+      0.25111
+     ],
+     "centro": [
+      0.4959,
+      0.84894
+     ],
+     "raio": [
+      0.0586,
+      0.10119
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/vintage-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70444,
+      0.105,
+      0.13667
+     ],
+     "centro": [
+      0.37157,
+      0.74108
+     ],
+     "raio": [
+      0.04672,
+      0.03027
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/vintage-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41563,
+      0.62222,
+      0.07187,
+      0.14444
+     ],
+     "centro": [
+      0.45121,
+      0.65978
+     ],
+     "raio": [
+      0.0313,
+      0.03125
+     ],
+     "z": 40
+    },
+    "tom2": {
+     "arquivo": "camadas/vintage-tom2.png",
+     "presente": true,
+     "rect": [
+      0.48875,
+      0.61444,
+      0.07687,
+      0.15556
+     ],
+     "centro": [
+      0.52695,
+      0.65475
+     ],
+     "raio": [
+      0.03389,
+      0.03367
+     ],
+     "z": 41
+    },
+    "tom3": {
+     "arquivo": "camadas/vintage-tom3.png",
+     "presente": true,
+     "rect": [
+      0.56812,
+      0.75667,
+      0.09875,
+      0.21889
+     ],
+     "centro": [
+      0.61794,
+      0.79014
+     ],
+     "raio": [
+      0.04358,
+      0.02815
+     ],
+     "z": 45
+    },
+    "floor": {
+     "arquivo": "camadas/vintage-floor.png",
+     "presente": true,
+     "rect": [
+      0.66312,
+      0.76667,
+      0.1275,
+      0.23333
+     ],
+     "centro": [
+      0.72846,
+      0.80967
+     ],
+     "raio": [
+      0.05592,
+      0.03639
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/vintage-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/vintage-crash1.png",
+     "presente": true,
+     "rect": [
+      0.3075,
+      0.49222,
+      0.10875,
+      0.11667
+     ],
+     "centro": [
+      0.36163,
+      0.56112
+     ],
+     "raio": [
+      0.05135,
+      0.04301
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/vintage-ride.png",
+     "presente": true,
+     "rect": [
+      0.58875,
+      0.52556,
+      0.13312,
+      0.13667
+     ],
+     "centro": [
+      0.65531,
+      0.60422
+     ],
+     "raio": [
+      0.06367,
+      0.05317
+     ],
+     "z": 34
+    },
+    "crash2": {
+     "arquivo": "camadas/vintage-crash2.png",
+     "presente": true,
+     "rect": [
+      0.50813,
+      0.46111,
+      0.09375,
+      0.10556
+     ],
+     "centro": [
+      0.55494,
+      0.52461
+     ],
+     "raio": [
+      0.04384,
+      0.03716
+     ],
+     "z": 18
+    }
+   },
+   "hardware": "camadas/vintage-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "tamanhoFracaoCanvas": [
-    0.12187,
-    0.09306
+   "frente": "camadas/vintage-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.8,
+    0.52187,
+    0.2
+   ]
+  },
+  "garage": {
+   "slots": {
+    "kick": {
+     "arquivo": "camadas/garage-kick.png",
+     "presente": true,
+     "rect": [
+      0.44,
+      0.72556,
+      0.11188,
+      0.23111
+     ],
+     "centro": [
+      0.49591,
+      0.85952
+     ],
+     "raio": [
+      0.05247,
+      0.09054
+     ],
+     "z": 30
+    },
+    "snare": {
+     "arquivo": "camadas/garage-snare.png",
+     "presente": true,
+     "rect": [
+      0.31938,
+      0.70778,
+      0.105,
+      0.13111
+     ],
+     "centro": [
+      0.37163,
+      0.74391
+     ],
+     "raio": [
+      0.0467,
+      0.03043
+     ],
+     "z": 60
+    },
+    "tom1": {
+     "arquivo": "camadas/garage-tom1.png",
+     "presente": true,
+     "rect": [
+      0.41375,
+      0.62333,
+      0.07875,
+      0.15889
+     ],
+     "centro": [
+      0.45288,
+      0.66391
+     ],
+     "raio": [
+      0.03454,
+      0.03466
+     ],
+     "z": 40
+    },
+    "floor": {
+     "arquivo": "camadas/garage-floor.png",
+     "presente": true,
+     "rect": [
+      0.56,
+      0.76111,
+      0.09875,
+      0.22222
+     ],
+     "centro": [
+      0.60983,
+      0.7955
+     ],
+     "raio": [
+      0.04359,
+      0.02851
+     ],
+     "z": 50
+    },
+    "hihat": {
+     "arquivo": "camadas/garage-hihat.png",
+     "presente": true,
+     "rect": [
+      0.22625,
+      0.62222,
+      0.10625,
+      0.09556
+     ],
+     "centro": [
+      0.27945,
+      0.68082
+     ],
+     "raio": [
+      0.05012,
+      0.02379
+     ],
+     "z": 55
+    },
+    "crash1": {
+     "arquivo": "camadas/garage-crash1.png",
+     "presente": true,
+     "rect": [
+      0.3075,
+      0.49222,
+      0.10875,
+      0.11667
+     ],
+     "centro": [
+      0.36163,
+      0.56112
+     ],
+     "raio": [
+      0.05135,
+      0.04301
+     ],
+     "z": 20
+    },
+    "ride": {
+     "arquivo": "camadas/garage-ride.png",
+     "presente": true,
+     "rect": [
+      0.57625,
+      0.54,
+      0.12187,
+      0.13
+     ],
+     "centro": [
+      0.63738,
+      0.61564
+     ],
+     "raio": [
+      0.05782,
+      0.0493
+     ],
+     "z": 34
+    },
+    "tom2": {
+     "presente": false,
+     "z": 41
+    },
+    "tom3": {
+     "presente": false,
+     "z": 45
+    },
+    "crash2": {
+     "presente": false,
+     "z": 18
+    }
+   },
+   "hardware": "camadas/garage-hardware.png",
+   "hardwareRect": [
+    0.02734,
+    0.11944,
+    0.94844,
+    0.88056
    ],
-   "centroFracaoCanvas": [
-    0.68984,
-    0.54167
+   "frente": "camadas/garage-frente.png",
+   "frenteRect": [
+    0.29922,
+    0.80139,
+    0.52187,
+    0.19861
+   ]
+  },
+  "percussao": {
+   "slots": {},
+   "hardware": "camadas/percussao-hardware.png",
+   "hardwareRect": [
+    0.01094,
+    0.11528,
+    0.97578,
+    0.88472
    ],
-   "raioFracaoCanvas": [
-    0.06094,
-    0.04653
+   "frente": "camadas/percussao-frente.png",
+   "frenteRect": [
+    0.29844,
+    0.79722,
+    0.52422,
+    0.20278
    ]
   }
- },
- "variantesCaixa": {
-  "arena": "sprites/snare-arena.png",
-  "vintage": "sprites/snare-vintage.png",
-  "garage": "sprites/snare-garage.png",
-  "naked": "sprites/snare-naked.png",
-  "metal": "sprites/snare-metal.png",
-  "jazz": "sprites/snare-jazz.png"
  }
 }

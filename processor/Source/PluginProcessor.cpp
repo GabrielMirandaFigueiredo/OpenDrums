@@ -1,6 +1,7 @@
 // OpenDrums — implementação do processor. Ver PluginProcessor.h.
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "../../interface/Source/EmbeddedData.h"
 
 namespace odproc {
 namespace {
@@ -50,7 +51,10 @@ juce::File discoverStudioKit() {
 // Slot de uma strip: pelo id canônico (kits de bateria) ou pelo número
 // da strip (percussão: slots cajon/quinto/... nas strips 0..13).
 int slotIndexForStrip(const RigUnit& unit, int strip) {
-    const int byId = unit.rig.slotIndex(od2::kStripIds[std::size_t(strip)]);
+    // Fallback de família: clique no tom2 de kit sem tom2 (Studio)
+    // toca o tom vizinho em vez de silêncio (bug v0.1.6).
+    const int byId =
+        unit.rig.slotIndexWithFallback(od2::kStripIds[std::size_t(strip)]);
     if (byId >= 0) return byId;
     for (int i = 0; i < unit.rig.slotCount(); ++i)
         if (unit.rig.slot(i).strip == strip) return i;
@@ -260,11 +264,18 @@ void OpenDrumsProcessor::publishUnit(RigUnit* unit) {
     }
 }
 
+std::vector<PieceSwap> OpenDrumsProcessor::currentSwaps() const {
+    if (!desiredSwaps_.empty()) return desiredSwaps_;
+    auto* u = activeUnit_.load();
+    return u ? u->swaps : std::vector<PieceSwap>{};
+}
+
 std::vector<std::string> OpenDrumsProcessor::loadKitSync(
         const std::string& packDir, std::map<std::string, std::string> slotPieces,
         std::vector<PieceSwap> swaps) {
     desiredKit_ = KitReference{};
     desiredSlotPieces_.clear();
+    desiredSwaps_ = swaps;
     {
         std::lock_guard<std::mutex> lock(statusMutex_);
         lastKitWarning_.clear();
@@ -300,6 +311,7 @@ void OpenDrumsProcessor::loadKitAsync(const std::string& packDir,
     // Carga manual (editor): a intenção passa a ser este kit.
     desiredKit_ = KitReference{};
     desiredSlotPieces_.clear();
+    desiredSwaps_ = swaps;
     {
         std::lock_guard<std::mutex> lock(statusMutex_);
         lastKitWarning_.clear();
@@ -533,6 +545,10 @@ static juce::File findFactoryPresetFile(const FactoryPresetEntry& entry) {
     if (env.isNotEmpty()) roots.push_back(juce::File(env));
     for (const auto& packRoot : packRoots())
         roots.push_back(packRoot.getParentDirectory().getChildFile("presets"));
+    // Dados embutidos no binário (EmbeddedData.h): é o que faz o
+    // preset funcionar na máquina do usuário, sem pasta instalada.
+    if (auto embedded = od::embeddedDataRoot(); embedded != juce::File())
+        roots.push_back(embedded.getChildFile("presets"));
 #ifdef OPENDRUMS_DEV_PRESETS_DIR
     if (juce::String(OPENDRUMS_DEV_PRESETS_DIR).isNotEmpty())
         roots.push_back(juce::File(OPENDRUMS_DEV_PRESETS_DIR));
@@ -632,6 +648,7 @@ OpenDrumsProcessor::applyFactoryPreset(const std::string& kitId,
         desiredKit_.name = translation.preset.kitName;
         desiredKit_.path = catalog.packDir;
         desiredSlotPieces_.clear();
+        desiredSwaps_ = swaps;
         const bool sameLoad = active && active->kitPath == catalog.packDir &&
             active->swaps.size() == swaps.size() &&
             std::equal(active->swaps.begin(), active->swaps.end(),
@@ -659,8 +676,7 @@ OpenDrumsProcessor::applyFactoryPreset(const std::string& kitId,
         }
     }
     result.ok = true;
-    result.status = "Preset: " + std::string(entry.name) + " (" + kitId +
-                    ") — esquema 6/kit em proposta, aguardando aprovacao";
+    result.status = "Preset: " + std::string(entry.name) + " (" + kitId + ")";
     {
         std::lock_guard<std::mutex> lock(statusMutex_);
         status_ = juce::String(result.status);
@@ -670,9 +686,11 @@ OpenDrumsProcessor::applyFactoryPreset(const std::string& kitId,
 
 void OpenDrumsProcessor::applyKitReference(
         const KitReference& ref,
-        const std::map<std::string, std::string>& slotPieces, bool loadSync) {
+        const std::map<std::string, std::string>& slotPieces, bool loadSync,
+        std::vector<PieceSwap> swaps) {
     desiredKit_ = ref;
     desiredSlotPieces_ = slotPieces;
+    desiredSwaps_ = swaps;
     const KitResolution res = resolveKitReference(ref, libraryDirs_);
     auto* active = activeUnit_.load();
     if (res.status == KitResolveStatus::Found) {
@@ -680,11 +698,22 @@ void OpenDrumsProcessor::applyKitReference(
             std::lock_guard<std::mutex> lock(statusMutex_);
             lastKitWarning_.clear();
         }
+        const bool sameSwaps = active &&
+            active->swaps.size() == swaps.size() &&
+            std::equal(active->swaps.begin(), active->swaps.end(),
+                       swaps.begin(),
+                       [](const PieceSwap& a, const PieceSwap& b) {
+                           return a.slot == b.slot &&
+                                  a.packDir == b.packDir &&
+                                  a.pieceId == b.pieceId;
+                       });
         const bool sameKit = active && active->kitId == res.found.id &&
             (ref.hash.empty() || active->kitHash == ref.hash) &&
-            active->slotPieces == slotPieces &&
+            active->slotPieces == slotPieces && sameSwaps &&
             active->loadAllRam == ParamRefs::b(refs_.loadAllRam);
-        if (!sameKit) loadKitInternal(res.resolvedPath, slotPieces, loadSync);
+        if (!sameKit)
+            loadKitInternal(res.resolvedPath, slotPieces, loadSync, "",
+                            swaps);
         return;
     }
     // Ausente ou divergente: parâmetros já foram aplicados; aqui só o kit.
@@ -731,11 +760,13 @@ void OpenDrumsProcessor::getStateInformation(juce::MemoryBlock& destData) {
     }
     KitReference ref = desiredKit_;
     std::map<std::string, std::string> refPieces = desiredSlotPieces_;
+    std::vector<PieceSwap> refSwaps = desiredSwaps_;
     if (ref.empty()) {
         if (auto* u = activeUnit_.load()) {
             ref.id = u->kitId; ref.name = u->kitName; ref.path = u->kitPath;
             ref.hash = u->kitHash; ref.imported = u->kitImported;
             refPieces = u->slotPieces;
+            if (refSwaps.empty()) refSwaps = u->swaps;
         }
     }
     if (!ref.empty()) {
@@ -748,6 +779,15 @@ void OpenDrumsProcessor::getStateInformation(juce::MemoryBlock& destData) {
         for (const auto& [slot, piece] : refPieces)
             pieces.setProperty(juce::String(slot), juce::String(piece), nullptr);
         state.addChild(pieces, -1, nullptr);
+        juce::ValueTree swapTree("PieceSwaps");
+        for (const auto& swap : refSwaps) {
+            juce::ValueTree node("Swap");
+            node.setProperty("slot", juce::String(swap.slot), nullptr);
+            node.setProperty("packDir", juce::String(swap.packDir), nullptr);
+            node.setProperty("pieceId", juce::String(swap.pieceId), nullptr);
+            swapTree.addChild(node, -1, nullptr);
+        }
+        state.addChild(swapTree, -1, nullptr);
     }
     juce::ValueTree learn("MidiLearn");
     for (int cc = 0; cc < 128; ++cc) {
@@ -778,9 +818,12 @@ void OpenDrumsProcessor::setStateInformation(const void* data, int sizeInBytes) 
         for (auto& c : ccMap_) c.store(-1);
         for (int i = 0; i < learn.getNumProperties(); ++i) {
             const auto name = learn.getPropertyName(i).toString();
-            if (name.startsWith("cc"))
-                ccMap_[std::size_t(name.substring(2).getIntValue())].store(
-                    int(learn.getProperty(name)));
+            if (name.startsWith("cc")) {
+                const int cc = name.substring(2).getIntValue();
+                if (cc >= 0 && cc < 128)
+                    ccMap_[std::size_t(cc)].store(
+                        int(learn.getProperty(name)));
+            }
         }
     }
     KitReference ref;
@@ -797,7 +840,43 @@ void OpenDrumsProcessor::setStateInformation(const void* data, int sizeInBytes) 
                 pieces[name.toString().toStdString()] =
                     sp.getProperty(name).toString().toStdString();
             }
-        applyKitReference(ref, pieces, false);
+        std::vector<PieceSwap> swaps;
+        if (auto st = state.getChildWithName("PieceSwaps"); st.isValid())
+            for (int i = 0; i < st.getNumChildren(); ++i) {
+                const auto node = st.getChild(i);
+                PieceSwap swap{
+                    node.getProperty("slot", "").toString().toStdString(),
+                    node.getProperty("packDir", "").toString().toStdString(),
+                    node.getProperty("pieceId", "").toString().toStdString()};
+                if (swap.slot.empty() || swap.pieceId.empty()) continue;
+                // Caminho salvo pode nao existir nesta maquina:
+                // re-resolve pelo nome da pasta do pack doador.
+                if (!juce::File(swap.packDir)
+                         .getChildFile("kit.json").existsAsFile()) {
+                    const auto folder = juce::File(swap.packDir)
+                                            .getFileName().toStdString();
+                    std::string resolved = libraryPackDir(folder);
+                    if (resolved.empty()) {
+                        std::string base = folder;
+                        bool bleed = true;
+                        const std::string sem = "-kit-sem-bleed";
+                        const std::string kit = "-kit";
+                        if (base.size() > sem.size() &&
+                            base.compare(base.size() - sem.size(),
+                                         sem.size(), sem) == 0) {
+                            base.erase(base.size() - sem.size());
+                            bleed = false;
+                        } else if (base.size() > kit.size() &&
+                                   base.compare(base.size() - kit.size(),
+                                                kit.size(), kit) == 0)
+                            base.erase(base.size() - kit.size());
+                        resolved = resolveFactoryKit(base, bleed).packDir;
+                    }
+                    if (!resolved.empty()) swap.packDir = resolved;
+                }
+                swaps.push_back(swap);
+            }
+        applyKitReference(ref, pieces, false, swaps);
     }
 }
 
@@ -899,10 +978,34 @@ std::map<std::string, std::string> OpenDrumsProcessor::currentSlotPieces() const
 
 // ---------- groove player ----------
 bool OpenDrumsProcessor::loadGrooveMidi(const std::string& midiPath,
-                                        double bpm, int bars) {
+                                        double bpm, int bars,
+                                        double beatsPerBar) {
     juce::File file(midiPath);
+    if (!file.existsAsFile()) {
+        // Caminho de dev/build não existe na máquina do usuário:
+        // procura o mesmo .mid nos dados embutidos (humanizados e
+        // biblioteca) antes de desistir (bug v0.1.6: play mudo).
+        if (auto embedded = od::embeddedDataRoot();
+            embedded != juce::File()) {
+            const auto name = file.getFileName();
+            auto human = embedded.getChildFile("grooves/humanizados")
+                             .getChildFile(name);
+            if (human.existsAsFile()) {
+                file = human;
+            } else {
+                auto found = embedded.getChildFile("grooves/biblioteca")
+                                 .findChildFiles(juce::File::findFiles,
+                                                 true, name);
+                if (!found.isEmpty()) file = found.getFirst();
+            }
+        }
+    }
     juce::FileInputStream stream(file);
-    if (!stream.openedOk()) return false;
+    if (!stream.openedOk()) {
+        std::lock_guard<std::mutex> lock(statusMutex_);
+        status_ = "Groove nao encontrado: " + file.getFileName();
+        return false;
+    }
     juce::MidiFile midi;
     if (!midi.readFrom(stream)) return false;
     const int ppq = midi.getTimeFormat() > 0 ? midi.getTimeFormat() : 480;
@@ -929,9 +1032,13 @@ bool OpenDrumsProcessor::loadGrooveMidi(const std::string& midiPath,
               [](const GrooveData::Event& a, const GrooveData::Event& b) {
                   return a.tick < b.tick;
               });
-    data->loopTicks = bars > 0 ? double(ppq) * 4.0 * bars
-                               : std::ceil(maxTick / (ppq * 4.0)) * ppq * 4.0;
-    if (data->loopTicks <= 0) data->loopTicks = ppq * 4.0;
+    // Compasso real do groove (6/8 e 3/4 = 3 seminimas/compasso):
+    // loop em 4/4 ganhava silencio no fim e dessincronizava da DAW.
+    const double beats = beatsPerBar > 0.0 ? beatsPerBar : 4.0;
+    data->loopTicks = bars > 0 ? double(ppq) * beats * bars
+                               : std::ceil(maxTick / (ppq * beats))
+                                     * ppq * beats;
+    if (data->loopTicks <= 0) data->loopTicks = ppq * beats;
     grooveBpm_.store(bpm > 0 ? bpm : 112.0);
     if (auto* old = grooveData_.exchange(data)) {
         if (auto* trash = grooveGarbage_.exchange(old)) delete trash;
@@ -948,6 +1055,10 @@ void OpenDrumsProcessor::setGroovePlaying(bool on) {
 }
 double OpenDrumsProcessor::groovePosition01() const {
     return groovePos01_.load();
+}
+double OpenDrumsProcessor::grooveLoopTicks() const {
+    auto* g = grooveData_.load();
+    return g ? g->loopTicks : 0.0;
 }
 
 // ---------- MIDI Learn ----------
@@ -991,7 +1102,9 @@ void OpenDrumsProcessor::handleMidiCc(int cc, int value) {
         case 2: setParam(slotParamId(selectedStrip_.load(), "tune_st"),
                          -12.0f + norm * 24.0f); break;
         case 3: setParam("humanize_velocity", norm);
-                setParam("humanize_timing", norm); break;
+                setParam("humanize_timing", norm);
+                setParam("humanize_timing_on", norm > 0.0f ? 1.0f : 0.0f);
+                break;
         case 4: grooveSwing_.store(norm * 0.75f); break;
         case 5: grooveBpm_.store(40.0 + norm * 180.0); break;
         case 6: case 7: case 8:

@@ -214,9 +214,16 @@ footer a{color:var(--orange-hi)}
       <button class="small-btn" type="button" id="selAll" data-k="selAll"></button>
       <button class="small-btn" type="button" id="selAllBleed" data-k="selAllBleed"></button>
     </div>
-    <button class="btn disabled" type="button" id="downloadSelected" aria-disabled="true" data-k="selDownload"></button>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <label class="muted"><span data-k="selOs"></span>
+        <select id="dlOs" style="margin-left:6px;padding:10px;border-radius:10px;background:#191c1f;color:#fff;border:1px solid #555">
+          <option value="win">Windows</option><option value="lin">Linux (.deb)</option><option value="mac">Mac</option>
+        </select></label>
+      <button class="btn" type="button" id="downloadSelected" data-k="selDownload"></button>
+    </div>
   </div>
   <p class="muted" data-k="selNote"></p>
+  <div id="dlLinks" class="selected-list" style="margin-top:10px"></div>
 </div>
 
 <h2 class="section" data-k="dlTitle">Baixar</h2>
@@ -224,20 +231,18 @@ footer a{color:var(--orange-hi)}
   <div class="dl-card">
     <div class="os">Windows</div>
     <p data-k="dlWin"></p>
-    <!-- [PENDENTE: href do instalador Windows] -->
-    <a class="btn disabled" href="#" aria-disabled="true" data-k="dlBtnWin"></a>
+    <a class="btn" href="https://github.com/GabrielMirandaFigueiredo/OpenDrums/releases/download/v0.1.6/OpenDrums-Windows-Installer.exe" data-k="dlBtnWin"></a>
   </div>
   <div class="dl-card">
     <div class="os">Linux</div>
     <p data-k="dlLin"></p>
-    <!-- [PENDENTE: hrefs .deb e tar.gz] -->
-    <a class="btn disabled" href="#" aria-disabled="true" data-k="dlBtnLin"></a>
+    <a class="btn" href="https://github.com/GabrielMirandaFigueiredo/OpenDrums/releases/download/v0.1.6/OpenDrums-Linux.deb" data-k="dlBtnLin"></a>
+    <p class="muted"><a href="https://github.com/GabrielMirandaFigueiredo/OpenDrums/releases/download/v0.1.6/OpenDrums-Linux.tar.zst">OpenDrums-Linux.tar.zst</a> (portátil)</p>
   </div>
   <div class="dl-card">
     <div class="os">Mac</div>
     <p data-k="dlMac"></p>
-    <!-- [PENDENTE: href .pkg/.dmg] -->
-    <a class="btn disabled" href="#" aria-disabled="true" data-k="dlBtnMac"></a>
+    <a class="btn" href="https://github.com/GabrielMirandaFigueiredo/OpenDrums/releases/download/v0.1.6/OpenDrums-macOS.pkg" data-k="dlBtnMac"></a>
   </div>
 </div>
 <p class="warn" style="margin-top:16px" data-k="dlWarn"></p>
@@ -284,7 +289,7 @@ footer a{color:var(--orange-hi)}
 const T = {
 pt:{
  plaqueSub:"Bateria acústica virtual",
- plaqueVer:"[PENDENTE: versão da primeira release]",
+ plaqueVer:"v0.1.6",
  tagline:"<b>11 kits</b> de bateria real, <b>36 instrumentos</b> de percussão, <b>8 salas</b> que mudam cenário e som juntos, grooves humanizados e um mixer de console analógica — da câmera do baterista.",
  shotPh:"[PENDENTE: screenshot real — tela Kit na Sala Grande]",
  featTitle:"O que tem dentro",
@@ -297,11 +302,11 @@ pt:{
  dlTitle:"Baixar",
  dlWin:"Instalador para Windows: VST3 + standalone + Studio sem bleed (318 MB) — ≈331 MB no total. Kits opcionais à parte, na variante que você marcar acima.",
  dlLin:".deb para Debian/Ubuntu e pacote portátil, com Studio sem bleed (318 MB) — ≈331 MB no total. Kits opcionais à parte.",
- dlMac:"Instalador para macOS, com Studio sem bleed (318 MB) — ≈331 MB no total. Kits opcionais à parte. [PENDENTE: formatos]",
- dlBtnWin:"Baixar para Windows<small>[PENDENTE: link do instalador]</small>",
- dlBtnLin:"Baixar para Linux<small>[PENDENTE: links .deb / tar.gz]</small>",
- dlBtnMac:"Baixar para Mac<small>[PENDENTE: link .pkg / .dmg]</small>",
- dlWarn:"<b>Aviso:</b> os instaladores ainda não foram publicados — esta página é um rascunho para julgamento e os links seguem [PENDENTE]. Os tamanhos dos kits são os reais da conversão; o total do instalador principal (≈331 MB) é plugin + Studio sem bleed, antes da compressão final. Instaladores sem assinatura (SmartScreen no Windows, Gatekeeper no Mac) podem avisar na primeira abertura. [PENDENTE: confirmar na release]",
+ dlMac:"Instalador para macOS, com Studio sem bleed (318 MB) — ≈331 MB no total. Kits opcionais à parte.",
+ dlBtnWin:"Baixar para Windows<small>OpenDrums-Windows-Installer.exe · v0.1.6</small>",
+ dlBtnLin:"Baixar para Linux<small>OpenDrums-Linux.deb · v0.1.6</small>",
+ dlBtnMac:"Baixar para Mac<small>OpenDrums-macOS.pkg · v0.1.6</small>",
+ dlWarn:"<b>Aviso:</b> instaladores sem assinatura digital (SmartScreen no Windows, Gatekeeper no Mac) podem avisar na primeira abertura. Arquivos .part00/.part01 (Metal com bleed) devem ser concatenados antes de abrir.",
  instTitle:"Instalação",
  steps:{
   win:"<ol><li>Baixe e rode o instalador <b>[PENDENTE: nome final]</b>. Ele instala o plugin em <code>C:\\Program Files\\Common Files\\VST3</code>, o standalone e os samples em [PENDENTE: pasta final], com desinstalador.</li><li>Na sua DAW, reescaneie os plugins VST3 e insira o <b>OpenDrums</b> (fabricante <b>Yaguareté Audio</b>) numa track de instrumento/MIDI.</li><li>Sem DAW: abra o standalone pelo menu Iniciar e escolha sua interface de áudio/MIDI.</li></ol><p class='warn'>O instalador não tem assinatura digital [PENDENTE: confirmar], então o SmartScreen pode avisar na primeira execução.</p>",
@@ -315,15 +320,15 @@ pt:{
  donRev:"Doar via Revolut",
  kitsTitle:"Ouça e escolha os kits",
  kitsIntro:"Cada card tem foto real do kit na cena, golpes isolados por peça e uma levada. O Studio já vai com o plugin, leve e sem bleed (318 MB). Para cada kit opcional, marque o download e escolha a variante: <b>sem bleed é o padrão</b> (menor, som mais limpo); <b>com bleed é opt-in, kit a kit</b> (vazamento entre microfones, download maior). Tamanhos reais medidos na conversão de cada pack.",
- selTitle:"Seu download", selBleedHint:"Bleed é escolha por kit, em cada card. Padrão: sem bleed.", selAll:"Todos sem bleed", selAllBleed:"Todos com bleed (opt-in)", selEssential:"Só Studio (sem bleed)", selDownload:"Baixar selecionados<small>[PENDENTE: links da release]</small>",
+ selTitle:"Seu download", selBleedHint:"Bleed é escolha por kit, em cada card. Padrão: sem bleed.", selAll:"Todos sem bleed", selAllBleed:"Todos com bleed (opt-in)", selEssential:"Só Studio (sem bleed)", selDownload:"Baixar selecionados<small>instalador principal + kits marcados · v0.1.6</small>", selOs:"Sistema:",
  selNote:"Fluxo: baixe o instalador principal (plugin + Studio sem bleed, ≈331 MB) e depois um pacote por kit escolhido, na variante marcada em cada card. Trocar o Studio para com bleed (762 MB) também é opt-in no card dele. Unruly, Brushes, Naked e Percussão não têm stems de bleed na fonte: tamanho único. Frankensnare (302,8 MB) e Hat With The Phat completo (343,1 MB) são bibliotecas de peças, pacotes opcionais separados. Tudo sem bleed ≈6,47 GB; tudo com bleed ≈9,29 GB (com o plugin).",
  commTitle:"Kits da comunidade",
  community:"<p>Você também pode criar um kit próprio — som e visual — e solicitar que ele seja avaliado para entrar no projeto. Envie um <b>pack OpenDrums</b> ou <b>SFZ + áudios</b>, foto/preview e acabamento visual, tamanhos reais das peças, licença e atribuição obrigatórias e declaração de que você tem direito de distribuir os samples. Nada executável entra no pacote.</p><ol><li><b>Envio</b> pelo canal oficial [PENDENTE: formulário/repositório].</li><li><b>Revisão técnica e de licença</b>: mapeamento, camadas, round-robin, mics, hash, qualidade e direitos.</li><li><b>Julgamento editorial</b>: identidade, utilidade e encaixe no catálogo.</li><li>Se aprovado, o kit entra creditado e versionado; <b>enviar não promete inclusão</b>.</li></ol><p>Guia completo: <a href='COMUNIDADE-KITS.md'>COMUNIDADE-KITS.md</a> [rascunho]. Kits importados localmente via SFZ continuam sendo uso pessoal e não são redistribuídos pelo OpenDrums.</p>",
- footer:"OpenDrums · Yaguareté Audio · [PENDENTE: link do repositório/manual] — página em rascunho, nada publicado ainda."
+ footer:"OpenDrums v0.1.6 · Yaguareté Audio · <a href=\"https://github.com/GabrielMirandaFigueiredo/OpenDrums\">GitHub</a>"
 },
 en:{
  plaqueSub:"Virtual acoustic drums",
- plaqueVer:"[PENDING: first release version]",
+ plaqueVer:"v0.1.6",
  tagline:"<b>11 kits</b> of real drums, <b>36 percussion</b> instruments, <b>8 rooms</b> that change scenery and sound together, humanized grooves and an analog console mixer — from the drummer's camera.",
  shotPh:"[PENDING: real screenshot — Kit screen in the Great Hall]",
  featTitle:"What's inside",
@@ -336,11 +341,11 @@ en:{
  dlTitle:"Download",
  dlWin:"Windows installer: VST3 + standalone + Studio without bleed (318 MB) — ≈331 MB total. Optional kits separately, in the variant you pick above.",
  dlLin:".deb for Debian/Ubuntu and a portable package, with Studio without bleed (318 MB) — ≈331 MB total. Optional kits separately.",
- dlMac:"macOS installer, with Studio without bleed (318 MB) — ≈331 MB total. Optional kits separately. [PENDING: formats]",
- dlBtnWin:"Download for Windows<small>[PENDING: installer link]</small>",
- dlBtnLin:"Download for Linux<small>[PENDING: .deb / tar.gz links]</small>",
- dlBtnMac:"Download for Mac<small>[PENDING: .pkg / .dmg link]</small>",
- dlWarn:"<b>Note:</b> the installers are not published yet — this page is a draft for review and links remain [PENDING]. Kit sizes are the real converted pack sizes; the main installer total (≈331 MB) is plugin + Studio without bleed, before final compression. Unsigned installers (SmartScreen on Windows, Gatekeeper on Mac) may warn on first launch. [PENDING: confirm at release]",
+ dlMac:"macOS installer, with Studio without bleed (318 MB) — ≈331 MB total. Optional kits separately.",
+ dlBtnWin:"Download for Windows<small>OpenDrums-Windows-Installer.exe · v0.1.6</small>",
+ dlBtnLin:"Download for Linux<small>OpenDrums-Linux.deb · v0.1.6</small>",
+ dlBtnMac:"Download for Mac<small>OpenDrums-macOS.pkg · v0.1.6</small>",
+ dlWarn:"<b>Note:</b> unsigned installers (SmartScreen on Windows, Gatekeeper on Mac) may warn on first launch. .part00/.part01 files (Metal with bleed) must be concatenated before opening.",
  instTitle:"Installation",
  steps:{
   win:"<ol><li>Download and run the installer <b>[PENDING: final name]</b>. It installs the plugin to <code>C:\\Program Files\\Common Files\\VST3</code>, the standalone and the samples to [PENDING: final folder], with an uninstaller.</li><li>In your DAW, rescan VST3 plugins and insert <b>OpenDrums</b> (maker <b>Yaguareté Audio</b>) on an instrument/MIDI track.</li><li>No DAW: open the standalone from the Start menu and pick your audio/MIDI interface.</li></ol><p class='warn'>The installer is not digitally signed [PENDING: confirm], so SmartScreen may warn on first run.</p>",
@@ -354,15 +359,15 @@ en:{
  donRev:"Donate via Revolut",
  kitsTitle:"Hear and choose your kits",
  kitsIntro:"Each card has a real scene photo, isolated hits per piece and a groove. Studio ships with the plugin, light and without bleed (318 MB). For each optional kit, tick the download and choose the variant: <b>no bleed is the default</b> (smaller, cleaner sound); <b>bleed is opt-in, kit by kit</b> (microphone leakage, larger download). Sizes are the real measured converted packs.",
- selTitle:"Your download", selBleedHint:"Bleed is a per-kit choice, on each card. Default: no bleed.", selAll:"All, no bleed", selAllBleed:"All with bleed (opt-in)", selEssential:"Studio only (no bleed)", selDownload:"Download selected<small>[PENDING: release links]</small>",
+ selTitle:"Your download", selBleedHint:"Bleed is a per-kit choice, on each card. Default: no bleed.", selAll:"All, no bleed", selAllBleed:"All with bleed (opt-in)", selEssential:"Studio only (no bleed)", selDownload:"Download selected<small>main installer + ticked kits · v0.1.6</small>", selOs:"System:",
  selNote:"Flow: download the main installer (plugin + Studio without bleed, ≈331 MB), then one pack per chosen kit, in the variant marked on each card. Switching Studio to bleed (762 MB) is also opt-in on its card. Unruly, Brushes, Naked and Percussion have no bleed stems in the source: one size only. Frankensnare (302.8 MB) and the full Hat With The Phat (343.1 MB) are piece libraries, separate optional packs. Everything without bleed ≈6.47 GB; everything with bleed ≈9.29 GB (plugin included).",
  commTitle:"Community kits",
  community:"<p>You can also create your own kit — sound and visuals — and ask for it to be reviewed for the project. Send an <b>OpenDrums pack</b> or <b>SFZ + audio</b>, photo/preview and visual finish, real piece sizes, mandatory licence and attribution, and a declaration that you may distribute the samples. Nothing executable goes in the package.</p><ol><li><b>Submit</b> through the official channel [PENDING: form/repository].</li><li><b>Technical and licence review</b>: mapping, layers, round-robin, mics, hash, quality and rights.</li><li><b>Editorial review</b>: identity, usefulness and catalogue fit.</li><li>If approved, the kit ships credited and versioned; <b>submitting does not promise inclusion</b>.</li></ol><p>Full guide: <a href='COMUNIDADE-KITS.md'>COMUNIDADE-KITS.md</a> [draft]. Locally imported SFZ kits remain personal use and are not redistributed by OpenDrums.</p>",
- footer:"OpenDrums · Yaguareté Audio · [PENDING: repository/manual link] — draft page, nothing published yet."
+ footer:"OpenDrums v0.1.6 · Yaguareté Audio · <a href=\"https://github.com/GabrielMirandaFigueiredo/OpenDrums\">GitHub</a>"
 },
 es:{
  plaqueSub:"Batería acústica virtual",
- plaqueVer:"[PENDIENTE: versión de la primera release]",
+ plaqueVer:"v0.1.6",
  tagline:"<b>11 kits</b> de batería real, <b>36 instrumentos</b> de percusión, <b>8 salas</b> que cambian escenario y sonido a la vez, grooves humanizados y un mixer de consola analógica — desde la cámara del baterista.",
  shotPh:"[PENDIENTE: captura real — pantalla Kit en la Sala Grande]",
  featTitle:"Qué trae dentro",
@@ -375,11 +380,11 @@ es:{
  dlTitle:"Descargar",
  dlWin:"Instalador para Windows: VST3 + standalone + Studio sin bleed (318 MB) — ≈331 MB en total. Kits opcionales aparte, en la variante que marques arriba.",
  dlLin:".deb para Debian/Ubuntu y paquete portátil, con Studio sin bleed (318 MB) — ≈331 MB en total. Kits opcionales aparte.",
- dlMac:"Instalador para macOS, con Studio sin bleed (318 MB) — ≈331 MB en total. Kits opcionales aparte. [PENDIENTE: formatos]",
- dlBtnWin:"Descargar para Windows<small>[PENDIENTE: enlace del instalador]</small>",
- dlBtnLin:"Descargar para Linux<small>[PENDIENTE: enlaces .deb / tar.gz]</small>",
- dlBtnMac:"Descargar para Mac<small>[PENDIENTE: enlace .pkg / .dmg]</small>",
- dlWarn:"<b>Aviso:</b> los instaladores aún no están publicados — esta página es un borrador para juicio y los enlaces siguen [PENDIENTE]. Los tamaños de los kits son los reales de la conversión; el total del instalador principal (≈331 MB) es plugin + Studio sin bleed, antes de la compresión final. Instaladores sin firma (SmartScreen en Windows, Gatekeeper en Mac) pueden avisar en la primera apertura. [PENDIENTE: confirmar en la release]",
+ dlMac:"Instalador para macOS, con Studio sin bleed (318 MB) — ≈331 MB en total. Kits opcionales aparte.",
+ dlBtnWin:"Descargar para Windows<small>OpenDrums-Windows-Installer.exe · v0.1.6</small>",
+ dlBtnLin:"Descargar para Linux<small>OpenDrums-Linux.deb · v0.1.6</small>",
+ dlBtnMac:"Descargar para Mac<small>OpenDrums-macOS.pkg · v0.1.6</small>",
+ dlWarn:"<b>Aviso:</b> instaladores sin firma digital (SmartScreen en Windows, Gatekeeper en Mac) pueden avisar en la primera apertura. Los archivos .part00/.part01 (Metal con bleed) deben concatenarse antes de abrir.",
  instTitle:"Instalación",
  steps:{
   win:"<ol><li>Descarga y ejecuta el instalador <b>[PENDIENTE: nombre final]</b>. Instala el plugin en <code>C:\\Program Files\\Common Files\\VST3</code>, el standalone y los samples en [PENDIENTE: carpeta final], con desinstalador.</li><li>En tu DAW, reescanea los plugins VST3 e inserta <b>OpenDrums</b> (fabricante <b>Yaguareté Audio</b>) en una pista de instrumento/MIDI.</li><li>Sin DAW: abre el standalone desde el menú Inicio y elige tu interfaz de audio/MIDI.</li></ol><p class='warn'>El instalador no tiene firma digital [PENDIENTE: confirmar], así que SmartScreen puede avisar en la primera ejecución.</p>",
@@ -393,11 +398,11 @@ es:{
  donRev:"Donar vía Revolut",
  kitsTitle:"Escucha y elige tus kits",
  kitsIntro:"Cada tarjeta tiene foto real del kit en escena, golpes aislados por pieza y un groove. Studio ya viene con el plugin, ligero y sin bleed (318 MB). Para cada kit opcional, marca la descarga y elige la variante: <b>sin bleed es el predeterminado</b> (menor, sonido más limpio); <b>con bleed es opt-in, kit a kit</b> (fuga entre micrófonos, descarga mayor). Tamaños reales medidos en la conversión de cada pack.",
- selTitle:"Tu descarga", selBleedHint:"El bleed se elige por kit, en cada tarjeta. Predeterminado: sin bleed.", selAll:"Todos sin bleed", selAllBleed:"Todos con bleed (opt-in)", selEssential:"Solo Studio (sin bleed)", selDownload:"Descargar seleccionados<small>[PENDIENTE: enlaces de la release]</small>",
+ selTitle:"Tu descarga", selBleedHint:"El bleed se elige por kit, en cada tarjeta. Predeterminado: sin bleed.", selAll:"Todos sin bleed", selAllBleed:"Todos con bleed (opt-in)", selEssential:"Solo Studio (sin bleed)", selDownload:"Descargar seleccionados<small>instalador principal + kits marcados · v0.1.6</small>", selOs:"Sistema:",
  selNote:"Flujo: descarga el instalador principal (plugin + Studio sin bleed, ≈331 MB) y después un paquete por kit elegido, en la variante marcada en cada tarjeta. Cambiar Studio a con bleed (762 MB) también es opt-in en su tarjeta. Unruly, Brushes, Naked y Percusión no tienen stems de bleed en la fuente: tamaño único. Frankensnare (302,8 MB) y Hat With The Phat completo (343,1 MB) son bibliotecas de piezas, paquetes opcionales separados. Todo sin bleed ≈6,47 GB; todo con bleed ≈9,29 GB (con el plugin).",
  commTitle:"Kits de la comunidad",
  community:"<p>También puedes crear tu propio kit — sonido y visual — y solicitar que se evalúe para el proyecto. Envía un <b>pack OpenDrums</b> o <b>SFZ + audios</b>, foto/preview y acabado visual, tamaños reales de las piezas, licencia y atribución obligatorias y declaración de que puedes distribuir los samples. Nada ejecutable entra en el paquete.</p><ol><li><b>Envío</b> por el canal oficial [PENDIENTE: formulario/repositorio].</li><li><b>Revisión técnica y de licencia</b>: mapeo, capas, round-robin, micrófonos, hash, calidad y derechos.</li><li><b>Revisión editorial</b>: identidad, utilidad y encaje en el catálogo.</li><li>Si se aprueba, el kit entra acreditado y versionado; <b>enviar no promete inclusión</b>.</li></ol><p>Guía completa: <a href='COMUNIDADE-KITS.md'>COMUNIDADE-KITS.md</a> [borrador]. Los kits SFZ importados localmente siguen siendo uso personal y OpenDrums no los redistribuye.</p>",
- footer:"OpenDrums · Yaguareté Audio · [PENDIENTE: enlace del repositorio/manual] — página en borrador, nada publicado aún."
+ footer:"OpenDrums v0.1.6 · Yaguareté Audio · <a href=\"https://github.com/GabrielMirandaFigueiredo/OpenDrums\">GitHub</a>"
 }};
 let lang="pt", os="win";
 
@@ -441,7 +446,7 @@ function renderKits(){
   const media=k.library?"":`<img loading="lazy" src="${k.img}" alt="${k.name}">`;
   const audioUi=k.library?"":`<div class="piece-row"></div><button type="button" class="groove-btn">${UI[lang].groove}</button>`;
   const checkLabel=k.id==="studio"?(variant==="full"?UI[lang].includedBleed:UI[lang].included):UI[lang].include;
-  card.innerHTML=`${media}<div class="kit-body"><div class="kit-head"><h3>${k.name}</h3><span class="kit-size">${fmtOne(k.mb[variant])}</span></div><div class="kit-meta">${k.meta}</div><p class="kit-desc">${k.desc[lang]}</p>${audioUi}${bleedRow}<div class="kit-actions"><label class="kit-check"><input type="checkbox" ${k.id==="studio"?"checked disabled":selected.has(k.id)?"checked":""}> ${checkLabel}</label><span class="kit-dl">${variantLabel(k)}<br>[PENDENTE: pacote]</span></div></div>`;
+  card.innerHTML=`${media}<div class="kit-body"><div class="kit-head"><h3>${k.name}</h3><span class="kit-size">${fmtOne(k.mb[variant])}</span></div><div class="kit-meta">${k.meta}</div><p class="kit-desc">${k.desc[lang]}</p>${audioUi}${bleedRow}<div class="kit-actions"><label class="kit-check"><input type="checkbox" ${k.id==="studio"?"checked disabled":selected.has(k.id)?"checked":""}> ${checkLabel}</label><span class="kit-dl">${variantLabel(k)}<br>${(k.id==="studio"&&bleedChoice[k.id]!=="full")?"":kitFiles(k).map(f=>`<a href="${REL}${f}" style="color:#ffb35c">${f}</a>`).join("<br>")}</span></div></div>`;
   if(!k.library){
    const pieces=k.percussion?PERC_PIECES:(k.vintage?PIECES[lang].map((x,i)=>i===5?[lang==="pt"?"Chimbal aberto":"Open hi-hat",x[1],x[2]]:i===6?["Sidestick",x[1],x[2]]:x):PIECES[lang]);
    const row=card.querySelector(".piece-row");
@@ -468,11 +473,39 @@ function renderSummary(){
   `${all.length} ${all.length===1?UI[lang].packWord:UI[lang].kitsWord} · ${UI[lang].plugin} · ${UI[lang].optional}: ${fmtOne(optionalMB)} · ${UI[lang].total}: ${fmtOne(total)}`;
  document.getElementById("selList").innerHTML=all.map(k=>
   `<span>${k.id==="studio"?UI[lang].onlyStudio:k.name} · ${variantLabel(k).toLowerCase()} · ${fmtOne(k.mb[bleedChoice[k.id]])}</span>`).join("");
+ if(typeof renderDlLinks==="function")renderDlLinks();
 }
 document.getElementById("selAll").onclick=()=>{KITS.forEach(k=>{bleedChoice[k.id]="none";if(k.id!=="studio")selected.add(k.id)});renderKits()};
 document.getElementById("selAllBleed").onclick=()=>{KITS.forEach(k=>{bleedChoice[k.id]=k.hasBleed?"full":"none";if(k.id!=="studio")selected.add(k.id)});renderKits()};
 document.getElementById("selEssential").onclick=()=>{selected.clear();bleedChoice.studio="none";renderKits()};
-document.getElementById("downloadSelected").onclick=e=>e.preventDefault();
+
+const REL="https://github.com/GabrielMirandaFigueiredo/OpenDrums/releases/download/v0.1.6/";
+const PACK={studio:"studio-kit",arena:"arena-kit",rusty:"rusty-kit",unruly:"unruly-kit",jazz:"jazz-kit",brushes:"brushes-kit",metal:"metal-kit",extreme:"extreme-kit",naked:"naked-kit",vintage:"vintage-kit",garage:"garage-kit",percussao:"percussao",frankensnare:"frankensnare",hat:"hat-with-the-phat"};
+let dlOs=/Mac/.test(navigator.platform)?"mac":/Linux/.test(navigator.platform)?"lin":"win";
+function kitFiles(k){
+ const suf=bleedChoice[k.id]==="full"?"com-bleed":"sem-bleed", base=`opendrums-kit-${PACK[k.id]}-${suf}`;
+ if(k.id==="studio"&&suf==="sem-bleed")return[]; // ja vai no principal
+ let f=dlOs==="win"?`${base}-Windows-Installer.exe`:dlOs==="mac"?`${base}.pkg`:`${base}_0.1.6_amd64.deb`;
+ // Metal com bleed >1,9GB: asset partido em .part00/.part01 na release
+ return (k.id==="metal"&&suf==="full")?[f+".part00",f+".part01"]:[f];
+}
+function mainFile(){return dlOs==="win"?"OpenDrums-Windows-Installer.exe":dlOs==="mac"?"OpenDrums-macOS.pkg":"OpenDrums-Linux.deb"}
+function downloadFiles(){
+ const files=[mainFile()];
+ KITS.forEach(k=>{if(k.id==="studio"||selected.has(k.id))files.push(...kitFiles(k))});
+ return files;
+}
+function renderDlLinks(){
+ const el=document.getElementById("dlLinks"); if(!el)return;
+ el.innerHTML=downloadFiles().map(f=>`<a href="${REL}${f}" style="color:#ffb35c">${f}</a>`).join("");
+}
+document.getElementById("downloadSelected").onclick=()=>{
+ const files=downloadFiles(); renderDlLinks();
+ files.forEach((f,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=REL+f;a.download=f;document.body.appendChild(a);a.click();a.remove()},i*900));
+};
+document.getElementById("dlOs").value=dlOs;
+document.getElementById("dlOs").onchange=e=>{dlOs=e.target.value;renderKits()};
+
 
 function render(){
   document.documentElement.lang = lang==="pt"?"pt-BR":lang;

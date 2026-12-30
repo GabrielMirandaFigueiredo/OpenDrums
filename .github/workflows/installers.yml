@@ -38,9 +38,9 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.5"
-  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.5
-  # reaproveita packs-v0.1.1 completa (14/14 kits, Linux OK na v0.1.4);
+  OD_VERSION: "0.1.6"
+  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.6
+  # reaproveita packs-v0.1.1 completa (14/14 kits);
   # nenhum kit reconverte, todos vem do cache.
   # Subir PACKS_VERSION so quando os packs precisarem reconverter.
   PACKS_VERSION: "0.1.1"
@@ -130,6 +130,9 @@ jobs:
           - {os: ubuntu-22.04,   name: linux}
           - {os: macos-latest,   name: macos}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - name: Versao a partir da tag
@@ -306,33 +309,72 @@ jobs:
           }
           Move-Item instaladores/windows/*.exe out/ -Force # move, nao copia: nao duplicar GBs de .exe no runner
           Compress-Archive -Path "dist/*" -DestinationPath "out/OpenDrums-Windows.zip" -Force
-      - name: Checksums
+      - name: Checksums e partir > 1,9 GB (limite asset GitHub = 2 GiB)
         shell: bash
-        run: cd out && (sha256sum * > SHA256SUMS.txt || shasum -a 256 * > SHA256SUMS.txt) && ls -lh
+        run: |
+          cd out
+          (sha256sum * > "SHA256SUMS-${{ matrix.name }}.txt" || shasum -a 256 * > "SHA256SUMS-${{ matrix.name }}.txt")
+          find . -type f -size +1900M | while read -r f; do
+            split -b 1900M -d "$f" "$f.part" && rm "$f"; done
+          ls -lh; du -sh .
+      # Tag: upload DIRETO p/ release neste job (3 SOs em paralelo).
+      # v0.1.5: job central baixava os 3 artifacts (114 assets, GBs) e
+      # subia tudo serial via softprops -> timeout de 20 min.
+      # Idempotente: asset com mesmo nome+tamanho e pulado (rerun nao
+      # re-sobe o que ja foi); tamanho diferente = --clobber; 3 tentativas.
+      - name: Publicar assets na release (so tag, paralelo e idempotente)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          TAG="$GITHUB_REF_NAME"
+          gh release view "$TAG" >/dev/null 2>&1 || \
+            gh release create "$TAG" --title "OpenDrums $TAG" \
+              --notes "Instaladores do OpenDrums (Yaguarete Audio). Principal: plugin + Studio sem bleed (OpenDrums-Windows-Installer.exe, OpenDrums-macOS.pkg, OpenDrums-Linux.deb). Kits opcionais por kit: -sem-bleed e o padrao; -com-bleed e opt-in (vazamento entre microfones, maior). Creditos/licencas dos samples: NOTICE.md do repositorio, instalado junto ao plugin. Arquivos .partNN devem ser concatenados antes de abrir. macOS sem assinatura/notarizacao: botao direito, Abrir. Windows sem assinatura: o SmartScreen pode avisar." \
+            || gh release view "$TAG" >/dev/null
+          gh release view "$TAG" --json assets \
+            -q '.assets[] | "\(.name) \(.size)"' > /tmp/assets-existentes.txt || true
+          cat /tmp/assets-existentes.txt
+          upload_one() {
+            f="$1"; name="$(basename "$f")"; size="$(stat -c%s "$f" 2>/dev/null || stat -f%z "$f")"
+            if grep -qx "$name $size" /tmp/assets-existentes.txt; then
+              echo "pula (ja na release, mesmo tamanho): $name"; return 0; fi
+            for tentativa in 1 2 3; do
+              echo "upload $name ($size bytes) tentativa $tentativa"
+              if gh release upload "$TAG" "$f" --clobber; then return 0; fi
+              sleep $((tentativa * 20))
+            done
+            echo "::error::upload falhou apos 3 tentativas: $name"; return 1
+          }
+          export TAG; export -f upload_one
+          ls out/* | xargs -P 4 -I{} bash -c 'upload_one "$@"' _ {}
+          echo "assets deste SO na release:"; gh release view "$TAG" --json assets -q '.assets | length'
       - uses: actions/upload-artifact@v4
+        if: "!startsWith(github.ref, 'refs/tags/v')"
         with:
           name: OpenDrums-${{ matrix.name }}-${{ env.BLEED }}-${{ env.MODE }}
           path: out/*
-          # bundle com bleed passa de varios GB: artifact do Actions tem
-          # limite por conta; preferir per-kit. Ver RELATORIO.md.
+          retention-days: 7
   release:
+    # So verifica (uploads ja feitos em paralelo pelos jobs build).
+    # Sem download-artifact, sem re-upload serial dos 114 assets.
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/download-artifact@v4
-        with: {path: artifacts}
-      - name: Partir arquivos > 1,9 GB (limite de asset do GitHub = 2 GiB)
+      - name: Conferir assets da release
+        shell: bash
         run: |
-          find artifacts -type f -size +1900M | while read -r f; do
-            split -b 1900M -d "$f" "$f.part" && rm "$f"; done
-          find artifacts -type f | sort
-      - uses: softprops/action-gh-release@v2
-        with:
-          name: OpenDrums ${{ github.ref_name }}
-          generate_release_notes: true
-          body: |
-            Instaladores do OpenDrums (Yaguareté Audio). Principal: plugin + Studio sem bleed (`OpenDrums-Windows-Installer.exe`, `OpenDrums-macOS.pkg`, `OpenDrums-Linux.deb`). Kits opcionais por kit: `-sem-bleed` é o padrão; `-com-bleed` é opt-in (vazamento entre microfones, maior). Os packs de samples não vivem no repositório: são estes assets de release. Créditos e licenças dos samples: arquivo `NOTICE.md` do repositório, instalado junto ao plugin.
-            Arquivos `.partNN` devem ser concatenados antes de abrir.
-            macOS sem assinatura/notarização: botão direito → Abrir. Windows sem assinatura: o SmartScreen pode avisar.
-          files: artifacts/**/*
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --json assets -q '.assets[] | "\(.name) \(.size)"' | sort
+          total=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --json assets -q '.assets | length')
+          echo "total de assets: $total"
+          for esperado in OpenDrums-Windows-Installer.exe OpenDrums-macOS.pkg OpenDrums-Linux.deb; do
+            gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+              --json assets -q '.assets[].name' | grep -qx "$esperado" \
+              || { echo "::error::asset principal ausente: $esperado"; exit 1; }
+          done
+          echo "release completa: principais presentes, $total assets"

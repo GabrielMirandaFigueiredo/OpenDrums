@@ -38,8 +38,8 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.6"
-  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.6
+  OD_VERSION: "0.1.7"
+  # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.7
   # reaproveita packs-v0.1.1 completa (14/14 kits);
   # nenhum kit reconverte, todos vem do cache.
   # Subir PACKS_VERSION so quando os packs precisarem reconverter.

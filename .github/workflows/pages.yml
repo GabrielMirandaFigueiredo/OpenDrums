@@ -33,7 +33,7 @@ jobs:
       - name: Decodificar demos MP3 (.b64 -> .mp3)
         run: |
           shopt -s nullglob
-          for f in docs/assets/*.mp3.b64; do
+          for f in docs/assets/*.mp3.b64 docs/assets/*.png.b64; do
             base64 -d "$f" > "${f%.b64}"
             echo "decodificado: ${f%.b64} ($(stat -c%s "${f%.b64}") bytes)"
           done

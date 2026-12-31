@@ -765,6 +765,9 @@ private:
     }
 
     OpenDrumsProcessor& processor_;
+public:
+    void setTapeName(juce::String n)
+    { if (tapeName_ != n) { tapeName_ = std::move(n); repaint(); } }
     juce::String tapeName_;
     int seed_;
     bool bus_;
@@ -932,6 +935,21 @@ public:
     void paint(juce::Graphics& g) override {
         g.fillAll(juce::Colour(0xff141312));
     }
+    // Fitas com nome real do kit vigente: percussão troca os nomes
+    // de bateria pelos instrumentos (Cajón, Quinto, Conga...).
+    void refreshTapeNames() {
+        const bool perc = processor_.currentKitId() == "percussao";
+        static const char* drum[14] = {
+            "Kick","Snare","Tom 1","Tom 2","Tom 3","Floor","HiHat",
+            "Crash 1","Crash 2","Ride","Splash","China","Cowbell",
+            "Tambourine"};
+        static const char* percNames[14] = {
+            "Cajon","Quinto","Conga","Tumba","Bongo M","Bongo H",
+            "Cowbell","Agogo","Maracas","Claves","Woodb. Ag",
+            "Woodb. Gr","Cabasa","Shaker"};
+        for (int ch = 0; ch < strips_.size() && ch < 14; ++ch)
+            strips_[ch]->setTapeName(perc ? percNames[ch] : drum[ch]);
+    }
     // Screenshot: balao de valor de um controle (canal + sufixo do
     // parametro, ex.: 0/"trim_db", 1/"fader_db").
     bool showControlValueForCapture(int channel,
@@ -960,6 +978,7 @@ public:
 private:
     void timerCallback() override {
         if (!isVisible()) return;
+        refreshTapeNames();
         for (auto* strip : strips_) strip->refreshMeters();
         for (auto* bus : buses_) bus->refreshMeters();
     }

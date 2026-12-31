@@ -43,6 +43,40 @@ inline const PieceInfo pieces[] = {
     { "ride",   "Ride",    true,  20.0f, 9, { "cúpula (bell)", "corpo", "borda" }, 3 },
 };
 inline constexpr int numPieces = 10;
+inline constexpr int percKitIndex = 11;
+// Percussão: 14 instrumentos nos strips (ordem dos slots do pack) +
+// biblioteca completa do pack p/ troca de peça (44 peças reais).
+struct PercInfo { const char* id; const char* name; };
+inline const PercInfo percPieces[] = {
+    {"cajon","Cajón"},{"quinto","Quinto"},{"conga","Conga"},{"tumba","Tumba"},
+    {"bongo-macho","Bongô macho"},{"bongo-hembra","Bongô hembra"},
+    {"cowbell","Cowbell"},{"agogo","Agogô"},{"maracas","Maracas"},
+    {"claves","Claves"},{"woodblock-agudo","Woodblock agudo"},
+    {"woodblock-grave","Woodblock grave"},{"cabasa","Cabasa"},
+    {"shaker","Shaker"}};
+inline constexpr int numPercPieces = 14;
+inline const PercInfo percLibrary[] = {
+    {"cajon","Cajón"},{"quinto","Quinto 11\""},{"conga","Conga 11,75\""},
+    {"tumba","Tumba 12,5\""},{"bongo-macho","Bongô macho 7\""},
+    {"bongo-hembra","Bongô hembra 8,5\""},{"cowbell","Cowbell 1"},
+    {"cowbell-2","Cowbell 2"},{"agogo","Agogô"},{"maracas","Maracas (par)"},
+    {"claves","Claves"},{"claves-2","Claves 2"},
+    {"woodblock-grave","Woodblock grave"},{"woodblock-agudo","Woodblock agudo"},
+    {"cabasa","Cabasa"},{"guiro-curto","Güiro curto"},{"guiro-medio","Güiro médio"},
+    {"guiro-longo","Güiro longo"},{"guiro-hit","Güiro golpe"},
+    {"shaker","Shaker grande"},{"shaker-pequeno","Shaker pequeno"},
+    {"tambourine-meia-lua","Tambourine 1"},{"tambourine-2","Tambourine 2"},
+    {"triangulo","Triângulo"},{"castanholas","Castanholas"},
+    {"darbuka","Darbuka"},{"darbuka-freepats","Darbuka (FreePats)"},
+    {"frame-drum","Frame drum grande"},{"frame-drum-pequeno","Frame drum pequeno"},
+    {"ocean-drum","Ocean drum"},{"brake-drum","Brake drum"},
+    {"mark-tree","Mark tree"},{"bell-tree","Bell tree"},
+    {"finger-cymbals","Finger cymbals"},{"vibraslap","Vibraslap"},
+    {"flexatone","Flexatone"},{"ratchet","Ratchet"},{"slapstick","Slapstick"},
+    {"sleigh-bells","Sleigh bells"},{"palmas","Palmas"},
+    {"cajon-flamenco","Cajón flamenco"},{"egg-shaker","Egg shaker"},
+    {"hand-clap","Hand clap"},{"tambourine-freepats","Tambourine (FreePats)"}};
+inline constexpr int numPercLibrary = 44;
 
 // Sala padrão: Sala Grande (índice 5). Sem mola, por decisão de Gabriel.
 inline const char* rooms[] = { "Seco", "Garagem", "Estúdio Pequeno",
@@ -128,13 +162,18 @@ struct State
     // Preset guarda id+hash do pack (integração com o motor).
     juce::String importedKitId, importedKitName;
     float reverbMix = 0.35f;
-    float pieceVolume[numPieces] = { .9f,.9f,.85f,.85f,.85f,.85f,.8f,.8f,.8f,.8f };
+    float pieceVolume[14] = { .9f,.9f,.85f,.85f,.85f,.85f,.8f,.8f,.8f,.8f,.85f,.85f,.85f,.85f };
     int snareVariant = 0;   // 0=original; 1..6 caixa de outro kit (sprite)
     int frankenSnare = -1;  // >=0: caixa Frankensnare (índice da lista)
     bool hihat20 = false;   // Hat With The Phat 20" (sprite escalado)
     bool hihat20Down = false; // variante pitch-shifted "down" do Hat
-    bool preferBleed = false; // Bleed C: padrão sem bleed; com bleed opt-in
-    float pieceTuning[numPieces] = {};              // semitons -12..+12
+    bool preferBleed = false;
+    // Troca genérica de peça (v0.1.8): por slot de bateria, kit
+    // doador instalado (ou frankensnare/hat-with-the-phat) + peça;
+    // vazio = peça original. Percussão: peça da biblioteca por strip.
+    juce::String swapDonorKit[numPieces], swapPieceId[numPieces];
+    juce::String percSwapPiece[numPercPieces]; // Bleed C: padrão sem bleed; com bleed opt-in
+    float pieceTuning[14] = {};              // semitons -12..+12
     int groove = 0; bool groovePlaying = false;
     // Variante exata da biblioteca (GrooveLibrary id); vazio = padrão
     // da página. Entra no undo (28/12/2026); groovePlaying não

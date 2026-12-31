@@ -36,12 +36,12 @@ public:
         addAndMakeVisible(kitViewport);
         rebuildBrowser();
 
-        for (int i = 0; i < numPieces; ++i)
+        for (int i = 0; i < numPercPieces; ++i)
         {
             auto* th = thumbs.add(new PieceThumb(i, juce::Colour(kits[st.kit].shell)));
             th->setRadioGroupId(2);
             th->setClickingTogglesState(true);
-            th->setTooltip(U(pieces[i].name) + U(" — clique p/ selecionar; na cena, clique para ouvir"));
+            th->setTooltip(U("Clique p/ selecionar e ouvir"));
             th->onClick = [this, i] { selectPiece(i); audition(i, 0, 112); };
             addAndMakeVisible(th);
         }
@@ -139,20 +139,31 @@ public:
                 importedRows[(int) i]->setToggleState(
                     imported && importedKits[i].id == st.importedKitId,
                     juce::dontSendNotification);
-        for (int i = 0; i < numPieces; ++i)
+        const bool perc = ! imported && st.kit == percKitIndex;
+        const int shown = perc ? numPercPieces : numPieces;
+        if (st.piece >= shown) st.piece = 0;
+        for (int i = 0; i < numPercPieces; ++i)
         {
+            thumbs[i]->setVisible(i < shown);
             thumbs[i]->setToggleState(i == st.piece, juce::dontSendNotification);
-            // Kit importado: acabamento genérico (casco neutro, sem sprite
-            // de fábrica fingindo ser a peça do usuário).
             thumbs[i]->setShell(juce::Colour(imported ? genericShell
                                                       : kits[st.kit].shell));
-            thumbs[i]->setImage(imported ? juce::Image() : scene.spriteFor(i));
+            thumbs[i]->setDisplayName(
+                perc ? U(percPieces[i].name) : U(pieces[i].name),
+                ! perc && pieces[i].cymbal);
+            thumbs[i]->setImage(imported || perc ? juce::Image()
+                                                 : scene.spriteFor(i));
         }
-        pieceName.setText(U(pieces[st.piece].name) + U("  ·  ")
-                              + juce::String(pieces[st.piece].sizeIn, 0) + "\""
-                              + (imported ? U(" (padrão do slot)") : U(""))
-                              + U("  ·  strip ") + juce::String(pieces[st.piece].strip + 1),
-                          juce::dontSendNotification);
+        pieceName.setText(perc
+            ? U(percPieces[st.piece].name) + U("  ·  strip ")
+                  + juce::String(st.piece + 1)
+                  + (st.percSwapPiece[st.piece].isNotEmpty()
+                         ? U("  ·  trocado") : juce::String())
+            : U(pieces[st.piece].name) + U("  ·  ")
+                  + juce::String(pieces[st.piece].sizeIn, 0) + "\""
+                  + (imported ? U(" (padrão do slot)") : U(""))
+                  + U("  ·  strip ") + juce::String(pieces[st.piece].strip + 1),
+            juce::dontSendNotification);
         rebuildSwapOptions();
         volume.setValue(st.pieceVolume[st.piece], juce::dontSendNotification);
         tuning.setValue(st.pieceTuning[st.piece], juce::dontSendNotification);
@@ -207,8 +218,10 @@ public:
         panel.removeFromTop(8);
         piecesTitle = panel.removeFromTop(18);
         int cell = (panel.getWidth() - 16) / 5;
-        auto grid = panel.removeFromTop(cell * 2 + 8);
-        for (int i = 0; i < numPieces; ++i)
+        const bool perc = st.importedKitId.isEmpty()
+                          && st.kit == percKitIndex;
+        auto grid = panel.removeFromTop(cell * (perc ? 3 : 2) + 8);
+        for (int i = 0; i < numPercPieces; ++i)
             thumbs[i]->setBounds(grid.getX() + (i % 5) * (cell + 4),
                                  grid.getY() + (i / 5) * (cell + 4), cell, cell);
         panel.removeFromTop(10);
@@ -338,60 +351,108 @@ private:
     void rebuildSwapOptions()
     {
         swapBox.clear(juce::dontSendNotification);
+        const bool perc = st.importedKitId.isEmpty()
+                          && st.kit == percKitIndex;
         if (st.importedKitId.isNotEmpty())
         {
             swapBox.addItem(U("Peça do kit importado"), 1);
             swapBox.setSelectedId(1, juce::dontSendNotification);
             swapNote.setText(U("Kit importado: acabamento genérico na cena."),
                              juce::dontSendNotification);
+            return;
         }
-        else if (st.piece == 1)
+        if (perc)
         {
-            const char* opts[] = { "Caixa original do kit",
-                "Caixa do Arena (sprite)", "Caixa do Vintage (sprite)",
-                "Caixa do Garage (sprite)", "Caixa do Naked (sprite)",
-                "Caixa do Metal (sprite)", "Caixa do Jazz (sprite)" };
-            for (int i = 0; i < 7; ++i) swapBox.addItem(U(opts[i]), i + 1);
+            swapBox.addItem(U(percPieces[st.piece].name)
+                                + U(" (original)"), 1);
+            for (int i = 0; i < numPercLibrary; ++i)
+                if (st.percSwapPiece[st.piece] != percLibrary[i].id
+                    || true)
+                    swapBox.addItem(U(percLibrary[i].name), 100 + i);
+            int sel = 1;
+            for (int i = 0; i < numPercLibrary; ++i)
+                if (st.percSwapPiece[st.piece] == percLibrary[i].id)
+                    sel = 100 + i;
+            swapBox.setSelectedId(sel, juce::dontSendNotification);
+            swapNote.setText(U("Biblioteca de percussão: troca vale p/ o som."),
+                             juce::dontSendNotification);
+            return;
+        }
+        swapBox.addItem(U(pieces[st.piece].name) + U(" original do kit"), 1);
+        // Doadores: mesmo slot dos kits instalados (sem percussão).
+        for (int k : installedKits)
+        {
+            if (k == st.kit || k == percKitIndex) continue;
+            swapBox.addItem(U(pieces[st.piece].name) + U(" do ")
+                                + U(kits[k].name), 10 + k);
+        }
+        if (st.piece == 1)
             for (int i = 0; i < numFrankenSnares; ++i)
-                swapBox.addItem(U("Frankensnare: ") + frankenSnares[i], 100 + i);
-            swapBox.setSelectedId(st.frankenSnare >= 0
-                                      ? 100 + st.frankenSnare
-                                      : st.snareVariant + 1,
-                                  juce::dontSendNotification);
-            swapNote.setText(U("A troca vale p/ o som e p/ a cena."),
-                             juce::dontSendNotification);
-        }
-        else if (st.piece == 6)
+                swapBox.addItem(U("Frankensnare: ") + frankenSnares[i],
+                                100 + i);
+        if (st.piece == 6)
         {
-            swapBox.addItem(U("Chimbal 14\" original"), 1);
-            swapBox.addItem(U("Hat With The Phat 20\" (sprite escalado)"), 2);
-            swapBox.addItem(U("Hat With The Phat 20\" down"), 3);
-            swapBox.setSelectedId(st.hihat20 ? (st.hihat20Down ? 3 : 2) : 1,
-                                  juce::dontSendNotification);
-            swapNote.setText(U("Chimbal de dois rides de 20\" no lugar do 14\"."),
-                             juce::dontSendNotification);
+            swapBox.addItem(U("Hat With The Phat 20\" "), 200);
+            swapBox.addItem(U("Hat With The Phat 20\" down"), 201);
         }
-        else
-        {
-            swapBox.addItem(U("Peça original do kit"), 1);
-            swapBox.setSelectedId(1, juce::dontSendNotification);
-            swapNote.setText(U("Sem sprite de troca p/ esta peça ainda (pipeline holdout)."),
-                             juce::dontSendNotification);
-        }
+        int sel = 1;
+        const auto donor = st.swapDonorKit[st.piece];
+        if (donor == "frankensnare")
+            for (int i = 0; i < numFrankenSnares; ++i)
+                if (st.swapPieceId[st.piece] == frankenSnares[i])
+                    sel = 100 + i;
+        else if (donor == "hat-with-the-phat")
+            sel = st.swapPieceId[st.piece] == "hihat-20-down" ? 201 : 200;
+        else if (donor.isNotEmpty())
+            for (int k = 0; k < numKits; ++k)
+                if (donor == kits[k].id) sel = 10 + k;
+        swapBox.setSelectedId(sel, juce::dontSendNotification);
+        swapNote.setText(U("Doadores dos kits instalados; troca vale p/ som e cena."),
+                         juce::dontSendNotification);
     }
     void applySwap()
     {
         if (st.importedKitId.isNotEmpty()) return;
         const int id = swapBox.getSelectedId();
-        if (st.piece == 1)
+        const bool perc = st.kit == percKitIndex;
+        if (perc)
         {
-            if (id >= 100) { st.frankenSnare = id - 100; st.snareVariant = 0; }
-            else { st.frankenSnare = -1; st.snareVariant = id - 1; }
+            st.percSwapPiece[st.piece] = id >= 100
+                ? juce::String(percLibrary[id - 100].id) : juce::String();
         }
-        else if (st.piece == 6)
+        else if (id == 1)
         {
-            st.hihat20 = id >= 2;
-            st.hihat20Down = id == 3;
+            st.swapDonorKit[st.piece] = {}; st.swapPieceId[st.piece] = {};
+            if (st.piece == 1) { st.frankenSnare = -1; st.snareVariant = 0; }
+            if (st.piece == 6) { st.hihat20 = false; st.hihat20Down = false; }
+        }
+        else if (id >= 200)
+        {
+            st.swapDonorKit[st.piece] = "hat-with-the-phat";
+            st.swapPieceId[st.piece] = id == 201 ? "hihat-20-down" : "hihat-20";
+            st.hihat20 = true; st.hihat20Down = id == 201;
+        }
+        else if (id >= 100)
+        {
+            st.swapDonorKit[st.piece] = "frankensnare";
+            st.swapPieceId[st.piece] = frankenSnares[id - 100];
+            st.frankenSnare = id - 100; st.snareVariant = 0;
+        }
+        else
+        {
+            const int k = id - 10;
+            st.swapDonorKit[st.piece] = kits[k].id;
+            // id da peça doadora = slot (naked snare = snare1)
+            st.swapPieceId[st.piece] =
+                (juce::String(kits[k].id) == "naked" && st.piece == 1)
+                    ? "snare1" : pieces[st.piece].slot;
+            if (st.piece == 1)
+            {
+                st.frankenSnare = -1; st.snareVariant = 0;
+                for (int i = 0; i < 6; ++i)
+                    if (st.swapDonorKit[st.piece] == snareDonorKits[i])
+                        st.snareVariant = i + 1;
+            }
         }
         sync();
         if (host.onSwapChanged) host.onSwapChanged();
@@ -1625,13 +1686,13 @@ void PieceThumb::paintButton(juce::Graphics& g, bool highlighted, bool)
                                       | juce::RectanglePlacement::onlyReduceInSize);
         g.setColour(getToggleState() ? amberSoft : inkDim);
         g.setFont(10.5f);
-        g.drawText(U(pieces[piece].name), r.removeFromBottom(15.0f),
+        g.drawText(displayName, r.removeFromBottom(15.0f),
                    juce::Justification::centred);
         return;
     }
     auto c = r.withTrimmedBottom(16.0f).getCentre();
     float rad = juce::jmin(r.getWidth(), r.getHeight() - 16.0f) * 0.34f;
-    if (pieces[piece].cymbal)
+    if (cymbal)
     {
         juce::ColourGradient bronze(juce::Colour(0xfff0c060), c.x - rad, c.y - rad,
                                     juce::Colour(0xff8a5c18), c.x + rad, c.y + rad, false);
@@ -1659,7 +1720,7 @@ void PieceThumb::paintButton(juce::Graphics& g, bool highlighted, bool)
     }
     g.setColour(getToggleState() ? amberSoft : inkDim);
     g.setFont(10.5f);
-    g.drawText(U(pieces[piece].name), r.removeFromBottom(15.0f),
+    g.drawText(displayName, r.removeFromBottom(15.0f),
                juce::Justification::centred);
 }
 
@@ -1911,28 +1972,22 @@ void OpenDrumsEditor::refreshImportedKits()
 
 void OpenDrumsEditor::rebuildPresetBox()
 {
-    const int selected = presetBox.getSelectedId();
+    // Só presets do kit selecionado (pedido Gabriel, 31/12/2026).
     presetBox.clear(juce::dontSendNotification);
-    for (int k : kitPage->installedKitIndices())
+    if (st.importedKitId.isNotEmpty())
     {
-        presetBox.addSectionHeading(U(kits[k].name));
-        for (int i = 0; i < factoryPresetCount[k]; ++i)
-            presetBox.addItem(U(factoryPresetNames[k][i]), k * 10 + i + 1);
+        presetBox.addItem(U("Sem presets de fábrica (kit importado)"), 1);
+        presetBox.setSelectedId(1, juce::dontSendNotification);
+        presetBox.setEnabled(false);
+        return;
     }
-    // Mantem a selecao se o kit dela continua instalado; senao, o
-    // preset vigente do State (Studio incluso sempre esta la).
-    const int wanted = selected > 0 ? selected
-                                    : st.presetKit * 10 + st.preset + 1;
-    auto kitInstalled = [this](int presetId) {
-        for (int k : kitPage->installedKitIndices())
-            if (k == (presetId - 1) / 10) return true;
-        return false;
-    };
-    if (kitInstalled(wanted))
-        presetBox.setSelectedId(wanted, juce::dontSendNotification);
-    else if (kitInstalled(st.presetKit * 10 + st.preset + 1))
-        presetBox.setSelectedId(st.presetKit * 10 + st.preset + 1,
-                                juce::dontSendNotification);
+    presetBox.setEnabled(true);
+    const int k = juce::jlimit(0, numKits - 1, st.kit);
+    for (int i = 0; i < factoryPresetCount[k]; ++i)
+        presetBox.addItem(U(factoryPresetNames[k][i]), k * 10 + i + 1);
+    const int sel = st.presetKit == k ? k * 10 + st.preset + 1
+                                      : k * 10 + 1;
+    presetBox.setSelectedId(sel, juce::dontSendNotification);
 }
 
 void OpenDrumsEditor::selectImportedKit(juce::String id, juce::String name)
@@ -2061,6 +2116,7 @@ void OpenDrumsEditor::refreshFromState()
 void OpenDrumsEditor::noteStateChanged(juce::String label,
                                        juce::String coalesceKey)
 {
+    rebuildPresetBox();
     if (applyingState) return;
     undoHistory.noteChanged(historyBaseline, st, label, coalesceKey);
     historyBaseline = st;

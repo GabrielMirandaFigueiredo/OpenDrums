@@ -158,6 +158,9 @@ public:
         : Button({}), piece(pieceIndex), shellColour(shell) {}
     void setShell(juce::Colour c) { shellColour = c; repaint(); }
     void setImage(juce::Image img) { sprite = img; repaint(); }
+    void setDisplayName(juce::String n, bool isCymbal)
+    { displayName = std::move(n); cymbal = isCymbal; repaint(); }
+    juce::String displayName; bool cymbal = false;
     void paintButton(juce::Graphics& g, bool highlighted, bool) override;
 private:
     int piece; juce::Colour shellColour; juce::Image sprite;

@@ -37,6 +37,11 @@ inline bool statesEqual(const State& a, const State& b)
         || ! near(a.humanize, b.humanize) || ! near(a.swing, b.swing))
         return false;
     for (int i = 0; i < numPieces; ++i)
+        if (a.swapDonorKit[i] != b.swapDonorKit[i]
+            || a.swapPieceId[i] != b.swapPieceId[i]) return false;
+    for (int i = 0; i < numPercPieces; ++i)
+        if (a.percSwapPiece[i] != b.percSwapPiece[i]) return false;
+    for (int i = 0; i < 14; ++i)
         if (! near(a.pieceVolume[i], b.pieceVolume[i])
             || ! near(a.pieceTuning[i], b.pieceTuning[i]))
             return false;

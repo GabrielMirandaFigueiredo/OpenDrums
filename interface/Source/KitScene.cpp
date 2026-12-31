@@ -164,6 +164,15 @@ juce::Image KitScene::spriteFor(int piece) const
     if (piece < 0 || piece >= numPieces) return {};
     // Caixa trocada: sprite da caixa do kit doador (geometria da caixa
     // vigente; o sprite e desenhado no rect dela).
+    if (st.swapDonorKit[piece].isNotEmpty()
+        && st.swapDonorKit[piece] != "frankensnare"
+        && st.swapDonorKit[piece] != "hat-with-the-phat")
+    {
+        auto it = kitLayers.find(st.swapDonorKit[piece].toStdString());
+        if (it != kitLayers.end()
+            && it->second.slots[(size_t) piece].sprite.isValid())
+            return it->second.slots[(size_t) piece].sprite;
+    }
     if (piece == 1 && st.snareVariant > 0 && st.snareVariant < 7)
     {
         auto it = kitLayers.find(snareDonorKits[st.snareVariant - 1]);

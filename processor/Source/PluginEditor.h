@@ -278,45 +278,53 @@ public:
         setParam(slotParamId(strip, "tune_st"), tuneSt);
     }
     juce::String audition(int piece, int zone, int velocity) {
-        const int strip = od::pieces[piece].strip;
+        const bool perc = ui_.state().kit == od::percKitIndex
+                          && ui_.state().importedKitId.isEmpty();
+        const int strip = perc ? piece : od::pieces[piece].strip;
         processor_.setSelectedStrip(strip);
         const auto art = processor_.triggerAuditionArt(
             strip, velocity, articulationCandidates(piece, zone));
-        const juce::String name =
-            juce::String::fromUTF8(od::pieces[piece].name);
+        const juce::String name = juce::String::fromUTF8(
+            perc ? od::percPieces[piece].name : od::pieces[piece].name);
         if (art.empty())
             return juce::String::fromUTF8("Audição: ") + name +
                    juce::String::fromUTF8(
                        " — nenhum kit carregado ainda (carregando?)");
         return juce::String::fromUTF8("Audição: ") + name + " · " +
-               juce::String::fromUTF8(od::pieces[piece].zones[zone]) +
+               (perc ? juce::String::fromUTF8("hit")
+                     : juce::String::fromUTF8(od::pieces[piece].zones[zone])) +
                " -> " + juce::String(art) + " (vel " +
                juce::String(velocity) + ") · motor";
     }
 
-    // Troca de peça vigente (caixa de kit/Frankensnare, Hat 20").
+    // Troca de peça vigente: genérica por slot (v0.1.8) — doador
+    // instalado/Frankensnare/Hat; percussão: biblioteca do próprio
+    // pack. Legado caixa/chimbal continua espelhado no State.
     std::vector<PieceSwap> currentSwaps() const {
         std::vector<PieceSwap> swaps;
         const auto& st = ui_.state();
-        if (st.frankenSnare >= 0 &&
-            st.frankenSnare < od::numFrankenSnares) {
-            const auto dir = libraryPackDir("frankensnare");
-            if (!dir.empty())
-                swaps.push_back({"snare", dir,
-                                 od::frankenSnares[st.frankenSnare]});
-        } else if (st.snareVariant >= 1 && st.snareVariant <= 6) {
-            const std::string donorId = od::snareDonorKits[st.snareVariant - 1];
-            const auto entry = resolveFactoryKit(donorId, st.preferBleed);
+        if (st.kit == od::percKitIndex && st.importedKitId.isEmpty()) {
+            const auto entry = resolveFactoryKit("percussao", false);
             if (!entry.packDir.empty())
-                swaps.push_back({"snare", entry.packDir,
-                                 donorId == "naked" ? "snare1" : "snare"});
+                for (int i = 0; i < od::numPercPieces; ++i)
+                    if (st.percSwapPiece[i].isNotEmpty())
+                        swaps.push_back({od2::kStripIds[std::size_t(i)],
+                                         entry.packDir,
+                                         st.percSwapPiece[i].toStdString()});
+            return swaps;
         }
-        if (st.hihat20) {
-            const auto dir = libraryPackDir("hat-with-the-phat");
+        for (int i = 0; i < od::numPieces; ++i) {
+            const auto donor = st.swapDonorKit[i];
+            if (donor.isEmpty()) continue;
+            std::string dir;
+            if (donor == "frankensnare" || donor == "hat-with-the-phat")
+                dir = libraryPackDir(donor.toStdString());
+            else
+                dir = resolveFactoryKit(donor.toStdString(),
+                                        st.preferBleed).packDir;
             if (!dir.empty())
-                swaps.push_back({"hihat", dir,
-                                 st.hihat20Down ? "hihat-20-down"
-                                                : "hihat-20"});
+                swaps.push_back({od::pieces[i].slot, dir,
+                                 st.swapPieceId[i].toStdString()});
         }
         return swaps;
     }
@@ -341,6 +349,18 @@ public:
             if (resolveFactoryKit(donorId, st.preferBleed).packDir.empty())
                 return warn(juce::String::fromUTF8("o kit doador ") +
                             juce::String(donorId));
+        }
+        for (int i = 0; i < od::numPieces; ++i) {
+            const auto donor = st.swapDonorKit[i];
+            if (donor.isEmpty()) continue;
+            const bool missing =
+                (donor == "frankensnare" || donor == "hat-with-the-phat")
+                    ? libraryPackDir(donor.toStdString()).empty()
+                    : resolveFactoryKit(donor.toStdString(),
+                                        st.preferBleed).packDir.empty();
+            if (missing)
+                return warn(juce::String::fromUTF8("o kit doador ")
+                            + donor);
         }
         if (st.hihat20 && libraryPackDir("hat-with-the-phat").empty())
             return warn(juce::String::fromUTF8(
@@ -383,7 +403,32 @@ public:
             st.frankenSnare = -1;
             st.hihat20 = false;
             st.hihat20Down = false;
+            for (int i = 0; i < od::numPieces; ++i)
+                st.swapDonorKit[i] = st.swapPieceId[i] = {};
+            for (int i = 0; i < od::numPercPieces; ++i)
+                st.percSwapPiece[i] = {};
             for (const auto& swap : processor_.currentSwaps()) {
+                // Genérico: slot -> índice; doador pela pasta do pack.
+                for (int i = 0; i < od::numPercPieces; ++i)
+                    if (swap.slot == od2::kStripIds[std::size_t(i)]
+                        && juce::File(swap.packDir).getFileName()
+                               == "percussao")
+                        st.percSwapPiece[i] = swap.pieceId;
+                for (int i = 0; i < od::numPieces; ++i)
+                    if (swap.slot == od::pieces[i].slot) {
+                        const auto folder = juce::File(swap.packDir)
+                                                .getFileName();
+                        st.swapPieceId[i] = swap.pieceId;
+                        if (folder == "frankensnare"
+                            || folder == "hat-with-the-phat")
+                            st.swapDonorKit[i] = folder;
+                        else
+                            for (int k = 0; k < od::numKits; ++k)
+                                if (folder.startsWith(
+                                        juce::String(od::kits[k].id)
+                                        + "-kit"))
+                                    st.swapDonorKit[i] = od::kits[k].id;
+                    }
                 if (swap.slot == "hihat" &&
                     swap.pieceId.find("hihat-20") == 0) {
                     st.hihat20 = true;

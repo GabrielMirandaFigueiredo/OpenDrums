@@ -362,9 +362,7 @@ inline FactoryPresetTranslation translateFactoryPreset(
             p[id("mic_close_db")] = 0; p[id("mic_overhead_db")] = 0;
             p[id("mic_room_db")] = 0; p[id("mic_bleed_db")] = 0;
         }
-        out.warnings.push_back(
-            "percussao: layout de strips remapeadas e proposta pendente; "
-            "pecas de sintese fora do pack ficam silenciosas");
+
     }
     if (absent > 0)
         out.warnings.push_back(std::to_string(absent) +

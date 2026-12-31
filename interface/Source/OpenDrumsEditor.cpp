@@ -149,8 +149,9 @@ public:
             thumbs[i]->setShell(juce::Colour(imported ? genericShell
                                                       : kits[st.kit].shell));
             thumbs[i]->setDisplayName(
-                perc ? U(percPieces[i].name) : U(pieces[i].name),
-                ! perc && pieces[i].cymbal);
+                perc ? U(percPieces[i].name)
+                     : (i < numPieces ? U(pieces[i].name) : juce::String()),
+                ! perc && i < numPieces && pieces[i].cymbal);
             thumbs[i]->setImage(imported || perc ? juce::Image()
                                                  : scene.spriteFor(i));
         }
@@ -212,7 +213,9 @@ public:
         auto panel = b.removeFromLeft(b.getWidth() / 5).reduced(12, 10);
         scene.setBounds(b);
         kitsTitle = panel.removeFromTop(18);
-        kitViewport.setBounds(panel.removeFromTop(238));
+        const bool percLayout = st.importedKitId.isEmpty()
+                                && st.kit == percKitIndex;
+        kitViewport.setBounds(panel.removeFromTop(percLayout ? 188 : 238));
         layoutBrowser();
         ensureSelectedKitVisible();
         panel.removeFromTop(8);

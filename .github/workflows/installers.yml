@@ -38,7 +38,7 @@ permissions:
 env:
   # Versao: tag vX.Y.Z manda; fora de tag, o valor abaixo (manter igual ao
   # project(OpenDrums VERSION ...) de processor/CMakeLists.txt).
-  OD_VERSION: "0.1.7"
+  OD_VERSION: "0.1.8"
   # Packs reaproveitados: prerelease packs-v<PACKS_VERSION>. Na v0.1.7
   # reaproveita packs-v0.1.1 completa (14/14 kits);
   # nenhum kit reconverte, todos vem do cache.
@@ -241,6 +241,8 @@ jobs:
           # 1 .exe -sem-bleed (padrao) e 1 -com-bleed (opt-in) por kit.
           New-Item -ItemType Directory -Force staged/packs, out | Out-Null
           choco install innosetup -y --no-progress
+          # Icone oficial (.ico versionado como .b64) ao lado do .iss
+          python -c "import base64; open('instaladores/windows/OpenDrums.ico','wb').write(base64.b64decode(open('instaladores/windows/OpenDrums.ico.b64','rb').read()))"
           $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
           function Build-Installer($outputName) {
             & $iscc "/DSourceDir=$((Resolve-Path dist).Path)" `

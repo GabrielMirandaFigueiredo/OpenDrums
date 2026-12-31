@@ -1,133 +1,125 @@
 # OpenDrums — Biblioteca de grooves (browser estilo EZdrummer)
 
-Primeira leva gerada em 28/12/2026. Nada publicado/push.
+Leva expandida em 31/12/2026 (samba refeito + 22 gêneros novos + fills
+extras). Nada publicado/push. Demos MP3 por gênero em
+`../../demos/biblioteca-expandida/` (síntese clara por peça; julgamento é
+do desenho, não do timbre do kit).
 
-## Estrutura
+## Estrutura (formato inalterado, UI lê do index)
 
 ```
-biblioteca/<Gênero>/<Família BPM>/<Seção>/<secao>-0N.json + .mid
-Rock/ Pop/ Worship/ Bossa/ Samba/ Jazz/ Funk/ Metal/ Percussão/
-  ex.: Rock/Rock Estrada 112/Verse/verse-01.json|.mid
-Seções: Intro, Verse, Pre Chorus, Chorus, Bridge, Fills, Pickups, Endings
+biblioteca/<Gênero>/<Família BPM>/<Seção>/<secao>-NN.json + .mid
+Seções (8, taxonomia da UI): Intro, Verse, Pre Chorus, Chorus, Bridge,
+Fills, Pickups, Endings
+Variantes: 01-03 por seção; Fills tem 01-11 (viradas extras)
 ```
 
-Compassos por variante: Intro/Verse/Pre Chorus/Chorus/Bridge/Endings = 2,
-Fills/Pickups = 1. `index.json` na raiz da biblioteca traz, por variante:
-gênero, família, bpm, compasso, seção, variante, compassos, nº de eventos,
-peça líder, mão dominante, estilo de tocada (descrição da variação), desenho
-rítmico resumido (grades da peça líder/grave/backbeat), levada-fonte, se é
-família original e caminhos JSON/MIDI — pronto para o browser filtrar.
-Cada JSON traz ainda grade completa, seed, parâmetros do humanize e eventos
-com velocity, `time_sec`, `timing_offset_ms` e round-robin; o MIDI carrega o
-microtiming (ticks derivados do tempo humanizado, canal 10).
+`index.json` traz por variante: gênero, família, bpm, compasso, seção,
+variante, compassos, nº de eventos, peça líder, mão dominante, estilo de
+tocada, desenho resumido, levada-fonte, caminhos JSON/MIDI. Cada JSON traz
+grade completa, seed, parâmetros do humanize e eventos humanizados
+(velocity, `time_sec`, `timing_offset_ms`, round-robin); o MIDI carrega o
+microtiming (canal 10). Compassos: 2 por variante, 1 em Fills/Pickups.
+Grade de 16 semicolcheias (4/4 ou 2×2/4), 12 em 6/8 e 3/4.
 
-## Contagem desta leva
+## Contagem
 
-| Gênero | Famílias | Variantes |
+| | Antes | Agora |
 |---|---|---|
-| Rock, Pop, Worship, Bossa, Samba, Jazz, Funk, Metal, Percussão (cada) | 4 | 96 |
-| **Total** | **36** | **864** (1.728 arquivos JSON+MIDI, ~12 MB) |
+| Gêneros | 9 | **31** (22 novos) |
+| Famílias | 36 | **144** |
+| Variantes | 864 | **4.608** (32/família) |
+| Fills | 108 | **1.584** (11/família; 1.152 extras novos) |
 
-Por seção: 108 variantes em cada uma das 8 seções (36 famílias × 3 variantes).
-Cada família tem as 8 seções × 3 variantes = 24 arquivos de cada formato.
+Gêneros novos (4 famílias cada, 128 variantes): Forró, Axé, Sertanejo,
+MPB, Choro, Frevo, Reggae, Ska, Blues, Country, Hip Hop, Trap, Soul,
+Disco, Eletrônica, Afrobeat, Cumbia, Salsa, Tango, Flamenco, Gospel,
+Reggaeton. Existentes expandidos p/ a meta anterior (Rock/Pop 8 famílias,
+Worship/Jazz/Funk/Metal/Samba 6, Bossa/Percussão 5).
 
-Famílias (★ = levada aprovada, desenho intocado; demais = novas):
+## Samba refeito (prioridade do Gabriel: "não parece samba")
 
-- **Rock**: Rock Estrada 112★, Rock Arrastado 84★, Rock Direto 132, Rock Balada 72
-- **Pop**: Pop Pista Leve 104★, Pop Sincopado 92★, Pop Acústico 82, Pop Disco 118
-- **Worship**: Worship Anthem 72★, Worship Balada 6/8 60★, Worship Build 74, Worship Íntimo 66
-- **Bossa**: Bossa Classica 76★, Bossa Moderna 96★, Bossa Lenta 68, Bossa Samba-Jazz 112
-- **Samba**: Samba de Enredo 100★, Pagode 84★, Samba Partido Alto 92, Samba Escola Leve 108
-- **Jazz**: Jazz Swing 140★, Jazz Valsa 120★, Jazz Bop 176, Jazz Balada 72
-- **Funk**: Funk Classico 98★, Funk Linear 106★, Funk Soul 88, Funk Disco 116
-- **Metal**: Metal Galope 160★, Thrash Direto 190★, Metal Doom 72, Metal Groove 124
-- **Percussão**: Cajón Acústico 96★, Bobobo Ensemble 88★, Cajón Rumba 104, Afro Ensemble 96
+Diagnóstico do desenho antigo: tratado como rock 4/4 — tamborim idêntico
+nos dois compassos (sem teleco-teco), caixa acentuando a 1ª semicolcheia,
+sem surdo de terceira (corte), sem pé de chimbal, enredo a 100 BPM e
+**agogo (67) e shaker (70) fora do mapa MIDI do plugin = mudos**.
 
-## Contagem-alvo (biblioteca completa)
+Agora (grade de 16 = 2 compassos de 2/4, peso no tempo 2):
+- surdo de 1ª (marcação, mais grave) no 2 de cada 2/4; surdo de 2ª
+  (resposta) no 1; surdo de 3ª (corte) sincopado entre eles;
+- tamborim teleco-teco = linha do partido alto (passos 0,3,6,9,11,14,
+  assimétrica nos dois compassos); carreteiro no refrão;
+- caixa em semicolcheias contínuas acentuando a **4ª** de cada tempo;
+- chocalho contínuo acentuando 2ª/4ª; agogô de **dois sons** (grave/
+  agudo); repique faz chamadas/viradas **sobre a marcação** (a bateria
+  não para, nem em fill/ending; final resolve no tempo 2);
+- 6 famílias: Enredo 132, Escola Leve 118, Pagode 96, Partido Alto 98,
+  Samba de Roda 100 e **Samba no Kit 104** (bumbo-surdo com antecipação,
+  pé de chimbal na 3ª semicolcheia, rim no teleco-teco).
 
-Meta realista para um browser tipo EZdrummer sem virar ruído: **56 famílias,
-1.344 variantes** (24 por família), crescendo por famílias novas compostas/
-aprovadas, não por multiplicar variantes da mesma família:
+Mapa de peças p/ o kit (todas as notas dentro de 35–57, mapa padrão do
+plugin): marcação=kick 36, resposta=floor 43, corte=tom3 45,
+tamborim=54, agogô grave=cowbell 56, agogô agudo=ride bell 53,
+chocalho=hat 42, caixa=38, repique=48. Correção global: agogo 67→56,
+shaker 70→54, clap 39→40 (antes mudos no plugin).
 
-| Gênero | Famílias-alvo | Variantes-alvo | Faltam |
-|---|---|---|---|
-| Rock | 8 | 192 | 4 famílias |
-| Pop | 8 | 192 | 4 |
-| Worship | 6 | 144 | 2 |
-| Bossa | 5 | 120 | 1 |
-| Samba | 6 | 144 | 2 |
-| Jazz | 6 | 144 | 2 |
-| Funk | 6 | 144 | 2 |
-| Metal | 6 | 144 | 2 |
-| Percussão | 5 | 120 | 1 |
-| **Total** | **56** | **1.344** | **20 famílias** |
+## Método dos gêneros novos
 
-## Método
+Padrões **originais inspirados nas células tradicionais**, sem copiar
+MIDI/transcrição de nenhum músico; referências são de linguagem/feel
+(declaradas em `generos_expansao.py`): zabumba 3+3+2 e triângulo do
+baião, one-drop/steppers (Carlton Barrett/Sly Dunbar), clave 3-2 e
+cáscara (Tito Puente/Fania), afrobeat intertravado (Tony Allen), train
+beat (Buddy Harman), shuffle (Fred Below), boom bap, dembow 3+3+2,
+compás de bulerías (acentos 3,6,8,10,12), guacharaca da cumbia,
+marcato/síncopa do tango, four-on-the-floor + chimbal aberto
+(disco/house), meio-tempo + rolls (trap), two-step (dnb/garage).
 
-Fonte única: as 18 levadas aprovadas de `../build_grooves.py`. Nas famílias
-originais, a variante 01 de Intro/Verse/Chorus/Fills é exatamente a grade
-aprovada (conferido por script, 72 variantes). Todo o resto é variação
-musical por regra sobre essas grades, nunca sorteio de notas:
+Cada família tem verso composto próprio (2 compassos); intro/refrão/fill
+montados dele e as 8 seções derivadas por regra musical (densidade,
+líder alternado, build, meio-tempo, stop-time, viradas). Fills 04–11:
+descendente, grupos de três, linear, flams, meio-tempo, pergunta-
+resposta, uníssono 3+3+2 e cascata — no samba, sobre a marcação.
+Performance: humanize v2 com parâmetros por gênero e perfil de
+semicolcheias do samba; seed distinta por variante. Determinístico:
+`python3 build_biblioteca.py` regenera tudo; `python3 qa_musical.py`
+confere.
 
-- **Variantes**: 01 = desenho-base da seção; 02 = esparsa (líder respirando,
-  grave simplificado, sem ghosts, backbeat entrando depois na intro);
-  03 = densa/alternada (líder em semicolcheias, ghosts antes/depois do
-  backbeat, antecipação de grave, abertura no fim da frase).
-- **Seções derivadas**: Pre Chorus abre o líder e faz build de caixa ou
-  meio-tempo que densifica; Bridge em meio-tempo, peça alternada (rim/tap) ou
-  stop-time; Fills original, descendente pelas peças ou build em crescendo;
-  Pickups de 1 tempo, longo (6 passos) ou cheio com antecipação; Endings
-  uníssono clássico, virada+resolução ou stop-time com eco.
-- **Famílias novas**: caráter próprio sobre a levada-fonte — troca de peça
-  líder (ride, shaker, sino, repique, tons), densidade, bumbo nos tempos ou
-  sincopado, meio-tempo (doom), backbeat de rim click — mais uma assinatura
-  idiomática persistente (pé de chimbal, shaker, clap de disco, comping fixo
-  de bop, agogô/repique no partido alto etc.) para a família não colapsar na
-  fonte quando a variante pede a mesma densidade do caráter.
-- **Performance**: humanize v2 aprovado, mesmos parâmetros por estilo de
-  `../humanize_v2.py` (dinâmica por seção/posição/mão, microtiming por peça,
-  AR(1), perfil de semicolcheias do samba, swing preservado), com seed
-  distinta por variante (`gênero|família|seção|variante|humanize-v2`).
-  Dinâmica de seção estendida: Pre Chorus 0,91, Bridge 0,85, Pickups 0,88,
-  Endings 0,95 com respiro no compasso final.
+## QA (juízes) — `qa_musical.py`
 
-Regenerar: `python3 build_biblioteca.py` (determinístico, ~15 s).
-Conferir: `python3 verify_biblioteca.py`.
+- 4.608 variantes = 144 famílias × 32; 31 gêneros; fills 1.584.
+- Todo JSON tem MIDI par válido; eventos = desenho; velocities
+  [0,05; 0,98]; |offset| ≤ 25 ms; compassos/grade por seção/compasso.
+- **Zero notas fora do mapa** do plugin (notas usadas: 36–56).
+- **Zero clones** dentro de gênero+seção (conjunto de golpes, entre
+  famílias também); distância de Jaccard mínima 0,007 (Enredo × Escola
+  Leve no refrão denso — mesma bateria, andamento diferente; declarado).
+- Assinaturas conferidas na grade: samba (marcação/teleco/caixa-4ª/pé
+  de chimbal), one-drop (só no 3), trap (clap só no 3), house/disco
+  (chimbal aberto no contratempo), dembow, clave 3-2, baião 3+3+2,
+  train beat, bulerías, boom bap, dnb two-step.
+- Desenho-fonte das 18 levadas aprovadas intacto nas variantes 01
+  (72 conferidas; samba entra com a fonte nova refeita).
 
-## Tito — conferência
+## UI / limites (p/ ligar no plugin)
 
-- Contagens fecham: 864 variantes, 36 famílias × 24, 96 por gênero, 108 por
-  seção; todo JSON tem MIDI par com cabeçalho válido e nº de eventos igual ao
-  desenho; velocities em [0,05; 0,98]; |offset| ≤ 22,5 ms, dentro do envelope
-  do humanize v2 aprovado (máx. 22,47 ms nas levadas humanizadas).
-- Desenho original intocado nas 72 variantes 01 das famílias aprovadas.
-- **Zero clones**: nenhum desenho idêntico dentro do mesmo gênero+seção
-  (864 variantes comparadas par a par). Distância de Jaccard mínima sobre
-  {(compasso, passo, peça)}: 0,045 entre variantes da mesma família+seção e
-  0,029 entre famílias do mesmo gênero+seção — os pares mais próximos são
-  variantes densas de famílias já densas (ex.: Chorus 03 do Pop Disco vs.
-  Pop Pista Leve), onde a diferença é assinatura (clap) e acentos, não o
-  esqueleto. O gerador tem trava anti-clone: se uma receita nova colapsar
-  numa variante irmã, a geração falha em vez de entregar clone.
+`interface/Source/GrooveLibrary.h` lê gênero/família/variante do
+`index.json` dinamicamente — gêneros novos e fills 04–11 aparecem sem
+mudança. Limites conhecidos: (1) seções são hardcoded (8) — mantidas;
+(2) `sourceGrooveIndex` só conhece as 18 levadas antigas: família nova
+cai no índice 0 p/ estado/transporte (bpm vem do index, ok), vale mapear
+p/ uma levada próxima; (3) `leadLabel`/lanes do desenho conhecem poucas
+peças (agogo_hi, surdo2/3, caixa, rim etc. caem no rótulo/lane padrão);
+(4) biblioteca embutida no binário (EmbeddedData) cresce: ~60 MB de
+JSON+MIDI sem compressão (tar.gz bem menor) — conferir o empacotamento.
 
-## Severa — julgamento
+## Fontes da pesquisa (31/12/2026)
 
-- **Escala**: sim. O custo por família nova é uma receita de caráter +
-  assinatura (declarativa, ~3 linhas); seções e variantes saem das regras.
-  Chegar às 56 famílias-alvo não pede código novo, pede levadas-fonte novas
-  aprovadas para os gêneros com só 2 fontes (hoje cada gênero tem 2 fontes;
-  famílias novas derivam delas, e derivar uma terceira vez da mesma fonte
-  começaria a repetir sotaque).
-- **Variação musical, não ruído**: as operações são as que um baterista faz
-  entre seções — abrir o líder no pré-refrão, meio-tempo na ponte, ghost
-  colado no backbeat, antecipação no fim da frase, stop-time no final.
-  Backbeat presente em Verse/Chorus de todas as famílias (rim click conta
-  como backbeat nas baladas/intimo; meio-tempo do doom/arrastado mantém a
-  caixa no 3). Ressalvas honestas: (1) em famílias já esparsas ou já densas,
-  a variante esparsa/densa muda pouco o esqueleto — muda respiro, ghosts e
-  assinatura, que é diferença de tocada, não de desenho; (2) Fills/Pickups/
-  Endings construídos do meta carregam eco do grave do verso e assinatura da
-  família para não clonarem, mas são os itens mais genéricos da leva e os
-  primeiros candidatos a substituição por viradas compostas à mão;
-  (3) nada foi ouvido: a conferência é de desenho e números, a escuta é do
-  Gabriel no plugin.
+Samba: armonai.app/en/genres/latin-samba; gigplay.app/pt/blog/levada-de-samba;
+vectree.io/c/samba-rhythmic-evolution (partido alto 1,4,7,10,12,15).
+Forró/baião: gigplay.app/pt/blog/ritmo-de-baiao (3+3+2, triângulo);
+villelastay.com.br (zabumba passos 1,4,5). Reggae/ska/blues/country:
+en.wikipedia.org/wiki/One_drop_rhythm; drumdesk.net/styles.
+Afrobeat/salsa/cumbia/tango/flamenco: armonai.app/en/rhythms;
+drumdash.com (clave/cáscara, Tony Allen). Boom bap/trap/disco/house/dnb:
+armonai.app/en/lessons/drum-grooves-by-genre; audio.com/blog/drum-patterns.

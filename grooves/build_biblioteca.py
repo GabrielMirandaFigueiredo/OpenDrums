@@ -15,6 +15,7 @@ Deterministico: rodar de novo regenera a mesma biblioteca.
 import copy, json, math, os, random, shutil, struct, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from build_grooves import GROOVES, STEPS, VEL, GM
+from generos_expansao import GENRES as NEW_GENRES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RANK = {'.': 0, 'g': 1, 'm': 2, 'x': 3, 'X': 4}
@@ -32,6 +33,8 @@ STYLE = {
  'Metal': dict(dyn=0.7, tim=0.45, snare_back=-1, kick_push=-1, ghost=0.9, hat_accent=0.18),
  'Percussão': dict(dyn=1.1, tim=1.0, snare_back=6, kick_push=-2, ghost=0.75, hat_accent=0.30),
 }
+for _g in NEW_GENRES:
+    STYLE[_g['genre']] = _g['style']
 SECTION_DYN = {'Intro': 0.80, 'Verse': 0.88, 'Pre Chorus': 0.91, 'Chorus': 0.94,
                'Bridge': 0.85, 'Fills': 0.90, 'Pickups': 0.88, 'Endings': 0.95}
 SAMBA_PROFILE = [0, 7, -9, -14]
@@ -73,8 +76,8 @@ NEW_FAMILIES = [
  ('Worship', 'Worship Íntimo', 66, 'Worship Anthem', dict(leader_map={'hat': 'shaker', 'ride': 'hat'}, density=-1, back_map={'snare': 'rim'}, signature=('hatfoot','backbeat','g')), 'intimo: shaker, rim click, refrao contido'),
  ('Bossa', 'Bossa Lenta', 68, 'Bossa Classica', dict(density=-1, signature=('shaker','eighths','g')), 'bossa lenta e espacada, desenho de rim classico respirando'),
  ('Bossa', 'Bossa Samba-Jazz', 112, 'Bossa Moderna', dict(leader_map={'ride': 'ridebell'}, density=1, signature=('shaker','sixteenths','g')), 'samba-jazz: sino do ride, ghosts mais presentes'),
- ('Samba', 'Samba Partido Alto', 92, 'Pagode', dict(leader_map={'tamborim': 'repique'}, density=1, signature=[('agogo',[0,6,8],'m'),('repique',[3,11],'g')]), 'partido alto: repique conduz, caixa costura'),
- ('Samba', 'Samba Escola Leve', 108, 'Samba de Enredo', dict(density=-1, signature=('repique',[14],'m')), 'escola leve: mesma marcacao, caixa e shaker mais espacados'),
+ # Samba: familias explicitas em SAMBA_FAMILIES abaixo (derive generico
+ # destruia marcacao/teleco -- ver samba_derive).
  ('Jazz', 'Jazz Bop', 176, 'Jazz Swing', dict(density=1, signature=('snare',[7,15],'m')), 'bop rapido: comping mais ativo sobre o spang-a-lang'),
  ('Jazz', 'Jazz Balada', 72, 'Jazz Swing', dict(density=-1, signature=('shaker','eighths','g')), 'balada de jazz: ride espacado, comping raro'),
  ('Funk', 'Funk Soul', 88, 'Funk Classico', dict(density=-1, signature=('shaker','eighths','g')), 'soul arrastado: chimbal em colcheias, ghosts suaves'),
@@ -83,7 +86,26 @@ NEW_FAMILIES = [
  ('Metal', 'Metal Groove', 124, 'Metal Galope', dict(leader_map={'hat': 'ridebell'}, kick_extra=True, signature=('snare',[7,15],'g')), 'groove metal: sino do ride, bumbo sincopado'),
  ('Percussão', 'Cajón Rumba', 104, 'Cajón Acústico', dict(leader_map={'cajon_tap': 'shaker'}, density=1, signature=('shaker','sixteenths','g')), 'cajon de rumba com shaker conduzindo'),
  ('Percussão', 'Afro Ensemble', 96, 'Bobobo Ensemble', dict(leader_map={'bobobo_tenor': 'shaker'}, density=1, signature=[('bobobo_tenor2',[14],'m'),('bobobo_tenor',[6,14],'m')]), 'ensemble afro: shaker na frente, tenores respondem'),
+ ('Rock', 'Rock Shuffle', 96, 'Rock Estrada', dict(leader_map={'hat': 'ride'}, density=-1, signature=[('hatfoot','backbeat','m'),('snare',[7,15],'g')]), 'shuffle de ride com pe de chimbal no backbeat e ghosts de caixa'),
+ ('Rock', 'Rock Punk', 172, 'Rock Estrada', dict(density=1, kick_beats=True, signature=('crash',[0],'x')), 'punk rapido: bumbo nos tempos, chimbal em semicolcheias'),
+ ('Rock', 'Rock Southern', 92, 'Rock Arrastado', dict(leader_map={'hat': 'ride'}, signature=[('floor','beats','m'),('hatfoot','backbeat','m')]), 'southern arrastado: ride, floor nos tempos, meio-tempo pesado'),
+ ('Rock', 'Rock Arena', 124, 'Rock Estrada', dict(density=1, signature=[('crash',[0,8],'x'),('clap','backbeat','m')]), 'arena: crash nos meios de compasso, clap dobrando o backbeat'),
+ ('Pop', 'Pop Funk', 102, 'Pop Sincopado', dict(density=1, signature=('clap','backbeat','m')), 'pop-funk: ghosts densos e clap no backbeat'),
+ ('Pop', 'Pop Balada', 68, 'Pop Pista Leve', dict(density=-1, back_map={'snare': 'rim'}, signature=('shaker','eighths','g')), 'balada pop de rim click com shaker em colcheias'),
+ ('Pop', 'Pop Synthwave', 108, 'Pop Pista Leve', dict(leader_map={'hat': 'hatopen'}, kick_beats=True, signature=[('floor','half','X'),('clap','backbeat','x')]), 'synthwave: four-on-the-floor, chimbal aberto, floor no meio'),
+ ('Pop', 'Pop Indie', 116, 'Pop Sincopado', dict(leader_map={'hat': 'ride'}, density=-1, signature=('hatfoot','beats','m')), 'indie: ride espacado, pe de chimbal nos tempos'),
+ ('Worship', 'Worship Gospel', 92, 'Worship Anthem', dict(density=1, signature=[('clap','backbeat','x'),('shaker','sixteenths','g')]), 'gospel: clap no backbeat e shaker continuo sobre o anthem'),
+ ('Worship', 'Worship Folk', 78, 'Worship Anthem', dict(leader_map={'hat': 'ride'}, density=-1, signature=[('floor',[0,8],'m'),('shaker','eighths','g')]), 'folk: ride espacado, floor marcando os meios, shaker leve'),
+ ('Bossa', 'Bossa Choro', 128, 'Bossa Moderna', dict(leader_map={'ride': 'hat'}, density=1, signature=('tamborim',[0,3,6,9,11,14],'m')), 'bossa-choro rapida com teleco-teco de tamborim sobre o rim'),
+ ('Jazz', 'Jazz Fusion', 112, 'Jazz Swing', dict(leader_map={'ride': 'hat'}, density=1, signature=('snare',[3,11],'m')), 'fusion: chimbal conduz, comping sincopado de caixa'),
+ ('Jazz', 'Jazz Latin', 160, 'Jazz Swing', dict(leader_map={'ride': 'ridebell'}, signature=[('rim',[0,3,6,9,11,14],'m'),('hatfoot','backbeat','m')]), 'latin jazz: sino do ride e rim no desenho do partido alto'),
+ ('Funk', 'Funk New Orleans', 92, 'Funk Classico', dict(density=1, signature=[('snare',[3,6,11,14],'m'),('tamborim',[0,8],'g')]), 'new orleans: caixa sincopada estilo second line'),
+ ('Funk', 'Funk P-Funk', 104, 'Funk Linear', dict(density=-1, kick_beats=True, signature=('clap','backbeat','x')), 'p-funk: bumbo nos tempos, clap, espaco entre os ghosts'),
+ ('Metal', 'Metal Death', 200, 'Thrash Direto', dict(density=1, signature=[('crash',[0,8],'x'),('floor','beats','m')]), 'death: blast contido, crash nos meios, floor nos tempos'),
+ ('Metal', 'Metal Prog', 140, 'Metal Galope', dict(leader_map={'hat': 'ride'}, signature=[('floor',[6,14],'x'),('snare',[7,15],'g'),('hatfoot','backbeat','m')]), 'prog: ride espacado e floor sincopado quebrando o galope'),
+ ('Percussão', 'Percussão Maracatu', 96, 'Bobobo Ensemble', dict(density=1, signature=[('agogo',[0,6,8],'x'),('bobobo_tenor',[3,11],'m')]), 'maracatu: agogo marcando o ciclo sobre os tambores graves'),
 ]
+
 
 # ---------------- grade: helpers ----------------
 def to_grid(bars):
@@ -327,6 +349,10 @@ def derive(sec, var, base, meta, meter, S):
             b = strip_ghosts(swap(chorus, ALT, L) if ALT in present and L not in present
                              else swap(chorus, L, ALT))
             thin([b[0]], [ALT, L], bstep)  # respiro do lider no 1o compasso
+            for p_ in (ALT, L):  # se o lider ja era esparso, respiro real na 2a metade
+                if p_ in b[0]:
+                    for i in range(half, S):
+                        if i != half: b[0][p_][i] = '.'
             if ACC: put(b[-1], ACC, half, 'x', S)
             for bar in b:
                 for st in bs: put(bar, LOW, st, 'm', S)
@@ -438,6 +464,385 @@ def derive(sec, var, base, meta, meter, S):
         return clean(b), 'final stop-time: dois unissonos, lider apagando e eco final'
     raise ValueError(sec)
 
+# ---------------- SAMBA autentico (31/12/2026) ----------------
+# O derive() generico (rock: backbeat/meio-tempo/stop-time/unissono no 1)
+# destruia o samba. Aqui cada familia tem grade-base propria e as secoes/
+# variantes sao derivadas por regras da bateria: a marcacao (surdo de 1a no
+# tempo 2 de cada 2/4) NUNCA para -- nem em fill/ending; o teleco-teco
+# (partido alto: passos 0,3,6,9,11,14) e a identidade do tamborim; caixa
+# acentua a 4a semicolcheia; agogo e de dois sons; repique chama/responde.
+# Grade de 16 passos = 2 compassos de 2/4. Papeis -> pecas por familia
+# (Samba no Kit traduz a bateria p/ bateria de kit: bumbo, pe de chimbal
+# na 3a semicolcheia, rim no teleco-teco, caixa com ghosts).
+TELECO = 'X..x..x..x.x..x.'
+CAIXA_ESCOLA = 'ggmXggmXggmXggmX'
+CHOCALHO = 'gmgXgmgXgmgXgmgX'
+SAMBA_ROLES = dict(marcacao='surdo1', resposta='surdo2', corte='surdo3',
+                   teleco='tamborim', caixa='caixa', chocalho='hat',
+                   agogo='agogo', agogo_hi='agogo_hi', chamada='repique')
+KIT_ROLES = dict(marcacao='kick', resposta='floor', corte='tom2',
+                 teleco='rim', caixa='snare', chocalho='hat',
+                 agogo='agogo', agogo_hi='agogo_hi', chamada='tom1')
+
+def _bar(roles, **kw):
+    return {roles[k]: v for k, v in kw.items()}
+
+def _samba_base(roles, resp, caixa_v, caixa_c, corte_v, teleco=TELECO,
+                chocalho=CHOCALHO, agogo_c=('X..x....x..x....', '...x..x....x..x.')):
+    R = roles
+    marc = '....X.......X...'
+    return {
+     'intro': [_bar(R, resposta=resp, marcacao=marc, chamada='X..x..x...x.xxx.',
+                    caixa='....ggmX....ggmX', chocalho=chocalho),
+               _bar(R, resposta=resp, marcacao=marc, corte=corte_v, teleco=teleco,
+                    caixa=caixa_v, chocalho=chocalho, chamada='..............xx')],
+     'verse': [_bar(R, resposta=resp, marcacao=marc, corte=corte_v, teleco=teleco,
+                    caixa=caixa_v, chocalho=chocalho),
+               _bar(R, resposta=resp, marcacao=marc, corte='..x...x...x...x.',
+                    teleco=teleco[:15] + 'x', caixa=caixa_v[:14] + 'XX',
+                    chocalho=chocalho, agogo='X.......x.......',
+                    agogo_hi='...x.......x....')],
+     'chorus': [_bar(R, resposta=resp, marcacao=marc, corte='..x...x...x...x.',
+                     teleco='Xggxggxggxgxggxg', caixa=caixa_c, chocalho=chocalho,
+                     agogo=agogo_c[0], agogo_hi=agogo_c[1]),
+                _bar(R, resposta=resp, marcacao=marc, corte='......x...x..x..',
+                     teleco='Xggxggxggxgxggxx', caixa=caixa_c[:14] + 'XX',
+                     chocalho=chocalho, agogo='X..x....x.......',
+                     agogo_hi='...x..x....x..xx', chamada='..............xx')],
+     'fill': [_bar(R, resposta=resp, marcacao=marc, chamada='x..x..x..x.xxxxx',
+                   caixa='ggmXggmXmmmmXXXX', teleco='X..x..x.........',
+                   chocalho=chocalho)],
+    }
+
+# nome, bpm, fonte (p/ style/humanize), roles, base ou None (=grade da fonte), desc
+SAMBA_FAMILIES = [
+ ('Samba de Enredo', 132, 'Samba de Enredo', SAMBA_ROLES, None,
+  'bateria de escola: marcacao/resposta/corte, teleco-teco, caixa na 4a, agogo de dois sons'),
+ ('Pagode', 96, 'Pagode', SAMBA_ROLES, None,
+  'roda de pagode: tanta antecipando, teleco-teco, repique de mao respondendo'),
+ ('Samba Partido Alto', 98, 'Pagode', SAMBA_ROLES,
+  _samba_base(SAMBA_ROLES, 'x..x....x..x....', 'g.gXg.gXg.gXg.gX',
+              'ggmXggmXggmXggmX', '......x.......x.'),
+  'partido alto: teleco-teco manda, caixa espaçada na 4a, agogo conversando'),
+ ('Samba Escola Leve', 118, 'Samba de Enredo', SAMBA_ROLES,
+  _samba_base(SAMBA_ROLES, 'x.......x.......', CAIXA_ESCOLA,
+              'XggXXggXXggXXggX', '......x.......x.'),
+  'escola leve a 118: mesma bateria do enredo, andamento de ensaio'),
+ ('Samba de Roda', 100, 'Pagode', SAMBA_ROLES,
+  _samba_base(SAMBA_ROLES, 'x..x....x..x....', 'g.gX..gXg.gX..gX',
+              'g.gXg.gXg.gXg.gX', '...........x....',
+              agogo_c=('X.......x.......', '...x.......x....')),
+  'samba de roda: tantã e pandeiro conduzem, agogo esparso, muito respiro'),
+ ('Samba no Kit', 104, 'Samba de Enredo', KIT_ROLES, None,
+  'samba na bateria de kit: bumbo-surdo com antecipacao, pe de chimbal na 3a semicolcheia, rim no teleco-teco'),
+]
+# base do Samba no Kit (pecas de kit, nao de bateria de escola)
+SAMBA_FAMILIES[-1] = SAMBA_FAMILIES[-1][:4] + ({
+ 'intro': [dict(kick='x..xX..x..xX..x.', floor='x.......x.......', hatfoot='..x...x...x...x.',
+                rim='X..x..x..x.x..x.', hat='gmgXgmgXgmgXgmgX'),
+           dict(kick='x..xX..x..xX..x.', floor='x.......x.......', hatfoot='..x...x...x...x.',
+                rim='X..x..x..x.x..xx', hat='gmgXgmgXgmgXgmgX', snare='g.gX..gXg.gX..gX')],
+ 'verse': [dict(kick='x..xX..x..xX..x.', floor='x.......x.......', hatfoot='..x...x...x...x.',
+                rim='X..x..x..x.x..x.', hat='gmgXgmgXgmgXgmgX', snare='g.gX..gXg.gX..gX'),
+           dict(kick='x..xX..x..xX..xx', floor='x.......x...x...', hatfoot='..x...x...x...x.',
+                rim='X..x..x..x.x..xx', hat='gmgXgmgXgmgXgmgX', snare='g.gX..gXg.gX.ggX',
+                agogo='X.......x.......', agogo_hi='...x.......x....')],
+ 'chorus': [dict(kick='x..xX..x..xX..x.', floor='x.......x.......', hatfoot='..x...x...x...x.',
+                 rim='X..x..x..x.x..x.', hat='XmgXXmgXXmgXXmgX', snare='ggmXggmXggmXggmX',
+                 agogo='X..x....x..x....', agogo_hi='...x..x....x..x.'),
+            dict(kick='x..xX..x..xX..xx', floor='x.......x...x...', hatfoot='..x...x...x...x.',
+                 rim='X..x..x..x.x..xx', hat='XmgXXmgXXmgXXmgX', snare='ggmXggmXggmXggXX',
+                 agogo='X..x....x.......', agogo_hi='...x..x....x..xx', crash='x...............')],
+ 'fill': [dict(kick='x..xX..x..xX....', floor='x.......x.......', hatfoot='..x...x...x...x.',
+               rim='X..x..x.........', hat='gmgXgmgXgmgXgmgX',
+               snare='g.gX..gXmmmmXXXX', tom1='............xxxx')],
+},) + SAMBA_FAMILIES[-1][5:]
+
+def samba_derive(sec, var, base, roles):
+    """Secoes/variantes de samba por regra da bateria. base: intro/verse/
+    chorus/fill (listas de dict peca->grade str). Retorna (bars, descricao)."""
+    R = roles
+    def G(secname):
+        return [{p: list(g) for p, g in bar.items()} for bar in base[secname]]
+    def drop(bars, *role_names, bar_idx=None):
+        for i, bar in enumerate(bars):
+            if bar_idx is not None and i != bar_idx: continue
+            for rn in role_names: bar.pop(R[rn], None)
+        return bars
+    def setg(bar, role, grid):
+        bar[R[role]] = list(grid)
+    S = 16
+    if sec == 'Intro':
+        if var == 1: return clean(G('intro')), 'intro: chamada do repique e a bateria entra sobre a marcacao'
+        if var == 2:
+            b = drop(G('intro'), 'caixa', 'agogo', 'agogo_hi', 'corte')
+            setg(b[0], 'teleco', '..x...x...x...x.')
+            return clean(b), 'intro esparsa: surdos, chocalho e teleco-teco insinuado'
+        b = G('intro')
+        setg(b[0], 'chamada', 'xxxx..x..x.xxxxx')
+        drop(b, 'teleco', 'caixa', bar_idx=0)
+        return clean(b), 'intro de chamada longa do repique, bateria responde no 2o ciclo'
+    if sec == 'Verse':
+        if var == 1: return clean(G('verse')), 'verso: marcacao/resposta/corte, teleco-teco, caixa na 4a semicolcheia'
+        if var == 2:
+            b = drop(G('verse'), 'agogo', 'agogo_hi')
+            drop(b, 'corte', bar_idx=0)
+            for bar in b:  # caixa so nos acentos da 4a
+                g = bar.get(R['caixa'])
+                if g:
+                    for i in range(S):
+                        if i % 4 != 3: g[i] = '.'
+            return clean(b), 'verso esparso: caixa so nos acentos, teleco-teco e surdos sustentam'
+        b = G('verse')
+        for bar in b:  # tamborim carreteiro: semicolcheias com acento no teleco
+            g = bar.get(R['teleco'])
+            if g:
+                for i in range(S):
+                    if g[i] == '.': g[i] = 'g'
+            setg(bar, 'caixa', 'XggXXggXXggXXggX') if R['caixa'] in bar else None
+        setg(b[-1], 'chamada', '...........x..xx')
+        return clean(b), 'verso denso: tamborim carreteiro, caixa forte, repique responde no fim'
+    if sec == 'Pre Chorus':
+        if var == 1:
+            b = G('verse')
+            setg(b[-1], 'agogo', 'X..x....x..x....'); setg(b[-1], 'agogo_hi', '...x..x....x..x.')
+            g = b[-1].get(R['caixa'])
+            if g:
+                for i, c in enumerate('mmXX'): g[12 + i] = c
+            return clean(b), 'pre-refrao: agogo entra e a caixa faz build p/ o refrao'
+        if var == 2:
+            b = drop(G('verse'), 'caixa', 'agogo', 'agogo_hi', bar_idx=0)
+            setg(b[0], 'teleco', TELECO)
+            return clean(b), 'pre-refrao com respiro: 1o ciclo so surdos e teleco, 2o cheio'
+        b = G('verse')
+        drop(b, 'teleco', 'caixa', bar_idx=1)
+        setg(b[1], 'chamada', 'x..x..x..x.xxxxx')
+        return clean(b), 'pre-refrao de chamada: repique anuncia o refrao sobre a marcacao'
+    if sec == 'Chorus':
+        if var == 1: return clean(G('chorus')), 'refrao: bateria cheia, carreteiro, agogo de dois sons'
+        if var == 2:
+            b = G('chorus')
+            for bar in b:
+                setg(bar, 'teleco', TELECO)
+                if R['caixa'] in bar: setg(bar, 'caixa', CAIXA_ESCOLA)
+                setg(bar, 'agogo', 'X..x..x.x..x....'); setg(bar, 'agogo_hi', '...x..x....x..x.')
+            return clean(b), 'refrao do agogo: sino de dois sons lidera, teleco-teco limpo'
+        b = G('chorus')
+        for bar in b:
+            setg(bar, 'corte', '..x...x...x..x..')
+            if R['caixa'] in bar: setg(bar, 'caixa', 'XggXXggXXggXXgXX')
+        setg(b[-1], 'chamada', '..........xxxxxx')
+        return clean(b), 'refrao quente: corte mais presente e chamada do repique no fim'
+    if sec == 'Bridge':
+        if var == 1:
+            b = drop(G('verse'), 'agogo', 'agogo_hi', 'corte')
+            for bar in b:
+                g = bar.get(R['caixa'])
+                if g:
+                    for i in range(S):
+                        if i % 4 != 3: g[i] = '.'
+            return clean(b), 'ponte baixa: roda contida, caixa so nos acentos, marcacao firme'
+        if var == 2:
+            b = drop(G('verse'), 'caixa')
+            for bar in b:
+                setg(bar, 'agogo', 'X.......x.......'); setg(bar, 'agogo_hi', '...x.......x....')
+            setg(b[0], 'chamada', '......x.......x.')
+            setg(b[1], 'chamada', '...........x..xx')
+            return clean(b), 'ponte de conversa: agogo e repique dialogam sobre os surdos'
+        b = G('verse')  # breque: para no 2, volta
+        for p, g in b[0].items():
+            for i in range(S):
+                if i not in (0, 4): g[i] = '.'
+        setg(b[0], 'marcacao', '....X...........')
+        if R['caixa'] in b[0]: setg(b[0], 'caixa', '....X...........')
+        setg(b[0], 'agogo', '....X...........')
+        return clean(b), 'ponte de breque: parada no tempo 2 e a bateria volta no 2o ciclo'
+    if sec == 'Fills':
+        if var == 1: return clean(G('fill')), 'virada do repique sobre a marcacao (a bateria nao para)'
+        if var == 2:
+            b = G('fill')
+            setg(b[0], 'chamada', 'xxxx........xxxx')
+            setg(b[0], 'caixa', 'ggmXggmXxxxxxxxx')
+            setg(b[0], 'teleco', 'X..x..x..x.x..x.')
+            return clean(b), 'virada repartida: repique, caixa e teleco-teco se revezam'
+        b = G('fill')
+        setg(b[0], 'caixa', 'ggggmmmmxxxxxxxx')
+        setg(b[0], 'chamada', '............xxxx')
+        drop(b, 'teleco')
+        return clean(b), 'virada de caixa em crescendo com chamada final do repique'
+    if sec == 'Pickups':
+        if var == 1:
+            b = [G('verse')[0]]
+            setg(b[0], 'chamada', '............xxxx')
+            g = b[0].get(R['teleco'])
+            if g:
+                for i in range(12, S): g[i] = '.'
+            return clean(b), 'pickup de chamada: verso e repique chama no ultimo tempo'
+        if var == 2:
+            b = drop([G('verse')[0]], 'caixa', 'agogo', 'agogo_hi', 'corte', 'teleco')
+            setg(b[0], 'chamada', '..........xxxxxx')
+            return clean(b), 'pickup longo: so surdos e chocalho, chamada de 6 passos'
+        b = [G('chorus')[0]]
+        setg(b[0], 'corte', '..x...x...x..xxx')
+        return clean(b), 'pickup cheio: refrao com corte antecipando a volta'
+    if sec == 'Endings':
+        if var == 1:
+            b = [G('verse')[0], {}]
+            for p, g in b[0].items():
+                for i in range(8, S): g[i] = '.'
+            setg(b[0], 'marcacao', '....X...X.......')
+            b[1] = {R['marcacao']: list('....X...........'),
+                    R['caixa']: list('....X...........'),
+                    R['agogo']: list('....X...........'),
+                    R['teleco']: list('....x...x.......')}
+            return clean(b), 'final de parada: bateria corta e resolve no tempo 2 (marcacao)'
+        if var == 2:
+            b = [G('fill')[0], {R['marcacao']: list('....X...........'),
+                                R['resposta']: list('x...............'),
+                                R['caixa']: list('....X...........'),
+                                R['agogo_hi']: list('....x...........')}]
+            return clean(b), 'final com virada do repique e golpe final na marcacao'
+        b = [{R['resposta']: list('x.......x.......'),
+              R['marcacao']: list('....X.......X...'),
+              R['caixa']: list('....X.......X...'),
+              R['teleco']: list('X..x..x.........')},
+             {R['marcacao']: list('....X...........'),
+              R['teleco']: list('....x...x.......'),
+              R['agogo']: list('....x...........')}]
+        return clean(b), 'final stop-time de escola: dois golpes na marcacao e eco do teleco'
+    raise ValueError(sec)
+
+
+
+# ---------------- fills extras (variantes 04-11) ----------------
+# +8 fills por familia alem dos 3 das secoes: viradas compostas por regra
+# musical (descida, build, linear, flam, meio-tempo, pergunta-resposta,
+# unissono 3+3+2, cascata), sempre com eco do grave da levada p/ nao
+# clonarem entre familias. No samba, sobre a marcacao (nunca para).
+FILL_EXTRA_DESC = {
+ 4: 'virada descendente: dois golpes por peca ate o surdo',
+ 5: 'virada em grupos de tres sobre a caixa, crescendo',
+ 6: 'virada linear: bumbo, caixa e tons se revezando sem dobrar',
+ 7: 'virada de flams: ghost colado no acento, descendo pelas pecas',
+ 8: 'virada espacosa em meio-tempo, so os acentos',
+ 9: 'virada pergunta-resposta entre lider e caixa',
+ 10: 'virada em unissono 3+3+2 de bumbo e caixa',
+ 11: 'cascata cheia pela bateria inteira ate o acento final',
+}
+def fill_extra(var, base, meta, meter, S, samba_roles=None, fam_name=''):
+    if samba_roles:
+        R = samba_roles
+        bar = {}
+        marc = base['verse'][0].get(R['marcacao'])
+        resp = base['verse'][0].get(R['resposta'])
+        if marc: bar[R['marcacao']] = list(marc)
+        if resp: bar[R['resposta']] = list(resp)
+        choc = base['verse'][0].get(R['chocalho'])
+        if choc: bar[R['chocalho']] = list(choc)
+        pats = {
+         4: (R['chamada'], 'xxxx....xxxx....'),
+         5: (R['caixa'], 'x.x.x.x.x.x.x.xx'),
+         6: (R['chamada'], 'x..x..x..x.xxxxx'),
+         7: (R['caixa'], 'gXgXgXgXgXgXgXgX'),
+         8: (R['chamada'], 'X.......X.......'),
+         9: (R['teleco'], 'X..x..x.........'),
+         10: (R['caixa'], 'X..X..X.X..X..X.'),
+         11: (R['caixa'], 'xmxmxmxmxxxxxxxx'),
+        }
+        piece, grid = pats[var]
+        bar[piece] = list(grid[:S].ljust(S, '.'))
+        if var == 9:
+            bar[R['chamada']] = list('........x..xxxxx'[:S])
+        if var == 11:
+            bar[R['chamada']] = list('............xxxx'[:S])
+        _assinatura(bar, fam_name, var, S, 'agogo_hi')
+        return clean([bar]), FILL_EXTRA_DESC[var] + ' (sobre a marcacao)'
+    L, BK, LOW, FILL = meta['leader'], meta['back'], meta['low'], meta['fill']
+    bar = {}
+    echo_low(bar, base, meta, S)
+    if var == 4:
+        seg = max(1, S // (len(FILL) * 2))
+        for j, piece in enumerate(FILL):
+            for k in range(2):
+                st = (j * 2 + k) * seg
+                if st < S: put_force(bar, piece, st, 'X' if k == 0 else 'x', S)
+                if st + seg // 2 < S and seg > 1:
+                    put_force(bar, piece, st + seg // 2, 'm', S)
+    elif var == 5:
+        for st in range(S):
+            put_force(bar, FILL[0], st, 'X' if st % 3 == 0 else ('m' if st % 3 == 1 else 'g'), S)
+        put_force(bar, FILL[-1], S - 1, 'X', S)
+    elif var == 6:
+        seq = [LOW, FILL[0], FILL[min(1, len(FILL) - 1)], FILL[0]]
+        for st in range(S):
+            put_force(bar, seq[st % len(seq)], st, 'x' if st % 2 == 0 else 'm', S)
+    elif var == 7:
+        for j, piece in enumerate(FILL):
+            start = j * (S // len(FILL))
+            for st in range(start, min(S, start + S // len(FILL)), 2):
+                put_force(bar, piece, st, 'g', S)
+                if st + 1 < S: put_force(bar, piece, st + 1, 'X', S)
+    elif var == 8:
+        for st in (0, S // 2):
+            put_force(bar, LOW, st, 'X', S); put_force(bar, BK, st, 'X', S)
+        put_force(bar, FILL[-1], S - 2, 'x', S)
+        for st in range(0, S, 4): put(bar, L, st, 'm', S)
+    elif var == 9:
+        for st in range(0, S // 2, 2): put_force(bar, L, st, 'x', S)
+        for st in range(S // 2, S): put_force(bar, FILL[0], st, 'm' if st % 2 else 'x', S)
+        put_force(bar, LOW, 0, 'X', S)
+    elif var == 10:
+        for st in [i for i in (0, 3, 6, 8, 11, 14) if i < S]:
+            put_force(bar, LOW, st, 'X', S); put_force(bar, BK, st, 'X', S)
+        for st in range(0, S, 2): put(bar, L, st, 'g', S)
+    elif var == 11:
+        ramp = 'ggmm' + 'x' * max(0, S - 4)
+        pieces = FILL + FILL[::-1]
+        for st in range(S):
+            put_force(bar, pieces[min(st * len(pieces) // S, len(pieces) - 1)], st, ramp[st], S)
+        put_force(bar, LOW, 0, 'X', S); put_force(bar, LOW, S // 2, 'x', S)
+    _assinatura(bar, fam_name, var, S, 'agogo' if 'agogo' not in bar else 'tamborim')
+    return clean([bar]), FILL_EXTRA_DESC[var]
+
+def _assinatura(bar, fam_name, var, S, piece):
+    # pontuacao de agogo/tamborim propria da familia na virada: evita que
+    # familias do mesmo genero tenham fills identicos (clone musical)
+    h = sum(fam_name.encode('utf-8'))
+    steps = [3, 6, 9, 11, 14]
+    for k in range(2):
+        st = steps[(h + var + k * 2) % len(steps)]
+        if st < S: put(bar, piece, st, 'm' if k == 0 else 'g', S)
+
+def genre_base(fam_spec, meta, S):
+    """Intro/refrao/fill montados do verso composto da familia nova."""
+    verse = [{p: list(g) for p, g in bar.items()} for bar in fam_spec['verse']]
+    L, ALT, OP, LOW, FILL, ACC = (meta[k] for k in ('leader', 'alt', 'open', 'low', 'fill', 'accent'))
+    intro = clone(verse)
+    keep = {L, ALT, OP, LOW, 'shaker', 'hat'}
+    intro[0] = {p: g for p, g in intro[0].items() if p in keep}
+    chorus = clone(verse)
+    if fam_spec.get('chorus'):
+        chorus = [{p: list(g) for p, g in bar.items()} for bar in fam_spec['chorus']]
+    else:
+        if ALT != L and L in chorus[0]:
+            swap(chorus, L, ALT)
+        if ACC:
+            put(chorus[0], ACC, 0, 'x', S)
+        for bar in chorus:
+            g = bar.get(ALT if ALT != L else L)
+            if g:
+                for i in range(S):
+                    if i < len(g) and g[i] == '.' and i % 2 == 1: g[i] = 'g'
+    fill_bar = {}
+    seg = S // len(FILL)
+    for j, piece in enumerate(FILL):
+        for st in range(j * seg, S if j == len(FILL) - 1 else (j + 1) * seg):
+            put_force(fill_bar, piece, st, 'x' if st % 2 == 0 else 'm', S)
+    put_force(fill_bar, LOW, 0, 'X', S)
+    base = {'intro': intro, 'verse': verse, 'chorus': chorus, 'fill': [fill_bar]}
+    echo_low(fill_bar, base, meta, S)
+    return clean(intro), clean(verse), clean(chorus), clean([fill_bar])
+
 # ---------------- humanize v2 (generalizado p/ 1 secao) ----------------
 class AR:
     def __init__(self, rng, rho=0.65, sigma=1.0):
@@ -496,7 +901,7 @@ def humanize(style, seed, meter, bpm, swing, sec, bars):
                     off += P['kick_push'] if beat else P['kick_push'] - 3
                 if piece in ('hat', 'hatopen') and style in ('Funk', 'Pop'): off -= 3
                 if piece == 'ride' and style == 'Jazz': off += 4 if beat else 0
-                if style == 'Samba' and piece in ('caixa', 'tamborim', 'shaker', 'agogo'):
+                if style == 'Samba' and piece in ('caixa', 'tamborim', 'shaker', 'agogo', 'agogo_hi', 'hat', 'repique', 'surdo3', 'rim', 'snare'):
                     off += SAMBA_PROFILE[i % 4] * (100.0 / bpm)
                     if piece == 'tamborim': off -= 5
                 if style == 'Bossa Nova' and piece == 'kick' and not beat: off -= 6
@@ -542,7 +947,7 @@ def write_midi(path, meter, bpm, events, step_dur):
 
 # ---------------- metadados ----------------
 HAND = {'hat': 'direita', 'hatopen': 'direita', 'ride': 'direita', 'ridebell': 'direita',
-        'tamborim': 'direita', 'shaker': 'direita', 'agogo': 'direita', 'rim': 'esquerda',
+        'tamborim': 'direita', 'shaker': 'direita', 'agogo': 'direita', 'agogo_hi': 'direita', 'surdo3': 'ambas', 'rim': 'esquerda',
         'snare': 'esquerda', 'caixa': 'ambas', 'repique': 'ambas', 'surdo1': 'ambas',
         'surdo2': 'ambas', 'cajon_tap': 'ambas', 'cajon_slap': 'ambas',
         'bobobo_tenor': 'ambas', 'bobobo_tenor2': 'ambas', 'tom1': 'ambas', 'floor': 'ambas'}
@@ -575,16 +980,45 @@ def main():
     for genre, name, bpm, source, character, desc in NEW_FAMILIES:
         families.append(dict(genre=genre, name=name, bpm=bpm, source=source,
                              character=character, desc=desc, original=False))
+    families = [f for f in families if f['genre'] != 'Samba']
+    for name, bpm, source, roles, sbase, desc in SAMBA_FAMILIES:
+        families.append(dict(genre='Samba', name=name, bpm=bpm, source=source,
+                             character=None, desc=desc,
+                             original=name in ('Samba de Enredo', 'Pagode'),
+                             samba_roles=roles, samba_base=sbase))
+    for gspec in NEW_GENRES:
+        for fspec in gspec['families']:
+            families.append(dict(genre=gspec['genre'], name=fspec['name'],
+                                 bpm=fspec['bpm'], source=fspec['name'],
+                                 character=None, desc=fspec['desc'],
+                                 original=False, genre_spec=gspec,
+                                 family_spec=fspec))
     # limpa apenas pastas de genero geradas (preserva scripts/MANIFEST)
     for genre in {f['genre'] for f in families}:
         d = os.path.join(HERE, genre)
         if os.path.isdir(d): shutil.rmtree(d)
     index = []
+    global_seen = {}
     for fam in families:
-        src = by_name[fam['source']]
-        meta = copy.deepcopy(META[fam['source']])
-        meter, S = src['meter'], STEPS[src['meter']]
-        base = {s: to_grid(src['sections'][s]) for s in ('intro', 'verse', 'chorus', 'fill')}
+        if fam.get('genre_spec'):
+            gspec, fspec = fam['genre_spec'], fam['family_spec']
+            src = dict(style=gspec['genre'], meter=fspec.get('meter', '4/4'),
+                       swing=gspec['swing'])
+            meta = {**copy.deepcopy(gspec['meta']), **fspec.get('meta', {})}
+            meter, S = src['meter'], STEPS[src['meter']]
+            i_, v_, c_, f_ = genre_base(fspec, meta, S)
+            base = {'intro': i_, 'verse': v_, 'chorus': c_, 'fill': f_}
+        else:
+            src = by_name[fam['source']]
+            meta = copy.deepcopy(META[fam['source']])
+            meter, S = src['meter'], STEPS[src['meter']]
+            base = {s: to_grid(src['sections'][s]) for s in ('intro', 'verse', 'chorus', 'fill')}
+        if fam.get('samba_roles'):
+            meta = dict(leader=fam['samba_roles']['teleco'], alt='agogo', open='agogo',
+                        back='surdo1', low='surdo2',
+                        fill=['caixa', 'tamborim', 'repique'], accent=None)
+            if fam['samba_base']:
+                base = {s: to_grid(fam['samba_base'][s]) for s in base}
         if fam['character']:
             base = apply_character(base, meta, meter, S, fam['character'])
             for a, b in fam['character'].get('leader_map', {}).items():
@@ -594,13 +1028,38 @@ def main():
         fam_dir = f"{fam['name']} {fam['bpm']}"
         for sec in SECTIONS:
             seen = set()
-            for var in (1, 2, 3):
-                bars, desc = derive(sec, var, base, meta, meter, S)
-                bars = stamp_character(bars, sec, meta, meter, S, fam['character'])
-                key = json.dumps([{p: ''.join(g) for p, g in bar.items()} for bar in bars],
-                                   sort_keys=True)
+            for var in (range(1, 12) if sec == 'Fills' else (1, 2, 3)):
+                if sec == 'Fills' and var > 3:
+                    bars, desc = fill_extra(var, base, meta, meter, S,
+                                            fam.get('samba_roles'), fam['name'])
+                    bars = stamp_character(bars, sec, meta, meter, S, fam['character'])
+                elif fam.get('samba_roles'):
+                    raw = {s: [{p: ''.join(g) for p, g in bar.items()} for bar in base[s]]
+                           for s in base}
+                    bars, desc = samba_derive(sec, var, raw, fam['samba_roles'])
+                else:
+                    bars, desc = derive(sec, var, base, meta, meter, S)
+                    bars = stamp_character(bars, sec, meta, meter, S, fam['character'])
+                def _key(bars_):
+                    # clone = mesmo conjunto de golpes (velocidade nao salva)
+                    return json.dumps(sorted(
+                        [b, i, p] for b, bar in enumerate(bars_)
+                        for p, g in bar.items()
+                        for i, c in enumerate(g) if c != '.'))
+                key = _key(bars)
+                gseen = global_seen.setdefault((fam['genre'], sec), set())
+                attempt = 0
+                while key in gseen and attempt < 12:
+                    # clone entre familias: pontuacao de assinatura da familia
+                    piece = 'agogo_hi' if fam.get('samba_roles') else (
+                        'agogo' if 'agogo' not in bars[0] else 'tamborim')
+                    _assinatura(bars[0], fam['name'], var + attempt * 3, S, piece)
+                    bars = clean(bars)
+                    key = _key(bars)
+                    attempt += 1
                 assert key not in seen, ('clone', fam['name'], sec, var)
-                seen.add(key)
+                assert key not in gseen, ('clone global', fam['name'], sec, var)
+                seen.add(key); gseen.add(key)
                 assert all(len(g) == S for bar in bars for g in bar.values()), (fam, sec, var)
                 seed = f"{fam['genre']}|{fam['name']}|{sec}|{var}|humanize-v2"
                 events, step_dur = humanize(src['style'], seed, meter, fam['bpm'], src['swing'], sec, bars)

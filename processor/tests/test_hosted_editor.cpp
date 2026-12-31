@@ -263,6 +263,24 @@ int main(int argc, char** argv) {
                              dir.getChildFile("v017-hospedado-5-baixar-kits.png")),
               "screenshot v017-hospedado-5-baixar-kits.png");
         ui.kitDownloadPanel().setVisible(false);
+        // Percussão v0.1.8: nomes reais, sem banner dev.
+        const auto perc = resolveFactoryKit("percussao", false);
+        if (!perc.packDir.empty()) {
+            proc.loadKitSync(perc.packDir, {}, {});
+            renderBlocks(proc, 4);
+            ui.syncFromHost(11, {}, {}, 5, 0.35f);
+            ui.selectPiece(0);
+            ui.showTab(od::OpenDrumsEditor::Tab::kit);
+            editor->resized();
+            check(saveScreenshot(*editor,
+                    dir.getChildFile("v018-percussao-kit.png")),
+                  "screenshot v018-percussao-kit.png");
+            ui.showTab(od::OpenDrumsEditor::Tab::mixer);
+            editor->resized();
+            check(saveScreenshot(*editor,
+                    dir.getChildFile("v018-percussao-mixer.png")),
+                  "screenshot v018-percussao-mixer.png");
+        }
         ui.showTab(od::OpenDrumsEditor::Tab::kit);
     }
 

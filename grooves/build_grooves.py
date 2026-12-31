@@ -12,11 +12,19 @@ import numpy as np
 
 SR = 48000
 VEL = {'X': 1.0, 'x': 0.75, 'm': 0.55, 'g': 0.32}
+# Notas TODAS dentro do mapa MIDI padrao do plugin (engine.hpp
+# defaultMidiTarget: 35-57). Antes agogo=67/shaker=70/clap=39 caiam fora do
+# mapa e ficavam MUDOS no plugin -- parte de o samba "nao parecer samba".
+# Mapeamento de percussao p/ o kit: surdo1(marcacao, o mais grave)=kick 36,
+# surdo2(resposta)=floor 43, surdo3(corte)=tom3 45, tamborim=tambourine 54,
+# agogo grave=cowbell 56, agogo agudo=ride bell 53, chocalho=hat 42,
+# shaker=tambourine 54 (fora do samba), clap=rimshot 40.
 GM = {'kick':36,'snare':38,'rim':37,'hat':42,'hatopen':46,'hatfoot':44,'tom1':50,
-      'tom2':47,'floor':43,'crash':49,'ride':51,'ridebell':53,'surdo1':41,
-      'surdo2':43,'tamborim':54,'shaker':70,'agogo':67,'caixa':38,'repique':48,
+      'tom2':47,'floor':43,'crash':49,'ride':51,'ridebell':53,'surdo1':36,
+      'surdo2':43,'surdo3':45,'tamborim':54,'shaker':54,'agogo':56,'agogo_hi':53,
+      'caixa':38,'repique':48,
       'cajon_bass':36,'cajon_slap':38,'cajon_tap':37,'bobobo_bass':41,
-      'bobobo_tenor':45,'bobobo_tenor2':47,'clap':39}
+      'bobobo_tenor':45,'bobobo_tenor2':47,'clap':40}
 
 def B(**kw): return kw  # um compasso: peca -> grade
 
@@ -106,24 +114,36 @@ G('Bossa Nova','Bossa Moderna',96,'4/4',{'snare_ms':2,'jitter_ms':4},0.08,{
  'Bossa mais rapida, ride em colcheias, ghosts de caixa entre os rim clicks.')
 
 # ---------------- SAMBA ----------------
-G('Samba','Samba de Enredo',100,'4/4',{'snare_ms':2,'jitter_ms':4},0.05,{
- 'intro':[B(surdo2='X.......X.......',surdo1='....X.......X...',shaker='x.x.x.x.x.x.x.x.'),
-          B(surdo2='X.......X.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',shaker='x.x.x.x.x.x.x.x.')],
- 'verse':[B(surdo2='x.......x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='xggxXggxxggxXggx',shaker='XxXxXxXxXxXxXxXx'),
-          B(surdo2='x.......x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='xggxXggxxggxXggx',agogo='X.....x.X.......',shaker='XxXxXxXxXxXxXxXx')],
- 'chorus':[B(crash='X...............',surdo2='x.......x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='XggxXggxXggxXggx',agogo='X.....x.X.....x.',shaker='XxXxXxXxXxXxXxXx'),
-           B(surdo2='x.......x...x...',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='XggxXggxXggxXggx',agogo='X.....x.X.......',shaker='XxXxXxXxXxXxXxXx')],
- 'fill':[B(caixa='xxxxxxxxxxxxxxxx',tamborim='X...X...X...X...',surdo1='....X.......X...',surdo2='x...............')]},
- 'Surdos de marcacao (2a no 1/3, 1a acentuada no 2/4), tamborim telecoteco, caixa em semicolcheias, agogo.')
-G('Samba','Pagode',84,'4/4',{'snare_ms':4,'jitter_ms':5},0.08,{
- 'intro':[B(surdo2='x.......x.......',tamborim='..x...x...x...x.',shaker='x.x.x.x.x.x.x.x.'),
-          B(surdo2='x.......x.......',surdo1='....x.......x...',tamborim='X.x.x.X.x.x.x.X.',shaker='x.x.x.x.x.x.x.x.')],
- 'verse':[B(surdo2='x.......x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='..g.X..g..g.X..g',shaker='x.x.x.x.x.x.x.x.'),
-          B(surdo2='x.......x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='..g.X..g..g.X.gg',repique='..............x.',shaker='x.x.x.x.x.x.x.x.')],
- 'chorus':[B(surdo2='x..x....x.......',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='xggxXggxxggxXggx',agogo='X.....x.X.......',shaker='XxXxXxXxXxXxXxXx'),
-           B(surdo2='x..x....x...x...',surdo1='....X.......X...',tamborim='X.x.x.X.x.x.x.X.',caixa='xggxXggxxggxXggx',agogo='X.....x.X.....x.',shaker='XxXxXxXxXxXxXxXx')],
- 'fill':[B(repique='x..x..x..x..xxxx',surdo1='....X.......X...',tamborim='X...X...X...X...')]},
- 'Pagode: surdo e tamborim conduzem, caixa mais espacada, repique responde no fim da frase.')
+# Grade de 16 semicolcheias = 2 compassos de 2/4 (o samba e "em dois", peso
+# no tempo 2). Papéis autênticos (pesquisa 31/12/2026, ver biblioteca/MANIFEST):
+# surdo de 1a (marcacao, mais grave/aberto) no 2 de cada 2/4 (passos 4 e 12);
+# surdo de 2a (resposta, mais leve) no 1 (passos 0 e 8); surdo de 3a (corte)
+# sincopado entre eles; tamborim teleco-teco = linha do partido alto
+# (passos 0,3,6,9,11,14 -- assimetrica nos 2 compassos, NAO repete por
+# compasso); caixa em semicolcheias continuas acentuando a 4a de cada tempo;
+# chocalho (hat) continuo acentuando 2a/4a; agogo de dois sons (grave/agudo)
+# em figura sincopada; repique faz chamadas/viradas SOBRE a marcacao (a
+# bateria nao para). Antes: tamborim igual nos 2 compassos, caixa acentuando
+# a 1a semicolcheia, sem corte, sem pe de chimbal e agogo/shaker mudos (fora
+# do mapa MIDI) -- por isso nao parecia samba.
+G('Samba','Samba de Enredo',132,'4/4',{'snare_ms':2,'jitter_ms':4},0.0,{
+ 'intro':[B(surdo2='x.......x.......',surdo1='....X.......X...',repique='X..x..x...x.xxx.',caixa='....ggmX....ggmX',hat='gmgXgmgXgmgXgmgX'),
+          B(surdo2='x.......x.......',surdo1='....X.......X...',surdo3='......x.......x.',tamborim='X..x..x..x.x..x.',caixa='ggmXggmXggmXggmX',hat='gmgXgmgXgmgXgmgX',repique='..............xx')],
+ 'verse':[B(surdo2='x.......x.......',surdo1='....X.......X...',surdo3='......x.......x.',tamborim='X..x..x..x.x..x.',caixa='ggmXggmXggmXggmX',hat='gmgXgmgXgmgXgmgX'),
+          B(surdo2='x.......x...x...',surdo1='....X.......X...',surdo3='..x...x...x...x.',tamborim='X..x..x..x.x..xx',caixa='ggmXggmXggmXggXX',hat='gmgXgmgXgmgXgmgX',agogo='X.......x.......',agogo_hi='...x.......x....')],
+ 'chorus':[B(surdo2='x.......x.......',surdo1='....X.......X...',surdo3='..x...x...x...x.',tamborim='Xggxggxggxgxggxg',caixa='XggXXggXXggXXggX',hat='gmgXgmgXgmgXgmgX',agogo='X..x....x..x....',agogo_hi='...x..x....x..x.'),
+           B(surdo2='x.......x...x...',surdo1='....X.......X...',surdo3='......x...x..x..',tamborim='Xggxggxggxgxggxx',caixa='XggXXggXXggXXgXX',hat='gmgXgmgXgmgXgmgX',agogo='X..x....x.......',agogo_hi='...x..x....x..xx',repique='..............xx')],
+ 'fill':[B(surdo2='x.......x.......',surdo1='....X.......X...',repique='x..x..x..x.xxxxx',caixa='ggmXggmXmmmmXXXX',tamborim='X..x..x.........',hat='gmgXgmgXgmgXgmgX')]},
+ 'Bateria de escola a 132: marcacao no 2, resposta no 1, corte sincopado, teleco-teco do partido alto, caixa acentuando a 4a semicolcheia, chocalho continuo, agogo de dois sons, repique chamando sobre a marcacao.')
+G('Samba','Pagode',96,'4/4',{'snare_ms':4,'jitter_ms':5},0.0,{
+ 'intro':[B(surdo2='x..x....x..x....',surdo1='....X.......X...',tamborim='..x...x...x...x.',hat='gmgXgmgXgmgXgmgX',caixa='..gX....g.gX....'),
+          B(surdo2='x..x....x..x....',surdo1='....X.......X...',tamborim='X..x..x..x.x..x.',hat='gmgXgmgXgmgXgmgX',caixa='g.gX..gXg.gX..gX',repique='..............x.')],
+ 'verse':[B(surdo2='x..x....x..x....',surdo1='....X.......X...',tamborim='X..x..x..x.x..x.',hat='gmgXgmgXgmgXgmgX',caixa='g.gX..gXg.gX..gX'),
+          B(surdo2='x..x....x..x..x.',surdo1='....X.......X...',tamborim='X..x..x..x.x..xx',hat='gmgXgmgXgmgXgmgX',caixa='g.gX..gXg.gX.ggX',repique='...........x..x.')],
+ 'chorus':[B(surdo2='x..x....x..x....',surdo1='....X.......X...',surdo3='......x.......x.',tamborim='X..x..x..x.x..x.',hat='gmgXgmgXgmgXgmgX',caixa='ggmXggmXggmXggmX',agogo='X.......x.......',agogo_hi='...x.......x....'),
+           B(surdo2='x..x....x..x..x.',surdo1='....X.......X...',surdo3='..x...x...x...x.',tamborim='X..x..x..x.x..xx',hat='gmgXgmgXgmgXgmgX',caixa='ggmXggmXggmXggXX',agogo='X..x....x.......',agogo_hi='...x.......x..xx',repique='..............xx')],
+ 'fill':[B(surdo2='x..x....x.......',surdo1='....X.......X...',repique='x..x..x..x.xxxxx',tamborim='X..x..x.........',hat='gmgXgmgXgmgXgmgX',caixa='g.gX..gXmmmmXXXX')]},
+ 'Pagode de roda a 96: tanta com antecipacao na 4a semicolcheia (x..x), marcacao no 2, teleco-teco, pandeiro/chocalho continuo, caixa espaçada acentuando a 4a, repique de mao respondendo no fim da frase.')
 
 # ---------------- JAZZ ----------------
 G('Jazz','Jazz Swing',140,'4/4',{'snare_ms':4,'jitter_ms':5},0.38,{

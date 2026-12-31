@@ -62,8 +62,13 @@ def main():
                     count += 1
 
     bundle = os.path.join(root, "grooves", "biblioteca.tar.gz.b64")
-    if os.path.exists(bundle):
-        raw = base64.b64decode(open(bundle, "rb").read())
+    parts = [bundle + f".part{i:02d}" for i in range(16)
+             if os.path.exists(bundle + f".part{i:02d}")]
+    if parts or os.path.exists(bundle):
+        # Biblioteca expandida v0.1.8: .b64 partido (limite do push).
+        raw = base64.b64decode(b"".join(open(x, "rb").read()
+                                         for x in parts)
+                               if parts else open(bundle, "rb").read())
         dest = os.path.join(out, "grooves")
         os.makedirs(dest, exist_ok=True)
         with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as tar:

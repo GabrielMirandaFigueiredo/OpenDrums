@@ -471,27 +471,18 @@ static int selftestMelhorias()
               == "opendrums-kit-metal-sem-bleed.zip"
           && kitdl::packFolder(kitdl::catalog[6], true) == "metal-kit",
           "convencao de nomes zip (mirror)/pasta do pack");
-    // Asset real da release v0.1.6 (conferido na API do GitHub):
-    // instalador do sistema por kit/variante, nunca .zip.
-#if JUCE_WINDOWS
-    const juce::String arenaAsset =
-        "opendrums-kit-arena-kit-sem-bleed-Windows-Installer.exe";
-    const juce::String percAsset =
-        "opendrums-kit-percussao-sem-bleed-Windows-Installer.exe";
-#elif JUCE_MAC
-    const juce::String arenaAsset = "opendrums-kit-arena-kit-sem-bleed.pkg";
-    const juce::String percAsset = "opendrums-kit-percussao-sem-bleed.pkg";
-#else
-    const juce::String arenaAsset =
-        "opendrums-kit-arena-kit-sem-bleed.tar.zst";
-    const juce::String percAsset = "opendrums-kit-percussao-sem-bleed.tar.zst";
-#endif
-    check(kitdl::assetName(kitdl::catalog[1], false) == arenaAsset
-          && kitdl::assetName(kitdl::catalog[11], false) == percAsset
+    // Asset universal da release v0.1.8: pack puro .zip p/
+    // instalacao INTERNA (sem instalador externo, sem fechar).
+    check(kitdl::assetName(kitdl::catalog[1], false)
+              == "opendrums-kit-arena-kit-sem-bleed.zip"
+          && kitdl::assetName(kitdl::catalog[11], false)
+              == "opendrums-kit-percussao-sem-bleed.zip"
+          && kitdl::assetName(kitdl::catalog[6], true)
+              == "opendrums-kit-metal-kit-com-bleed.zip"
           && kitdl::defaultBaseUrl().startsWith(
                  "https://github.com/GabrielMirandaFigueiredo/OpenDrums/"
                  "releases/download/v"),
-          "asset oficial da release + base padrao (nao placeholder)");
+          "asset universal .zip + base padrao (nao placeholder)");
     check(kitdl::isPlaceholderBase(kitdl::kKitDownloadBaseUrlPlaceholder)
           && kitdl::validateBaseUrl(kitdl::kKitDownloadBaseUrlPlaceholder)
                  .contains("placeholder"),

@@ -263,17 +263,12 @@ private:
                 kitdl::catalog[row->entryIndex]);
             refreshRow(row);
         }
-#if JUCE_LINUX
         targetLabel.setText(
-            U("Destino: ") + kitdl::downloadTargetRoot().getFullPathName()
+            U("Instala aqui dentro, sem instalador externo e sem "
+              "fechar o plugin  ·  Destino: ")
+                + kitdl::downloadTargetRoot().getFullPathName()
                 + U("  ·  tamanhos ≈ pack medido"),
             juce::dontSendNotification);
-#else
-        targetLabel.setText(
-            U("Baixa o instalador oficial do kit e abre o assistente "
-              "(instala p/ todos os usuários)  ·  tamanhos ≈ pack medido"),
-            juce::dontSendNotification);
-#endif
     }
 
     void refreshRow(Row* row)
@@ -390,25 +385,19 @@ private:
                 auto* self = safe.getComponent();
                 self->cancelButton.setEnabled(false);
                 self->progressFraction = -1.0f;
-                int installed = 0, launched = 0;
+                int installed = 0;
                 juce::String errors;
                 for (auto& r : results)
                     if (r.error.isNotEmpty())
                         errors += (errors.isEmpty() ? juce::String()
                                                    : U(" · "))
                             + r.entryName + ": " + r.error;
-                    else if (r.installerLaunched) ++launched;
                     else ++installed;
                 juce::String message;
                 if (installed > 0)
                     message += juce::String(installed)
                         + U(" kit(s) instalado(s) — já aparece(m) no "
-                            "menu de kits ao fechar esta tela. ");
-                if (launched > 0)
-                    message += juce::String(launched)
-                        + U(" instalador(es) aberto(s) — conclua o "
-                            "assistente; o menu de kits atualiza ao "
-                            "fechar esta tela. ");
+                            "menu de kits, sem fechar o plugin. ");
                 if (errors.isNotEmpty())
                     message += U("Erro: ") + errors;
                 if (message.isEmpty())

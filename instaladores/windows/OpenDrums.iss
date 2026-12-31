@@ -43,8 +43,11 @@ Compression=zip
 SolidCompression=no
 WizardStyle=modern
 UninstallDisplayName=OpenDrums {#AppVersion}
-; TODO antes de publicar: SetupIconFile com o icone final (assets/icon,
-; padrao .b64 do Mr. M). Sem icone proprio ainda -- nao inventar.
+; Icone oficial aprovado por Gabriel em 31/12/2026 (opcao 3).
+; OpenDrums.ico versionado como .b64 e decodificado pelo workflow
+; antes do ISCC (ao lado deste .iss).
+SetupIconFile=OpenDrums.ico
+UninstallDisplayIcon={app}\OpenDrums.ico
 
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
@@ -63,10 +66,11 @@ Name: "desktopicon"; Description: "Criar atalho do standalone na área de trabal
 [Files]
 Source: "{#SourceDir}\OpenDrums.vst3\*"; DestDir: "{commoncf}\VST3\OpenDrums.vst3"; Components: plugin; Flags: recursesubdirs createallsubdirs ignoreversion
 Source: "{#SourceDir}\OpenDrums.exe"; DestDir: "{app}"; Components: plugin; Flags: ignoreversion
+Source: "OpenDrums.ico"; DestDir: "{app}"; Components: plugin; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\OpenDrums (standalone)"; Filename: "{app}\OpenDrums.exe"
-Name: "{autodesktop}\OpenDrums"; Filename: "{app}\OpenDrums.exe"; Tasks: desktopicon
+Name: "{group}\OpenDrums (standalone)"; Filename: "{app}\OpenDrums.exe"; IconFilename: "{app}\OpenDrums.ico"
+Name: "{autodesktop}\OpenDrums"; Filename: "{app}\OpenDrums.exe"; IconFilename: "{app}\OpenDrums.ico"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\OpenDrums.exe"; Description: "Abrir o OpenDrums standalone agora"; Flags: nowait postinstall skipifsilent unchecked

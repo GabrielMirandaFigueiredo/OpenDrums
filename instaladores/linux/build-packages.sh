@@ -85,8 +85,18 @@ EOF
   dpkg-deb --build --root-owner-group -Zzstd -z1 "$pkg" "$OUT/$file" >/dev/null
   echo "deb: $OUT/$file $(du -h "$OUT/$file" | cut -f1)"
 }
+install_icons() { # $1 = prefixo share (ex.: $root/usr/share ou ~/.local/share)
+  # Icone oficial aprovado 31/12/2026; PNGs .b64 no repo.
+  local src="$HERE/../../interface/assets/icon" s
+  for s in 512 256 128 64 48 32; do
+    mkdir -p "$1/icons/hicolor/${s}x${s}/apps"
+    python3 -c "import base64,sys; open(sys.argv[2],'wb').write(base64.b64decode(open(sys.argv[1],'rb').read()))" \
+      "$src/opendrums-icon-$s.png.b64" "$1/icons/hicolor/${s}x${s}/apps/opendrums.png"
+  done
+}
 plugin_root() { # $1 = raiz do pacote (deb)
   mkdir -p "$1/usr/lib/vst3" "$1/usr/bin" "$1/usr/share/applications" "$1/usr/share/doc/opendrums"
+  install_icons "$1/usr/share"
   cp -r "$DIST/OpenDrums.vst3" "$1/usr/lib/vst3/"
   install -m 0755 "$DIST/OpenDrums" "$1/usr/bin/opendrums"
   cat > "$1/usr/share/applications/opendrums.desktop" <<'EOF'
@@ -95,6 +105,7 @@ Type=Application
 Name=OpenDrums
 Comment=Bateria acustica virtual (Yaguarete Audio)
 Exec=opendrums
+Icon=opendrums
 Terminal=false
 Categories=AudioVideo;Audio;Music;
 EOF
@@ -113,6 +124,9 @@ portable_root() { # $1 = pasta portatil
   mkdir -p "$1"
   cp -r "$DIST/OpenDrums.vst3" "$1/"; install -m 0755 "$DIST/OpenDrums" "$1/OpenDrums"
   cp "$HERE/install.sh" "$1/install.sh"; chmod +x "$1/install.sh"
+  mkdir -p "$1/icons"
+  python3 -c "import base64,sys; [open(f'{sys.argv[2]}/opendrums-{s}.png','wb').write(base64.b64decode(open(f'{sys.argv[1]}/opendrums-icon-{s}.png.b64','rb').read())) for s in (512,256,128,64,48,32)]" \
+    "$HERE/../../interface/assets/icon" "$1/icons"
 }
 
 if [ "$MODE" = bundle ]; then
@@ -155,6 +169,20 @@ else
         make_deb "$KP" "opendrums-kit-$id-$suffix" "OpenDrums - kit $id ($suffix)" ", opendrums"
         tar --zstd -cf "$OUT/opendrums-kit-$id-$suffix.tar.zst" -C "$STAGE" "$id"
         echo "tar: $OUT/opendrums-kit-$id-$suffix.tar.zst $(du -h "$OUT/opendrums-kit-$id-$suffix.tar.zst" | cut -f1)"
+        # Pack puro universal (.zip stored): download+instalacao
+        # INTERNA do plugin em Windows/macOS/Linux (v0.1.8), sem
+        # instalador externo. FLAC ja e comprimido: ZIP_STORED.
+        python3 - "$STAGE" "$id" "$OUT/opendrums-kit-$id-$suffix.zip" <<'PYEOF'
+import os, sys, zipfile
+stage, pack, out = sys.argv[1], sys.argv[2], sys.argv[3]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+    for dp, dn, fn in os.walk(os.path.join(stage, pack)):
+        dn.sort()
+        for name in sorted(fn):
+            full = os.path.join(dp, name)
+            z.write(full, os.path.relpath(full, stage))
+print("zip:", out, os.path.getsize(out))
+PYEOF
       done
     done
   fi

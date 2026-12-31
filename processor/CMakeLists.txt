@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(OpenDrums VERSION 0.1.7 LANGUAGES C CXX)
+project(OpenDrums VERSION 0.1.8 LANGUAGES C CXX)
 
 # Processor JUCE do OpenDrums (Yaguareté Audio), stack do Mr. M:
 # C++17 + JUCE 8.0.9, VST3 + Standalone (+AU no macOS). Nada publicado.
@@ -43,7 +43,15 @@ else()
     set(OD_FORMATS VST3 Standalone)
 endif()
 
+# Icone oficial aprovado por Gabriel em 31/12/2026 (opcao 3: kit
+# vermelho visto de cima, onca dourada no bumbo). Assets .b64
+# decodificados antes p/ o JUCE gerar .ico (Windows standalone) e
+# .icns (macOS .app) a partir dos PNGs.
+include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OpenDrumsAssets.cmake)
+
 juce_add_plugin(OpenDrums
+    ICON_BIG "${OD_DECODED_DIR}/interface/assets/icon/opendrums-icon-1024.png"
+    ICON_SMALL "${OD_DECODED_DIR}/interface/assets/icon/opendrums-icon-256.png"
     COMPANY_NAME "Yaguareté Audio"
     PLUGIN_MANUFACTURER_CODE Gabr
     PLUGIN_CODE Odrm
@@ -59,8 +67,7 @@ juce_add_plugin(OpenDrums
 
 juce_generate_juce_header(OpenDrums)
 
-# Assets .b64 -> <build>/decoded (padrao Mr. M; ver tools/decode_assets.py).
-include(${CMAKE_CURRENT_SOURCE_DIR}/../cmake/OpenDrumsAssets.cmake)
+# Assets .b64 ja decodificados acima (icone) p/ <build>/decoded.
 
 # Interface final hospedada (../interface): Kit/Grooves/Settings +
 # Mixer v5 (Source/MixerPage.h). Assets da cena/logo embutidos.

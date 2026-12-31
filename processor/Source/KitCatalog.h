@@ -32,6 +32,18 @@ inline std::vector<juce::File> packRoots() {
     const auto env = juce::SystemStats::getEnvironmentVariable(
         "OPENDRUMS_PACKS_DIR", {});
     if (env.isNotEmpty()) add(juce::File(env));
+    // Raiz do usuário: kits baixados DENTRO do plugin (v0.1.8, sem
+    // instalador externo) moram aqui em Windows/macOS/Linux e têm
+    // prioridade sobre a raiz do instalador do sistema.
+    const auto dlEnv = juce::SystemStats::getEnvironmentVariable(
+        "OPENDRUMS_KIT_DOWNLOAD_DIR", {});
+    if (dlEnv.isNotEmpty()) add(juce::File(dlEnv));
+#if JUCE_WINDOWS || JUCE_MAC
+    add(juce::File::getSpecialLocation(
+            juce::File::userApplicationDataDirectory)
+            .getChildFile("Yaguarete Audio").getChildFile("OpenDrums")
+            .getChildFile("packs"));
+#endif
 #if JUCE_WINDOWS
     for (const char* company : {"Yaguarete Audio", "Yaguareté Audio"})
         add(juce::File::getSpecialLocation(

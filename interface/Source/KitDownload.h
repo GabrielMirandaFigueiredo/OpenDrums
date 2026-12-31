@@ -17,21 +17,19 @@
 // opt-in kit a kit; Studio sem bleed já vem incluso no instalador,
 // o com bleed dele é download opcional como os outros.
 //
-// CORREÇÃO v0.1.7 (teste do Gabriel na v0.1.6): a base era um
-// placeholder ".invalid" e os nomes esperados eram .zip que nunca
-// existiram na release — baixar dentro do plugin sempre falhava.
-// A release real publica, por kit/variante, o instalador do sistema:
-//   Windows: opendrums-kit-<pack>-<sem|com>-bleed-Windows-Installer.exe
-//   macOS:   opendrums-kit-<pack>-<sem|com>-bleed.pkg
-//   Linux:   opendrums-kit-<pack>-<sem|com>-bleed.tar.zst (pack puro)
+// CORREÇÃO v0.1.8 (pedido do Gabriel, 31/12/2026): baixar kit dentro
+// do plugin NÃO abre instalador externo nem pede fechar o plugin.
+// A release publica, por kit/variante, o pack puro universal:
+//   opendrums-kit-<pack>-<sem|com>-bleed.zip  (ZIP_STORED, FLAC dentro)
 // (<pack> = <id>-kit; percussão/bibliotecas usam o próprio id, sempre
-// "-sem-bleed".) A base padrão é a release oficial da MESMA versão do
-// plugin; env OPENDRUMS_KIT_DOWNLOAD_BASE_URL ou o campo da tela
-// trocam a base (placeholder salvo por versão antiga é ignorado).
-// Windows/macOS: baixa com progresso e abre o instalador oficial
-// (instala na raiz do sistema que o processor sonda). Linux: extrai o
-// tar.zst p/ a raiz do usuário e instala sem sudo. Asset >1,9 GB vem
-// partido em .part00/.part01… (Metal com bleed): baixa e remonta.
+// "-sem-bleed".) O plugin baixa com progresso, extrai e instala na
+// raiz do usuário (sem admin/sudo) em Windows, macOS e Linux; o kit
+// aparece no menu ao concluir, sem reabrir. A base padrão é a release
+// oficial da MESMA versão do plugin; env
+// OPENDRUMS_KIT_DOWNLOAD_BASE_URL ou o campo da tela trocam a base.
+// Asset >1,9 GB vem partido em .part00/.part01… (Metal com bleed):
+// baixa e remonta. Instaladores por kit seguem na release p/ quem
+// prefere instalar fora do plugin (página de download).
 // Mirror file:// continua aceitando os .zip antigos (offline/USB):
 //   opendrums-kit-<id>-sem-bleed.zip / opendrums-kit-<id>-com-bleed.zip
 // Tamanhos do catálogo são os packs medidos — o instalador difere;
@@ -50,7 +48,7 @@ inline juce::String pluginVersion()
 #elif defined(JucePlugin_VersionString)
     return JucePlugin_VersionString;
 #else
-    return "0.1.7";   // fallback sem macro de versão (download base)
+    return "0.1.8";   // fallback sem macro de versão (download base)
 #endif
 }
 // Release oficial da mesma versão: os kits casam com o plugin.
@@ -111,15 +109,9 @@ inline juce::String assetName(const CatalogEntry& e, bool withBleed)
     const juce::String pack = (e.library
                                || juce::String(e.id) == "percussao")
         ? juce::String(e.id) : juce::String(e.id) + "-kit";
-    const juce::String name = "opendrums-kit-" + pack
-        + (withBleed && e.bleedVariant ? "-com-bleed" : "-sem-bleed");
-#if JUCE_WINDOWS
-    return name + "-Windows-Installer.exe";
-#elif JUCE_MAC
-    return name + ".pkg";
-#else
-    return name + ".tar.zst";
-#endif
+    return "opendrums-kit-" + pack
+        + (withBleed && e.bleedVariant ? "-com-bleed" : "-sem-bleed")
+        + ".zip";   // pack puro universal, instalação interna
 }
 // Mirror local file:// (offline): convenção .zip antiga, mantida.
 inline juce::String archiveName(const CatalogEntry& e, bool withBleed)
@@ -318,8 +310,6 @@ struct JobResult
 {
     juce::String entryId, entryName, error;   // error vazio = ok
     bool withBleed = false;
-    bool installerLaunched = false;  // Win/Mac: assistente aberto,
-                                     // instalação conclui nele
     juce::File installedDir;         // pack instalado (Linux/mirror)
     juce::File downloadedFile;       // instalador baixado (Win/Mac)
 };
@@ -721,40 +711,6 @@ inline bool downloadAsset(const juce::String& baseUrl,
     return false;
 }
 
-// Linux: pack puro em tar.zst. Extrai com o tar do sistema (zstd) p/
-// staging e devolve a pasta do pack; erro nomeado se faltar tar/zstd.
-inline juce::File extractTarZst(const juce::File& archive,
-                                const juce::String& expectedFolder,
-                                const juce::File& stagingDir,
-                                juce::String& error)
-{
-    stagingDir.deleteRecursively();
-    stagingDir.createDirectory();
-    juce::ChildProcess tar;
-    const juce::StringArray args { "tar", "--zstd", "-xf",
-                                   archive.getFullPathName(),
-                                   "-C", stagingDir.getFullPathName() };
-    if (! tar.start(args))
-    { error = U("Não foi possível executar o tar do sistema p/ "
-                "extrair ") + archive.getFileName() + ".";
-      return {}; }
-    if (! tar.waitForProcessToFinish(10 * 60 * 1000))
-    { tar.kill();
-      error = U("Extração demorou demais e foi interrompida: ")
-            + archive.getFileName() + ".";
-      return {}; }
-    const auto output = tar.readAllProcessOutput().trim();
-    auto nested = stagingDir.getChildFile(expectedFolder);
-    if (tar.getExitCode() != 0
-        || ! nested.getChildFile("kit.json").existsAsFile())
-    { error = U("Falha ao extrair ") + archive.getFileName()
-            + U(" (tar/zstd do sistema; saída: ")
-            + (output.isEmpty() ? U("sem saída") : output.substring(0, 200))
-            + U("). Nada foi instalado.");
-      return {}; }
-    return nested;
-}
-
 // Troca a pasta do pack com backup/rollback. Devolve destino ou erro.
 inline juce::File installExtracted(const juce::File& extracted,
                                    const juce::File& staging,
@@ -857,37 +813,28 @@ inline JobResult downloadOne(const Job& job, const juce::String& baseUrl,
         return fail(error);
     result.downloadedFile = downloaded;
 
-#if JUCE_LINUX
-    // Pack puro: extrai e instala na raiz do usuário (sem sudo).
-    report("Extraindo", 0, -1);
+    // Pack puro universal: extrai e instala na raiz do usuário,
+    // dentro do plugin, sem instalador externo e sem fechar.
+    report("Extraindo", downloaded.getSize(), downloaded.getSize());
     const auto staging = workDir.getChildFile("staging-" + folder);
     const juce::String packId = (e.library
                                  || juce::String(e.id) == "percussao")
         ? juce::String(e.id) : juce::String(e.id) + "-kit";
-    auto extracted = detail::extractTarZst(downloaded, packId,
-                                           staging, error);
+    auto extracted = detail::extractPack(downloaded, packId, staging,
+                                         shouldCancel, error);
     if (extracted == juce::File())
-    { staging.deleteRecursively(); return fail(error); }
-    report("Instalando", 0, -1);
+    { staging.deleteRecursively(); downloaded.deleteFile();
+      return fail(error); }
+    report("Instalando", downloaded.getSize(), downloaded.getSize());
     auto dest = detail::installExtracted(extracted, staging,
                                          targetRoot, folder, error);
     if (dest == juce::File())
-    { staging.deleteRecursively(); return fail(error); }
+    { staging.deleteRecursively(); downloaded.deleteFile();
+      return fail(error); }
     downloaded.deleteFile();
     result.installedDir = dest;
+    report("Instalado", downloaded.getSize(), downloaded.getSize());
     return result;
-#else
-    // Windows/macOS: o instalador oficial instala na raiz do sistema
-    // (a que o processor sonda). Abrir o assistente é a instalação;
-    // o menu atualiza quando a tela de download fecha.
-    report("Abrindo instalador", downloaded.getSize(), downloaded.getSize());
-    if (! downloaded.startAsProcess())
-        return fail(U("Baixou, mas não foi possível abrir o instalador "
-                      "automaticamente. Ele está em: ")
-                    + downloaded.getFullPathName());
-    result.installerLaunched = true;
-    return result;
-#endif
 }
 
 // Fila sequencial (um kit por vez: banda/disco), thread própria,

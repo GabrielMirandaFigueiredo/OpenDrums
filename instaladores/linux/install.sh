@@ -25,5 +25,23 @@ if [ -d packs ]; then
     rm -rf "$LIB/$(basename "$kit")"; cp -r "$kit" "$LIB/"
     echo "Kit: $LIB/$(basename "$kit")"; done
 fi
+if [ -d icons ]; then
+  for f in icons/opendrums-*.png; do
+    s="$(basename "$f" .png)"; s="${s#opendrums-}"
+    mkdir -p "$HOME/.local/share/icons/hicolor/${s}x${s}/apps"
+    cp "$f" "$HOME/.local/share/icons/hicolor/${s}x${s}/apps/opendrums.png"
+  done
+  mkdir -p "$HOME/.local/share/applications"
+  cat > "$HOME/.local/share/applications/opendrums.desktop" <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=OpenDrums
+Comment=Bateria acustica virtual (Yaguarete Audio)
+Exec=opendrums
+Icon=opendrums
+Terminal=false
+Categories=AudioVideo;Audio;Music;
+DESK
+fi
 echo "OpenDrums instalado. Reescaneie os plugins VST3 na sua DAW."
 echo "Biblioteca de kits: $LIB"
